@@ -24,7 +24,7 @@ function load(file) {
         if (id === 'next/navigation') return { notFound() { throw notFoundError; } };
         if (id === 'next/link') return { default: props => React.createElement('a', props) };
         if (id.endsWith('.css')) return { default: {} };
-        if (id === '@/components/QuizRunner') return { default: Runner };
+        if (id === '@/components/QuizChapter') return { default: Runner };
         if (id === '@/components/LazyCatalog') return { LazyBookmarkedQuestions: Bookmarks };
         if (id.startsWith('@/') || id.startsWith('.')) {
             const base = id.startsWith('@/') ? path.resolve(id.slice(2)) : path.resolve(path.dirname(file), id);
@@ -108,20 +108,23 @@ test('every chapter routes to its own quiz and passes unchanged questions and ID
             assert.equal(runner.props.subjectId, subjectId);
             assert.equal(runner.props.chapterId, chapter.id);
             assert.equal(runner.props.questions, chapter.questions);
-            assert.equal(runner.props.requestedQuestionId, null);
-            assert.ok(runner.key.endsWith(`${subjectId}=2${chapter.id}`));
+            // The key remounts the quiz (and its progress state) when the chapter changes.
+            assert.equal(runner.key, `${subjectId}:${chapter.id}`);
         }
     }
 });
 
-test('quiz route passes the requested question ID without changing the question collection', async () => {
-    const chapter = subjects.blockchain.chapters[0];
-    const questionId = chapter.questions[3].id;
-    const runner = findRunner(await page(quizPage, 'blockchain', chapter.id, { questionId }));
-    assert.equal(runner.props.requestedQuestionId, questionId);
-    assert.equal(runner.props.questions, chapter.questions);
-    const invalid = findRunner(await page(quizPage, 'blockchain', chapter.id, { questionId: ['a', 'b'] }));
-    assert.equal(invalid.props.requestedQuestionId, null);
+test('quiz route is prerendered for every chapter and never reads searchParams', () => {
+    const route = load('app/quiz/[subjectId]/[chapterId]/page.tsx');
+    const plain = value => JSON.parse(JSON.stringify(value));
+    assert.deepEqual(plain(route.generateStaticParams()), Object.entries(subjects).flatMap(([subjectId, subject]) =>
+        subject.chapters.map(chapter => ({ subjectId, chapterId: chapter.id }))));
+    assert.equal(route.dynamicParams, false);
+    // Reading searchParams here would make Next render the page on every request.
+    const source = fs.readFileSync('app/quiz/[subjectId]/[chapterId]/page.tsx', 'utf8');
+    assert.ok(!/searchParams/.test(source.replace(/\/\/.*$/gm, '')), 'quiz page must not read searchParams');
+    const chapter = fs.readFileSync('components/QuizChapter.tsx', 'utf8');
+    assert.ok(chapter.includes('useSearchParams') && chapter.includes('<Suspense'));
 });
 
 test('invalid subjects and chapters call notFound, including chapters from another subject', async () => {

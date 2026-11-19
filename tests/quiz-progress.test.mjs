@@ -125,3 +125,14 @@ test('review loader preserves the snapshot and good answers when another submitt
     assert.equal(restored.currentIndex, 1);
     assert.equal(Object.keys(restored.answers).length, 1);
 });
+
+test('deep link ID comes from exactly one non-empty questionId parameter', () => {
+    const idOf = query => progress.questionIdFromSearchParams(new URLSearchParams(query));
+    assert.equal(idOf('questionId=q2'), 'q2');
+    assert.equal(idOf('questionId=db-s9-q005&utm=x'), 'db-s9-q005');
+    assert.equal(idOf(''), null);
+    assert.equal(idOf('other=1'), null);
+    assert.equal(idOf('questionId='), null);
+    // Repeated parameters are ambiguous, so none is chosen.
+    assert.equal(idOf('questionId=a&questionId=b'), null);
+});

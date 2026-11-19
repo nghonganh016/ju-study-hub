@@ -36,6 +36,13 @@ export function restoreProgress(raw: string | null, questions: readonly Progress
     return { currentIndex, answers };
 }
 
+// A deep link names one question. An empty or repeated parameter is ambiguous, so
+// it selects nothing and the quiz falls back to the saved position.
+export function questionIdFromSearchParams(params: { getAll(name: string): string[] }) {
+    const values = params.getAll("questionId");
+    return values.length === 1 && values[0] ? values[0] : null;
+}
+
 export function questionIndexFromLink(questions: readonly ProgressQuestion[], questionId: string | null | undefined, fallbackIndex: number) {
     const index = questionId ? questions.findIndex(question => question.id === questionId) : -1;
     return index >= 0 ? index : fallbackIndex;

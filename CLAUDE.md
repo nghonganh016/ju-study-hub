@@ -49,7 +49,7 @@ Ju đang hướng tới: refactor cho clean và tái lập được, thêm tính
 | `/` | Chọn môn, link Câu đã lưu, Ôn câu sai (có đếm), Thi thử |
 | `/subjects/[subjectId]` | Danh sách chapter kèm `LevelProgress`; card link thẳng vào quiz. Build tĩnh (`generateStaticParams`, `dynamicParams = false`) |
 | `/subjects/[subjectId]/[chapterId]` | Trang giới thiệu chapter, hiện không có link nào trỏ tới. Build tĩnh như trên |
-| `/quiz/[subjectId]/[chapterId]?questionId=` | Quiz thường qua `QuizRunner`; `questionId` mở một câu cụ thể |
+| `/quiz/[subjectId]/[chapterId]?questionId=` | Quiz thường qua `QuizChapter` và `QuizRunner`; `questionId` mở một câu cụ thể. Build tĩnh; trang không được đọc `searchParams` |
 | `/review` | `ReviewMistakes`: chọn phạm vi và ôn câu sai |
 | `/bookmarks` | `BookmarkedQuestions`: chỉ nhận prompt và ID, không nhận đáp án |
 | `/bookmarks/practice` | `BookmarkPractice`: lượt luyện câu đã lưu |
@@ -60,6 +60,7 @@ Ju đang hướng tới: refactor cho clean và tái lập được, thêm tính
 
 ## Luồng tương tác
 
+- `components/QuizChapter.tsx` là wrapper client của trang quiz: đọc `?questionId=` bằng `useSearchParams` (bắt buộc bọc `Suspense` khi build tĩnh), rồi mới mount `QuizRunner`. Nhờ vậy `requestedQuestionId` đã đúng ngay lần render đầu và hook chọn câu mở đầu trước khi khôi phục tiến độ. Hook không đổi; `tests/use-quiz-progress.test.mjs` bảo vệ các thứ tự đổi giá trị, `tests/subjects.test.mjs` bảo vệ trang không đọc `searchParams`.
 - `components/QuizRunner.tsx` dùng chung cho mode `quiz`, `review`, `bookmark`: URL, focus, phím tắt (1 đến 4, mũi tên trái phải, Enter), feedback, ghi câu sai, bookmark và render `QuizQuestion`, `QuizNavigation`, `QuizResult`, `QuizCompanion`.
 - `hooks/useQuizProgress.ts` giữ câu hiện tại, đáp án `{ optionId, isSubmitted }`, trang navigator. Khôi phục trong `queueMicrotask` sau mount và chỉ ghi khi `restoredKey === storageKey`, để Strict Mode và hydration không ghi đè dữ liệu cũ. Mode `review` và `bookmark` báo tiến độ lên component cha qua callback, không tự ghi storage.
 - Câu sai: chấm sai ở quiz thường hoặc Thi thử thì thêm vào kho; đúng trong Review thì xoá; đúng ở quiz thường không xoá; bỏ trống trong Thi thử không thêm.
@@ -99,19 +100,19 @@ Mọi truy cập `localStorage` đi qua `localStudyStorage` trong `lib/storage.t
 
 - `npm test` chạy `node --test tests/*.test.mjs`, không có framework. Test tự transpile TS bằng `typescript.transpileModule` rồi chạy trong `vm`, nên module được test chỉ nên import `@/...` hoặc đường dẫn tương đối tới file `.ts`. Import package ngoài sẽ làm loader của test báo lỗi.
 - Thêm logic mới vào `lib/` dạng hàm thuần, nhận storage, thời gian và random qua tham số, để test được bằng loader này.
-- Baseline 19/11/2026: 126/126 test đạt, 1202 câu. Số này đổi mỗi khi thêm test hoặc câu; cập nhật cả `README.md` khi thay đổi.
+- Baseline 19/11/2026: 128/128 test đạt, 1202 câu. Số này đổi mỗi khi thêm test hoặc câu; cập nhật cả `README.md` khi thay đổi.
 
 ## Nợ kỹ thuật đã biết
 
 Xoá mục khi đã xử lý.
 
 - `/review`, `/bookmarks/practice`, `/exam` truyền toàn bộ catalog, gồm đáp án và giải thích, làm props cho client component; payload tăng theo số câu.
-- Trang quiz `/quiz/[subjectId]/[chapterId]` vẫn render động vì đọc `searchParams` (`?questionId=`). Muốn build tĩnh phải chuyển việc đọc deep link sang client (`useSearchParams` trong Suspense), chạm vào `useQuizProgress`; cần test regression deep link trước.
+- HTML tĩnh của mọi trang chỉ chứa màn hình "Đang bảo vệ dữ liệu học..." của `StorageBootstrapGate`; nội dung thật chỉ có sau khi gate xong ở client. Đây là thiết kế hiện tại của Stage 1, không phải lỗi của từng trang.
 - Logic pending map lặp giữa `lib/bookmarks.ts` và `lib/mistakes.ts`; mẫu record tạm trong bộ nhớ lặp giữa `lib/bookmark-practice.ts` và `lib/exam.ts`.
 - `QuizRunner` nhận khoảng 20 props cho ba mode; refactor cần test trước.
 - `QuizQuestion` chỉ hiện `source`; `sources[]` chỉ hiện trong `ExamApp`.
 - Blockchain `session-6` đến `session-8` có `revision: 0`, các chapter khác bắt đầu từ 1.
 - Catalog vẫn là toàn bộ ngân hàng: mỗi lần mở một trang Lazy tải cả chunk dù người học chỉ cần vài chapter, và chunk lớn dần theo số câu. Tải theo chapter cần tách chỉ mục (ID, tiêu đề) khỏi nội dung, vì `ReviewMistakes` coi câu không có trong catalog là "không còn trong ngân hàng" (cảnh báo và bỏ khỏi lượt); nên làm cùng thiết kế Supabase.
-- `MistakeLink` nhận `questionCatalog` (1202 ref) qua props: trang chủ khoảng 118 KB thô (8 KB gzip), mỗi trang quiz thêm khoảng 100 KB thô. Chưa xử lý.
+- `MistakeLink` nhận `questionCatalog` (1202 ref) qua props: trang chủ khoảng 118 KB thô (8 KB gzip), mỗi trang quiz thêm khoảng 100 KB thô (cả trang quiz 170 KB thô, 19 KB gzip). Trang quiz giờ là file tĩnh cache được nên chi phí chỉ là băng thông; chưa xử lý. Rút gọn cần định dạng chỉ mục gọn hơn hoặc file chỉ mục sinh sẵn, kèm test chống lệch với registry.
 - Rủi ro chưa kiểm thử: nếu IndexedDB không dùng được, `StorageBootstrapGate` chặn toàn site.
 - `.gitignore` ignore toàn bộ `.env*`, kể cả `.env.example`.

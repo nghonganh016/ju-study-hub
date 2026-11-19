@@ -29,6 +29,7 @@ node node_modules/next/dist/bin/next build --webpack
 | `data/subjects.ts` | Registry hai môn, ID dùng trong URL và kho tiến độ |
 | `data/blockchain/`, `data/database/` | Các `Chapter` và mảng chapter của từng môn |
 | `types/quiz.ts` | Kiểu dữ liệu câu hỏi, đáp án, chapter và metadata nguồn |
+| `components/QuizChapter.tsx` | Đọc `?questionId=` ở client (trong Suspense) rồi mount `QuizRunner`; giữ trang quiz build tĩnh |
 | `components/QuizRunner.tsx` | Ghép UI quiz và Review; xử lý shortcut, focus, feedback, mistakes và bookmark |
 | `hooks/useQuizProgress.ts` | State câu/đáp án, khôi phục/lưu/reset tiến độ và số liệu chấm |
 | `components/LazyCatalog.tsx` | Tải lười ngân hàng câu hỏi cho Review, Bookmark, luyện bookmark và Thi thử, để trang chỉ gửi vỏ nhỏ |
@@ -40,7 +41,7 @@ node node_modules/next/dist/bin/next build --webpack
 | `tests/` | Test `.test.mjs` dùng Node test runner |
 | `public/references/`, `docs/` | PDF tham khảo và tài liệu dự án |
 
-Các route `/subjects/[subjectId]` và `/quiz/[subjectId]/[chapterId]` đọc registry rồi kiểm tra ID trước khi render. `?questionId=<id>` mở một câu cụ thể trong quiz. Chi tiết luồng dữ liệu và cách thêm môn/chapter nằm ở [tài liệu kiến trúc](docs/multi-subject-architecture.md).
+Các route `/subjects/[subjectId]` và `/quiz/[subjectId]/[chapterId]` đọc registry rồi kiểm tra ID trước khi render. Trang quiz được build tĩnh cho từng chapter; `?questionId=<id>` mở một câu cụ thể và được đọc ở trình duyệt bởi `components/QuizChapter.tsx`. Chi tiết luồng dữ liệu và cách thêm môn/chapter nằm ở [tài liệu kiến trúc](docs/multi-subject-architecture.md).
 
 ## Lưu tiến độ
 
