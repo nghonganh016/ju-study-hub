@@ -3,26 +3,47 @@
 -- bookmarks, mistakes, review_rounds, or the previously applied core migration.
 begin;
 
-create role studyhub_quiz_rpc nologin noinherit nobypassrls;
-grant usage on schema public, auth to studyhub_quiz_rpc;
-grant execute on function auth.uid() to studyhub_quiz_rpc;
+-- Roles belong to the whole cluster and survive a database reset, so creation must
+-- be repeatable. An existing role is reused; the grants below are idempotent.
+do $$
+begin
+    if not exists (select 1 from pg_catalog.pg_roles where rolname = 'studyhub_quiz_rpc') then
+        create role studyhub_quiz_rpc nologin noinherit nobypassrls;
+    end if;
+end
+$$;
+grant usage on schema public to studyhub_quiz_rpc;
 grant select on public.quiz_progress to studyhub_quiz_rpc;
 grant insert (user_id, subject_id, chapter_id, current_question_id, answers,
     reset_at, last_operation_id) on public.quiz_progress to studyhub_quiz_rpc;
 grant update (current_question_id, answers, reset_at, last_operation_id)
     on public.quiz_progress to studyhub_quiz_rpc;
 
+-- The definer role cannot get USAGE on schema auth: it is owned by supabase_admin and
+-- the migration role has no grant option on it (observed on the local stack). This
+-- helper is owned by the migration role, which can use schema auth, and returns the
+-- JWT subject through auth.uid() itself. Only the definer role may call it.
+create function public.studyhub_current_uid()
+returns uuid
+language sql
+stable
+security definer
+set search_path = ''
+as $$ select auth.uid() $$;
+revoke all on function public.studyhub_current_uid() from public, anon, authenticated, service_role;
+grant execute on function public.studyhub_current_uid() to studyhub_quiz_rpc;
+
 -- The function owner is not the table owner and cannot bypass RLS. Policies
 -- also constrain the definer role to the JWT owner, independently of the
 -- explicit owner predicates inside the function.
 create policy quiz_progress_rpc_select_own on public.quiz_progress
-    for select to studyhub_quiz_rpc using (user_id = (select auth.uid()));
+    for select to studyhub_quiz_rpc using (user_id = (select public.studyhub_current_uid()));
 create policy quiz_progress_rpc_insert_own on public.quiz_progress
-    for insert to studyhub_quiz_rpc with check (user_id = (select auth.uid()));
+    for insert to studyhub_quiz_rpc with check (user_id = (select public.studyhub_current_uid()));
 create policy quiz_progress_rpc_update_own on public.quiz_progress
     for update to studyhub_quiz_rpc
-    using (user_id = (select auth.uid()))
-    with check (user_id = (select auth.uid()));
+    using (user_id = (select public.studyhub_current_uid()))
+    with check (user_id = (select public.studyhub_current_uid()));
 
 create function public.cas_quiz_progress(
     p_subject_id text,
@@ -40,7 +61,7 @@ security definer
 set search_path = ''
 as $$
 declare
-    v_user_id uuid := auth.uid();
+    v_user_id uuid := public.studyhub_current_uid();
     v_row public.quiz_progress%rowtype;
     v_reset_at timestamptz;
     v_snapshot_matches boolean;
@@ -158,13 +179,9 @@ begin
 end;
 $$;
 
--- PostgreSQL requires the new function owner to have CREATE on its schema at
--- ownership transfer time. The temporary grant is removed before commit.
-grant create on schema public to studyhub_quiz_rpc;
-alter function public.cas_quiz_progress(text, text, bigint, uuid, text, text, jsonb)
-    owner to studyhub_quiz_rpc;
-revoke create on schema public from studyhub_quiz_rpc;
-
+-- Function ACL first, while the migration role still owns the function. After the
+-- ownership transfer it could only revoke privileges it granted itself, so the
+-- public/anon defaults would silently remain.
 revoke all on function public.cas_quiz_progress(text, text, bigint, uuid, text, text, jsonb)
     from public, anon, authenticated, service_role;
 grant execute on function public.cas_quiz_progress(text, text, bigint, uuid, text, text, jsonb)
@@ -175,5 +192,17 @@ grant execute on function public.cas_quiz_progress(text, text, bigint, uuid, tex
 revoke update (current_question_id, answers, reset_at, last_operation_id)
     on public.quiz_progress from authenticated;
 revoke insert, update on public.quiz_progress from public, anon, authenticated;
+
+-- ALTER FUNCTION ... OWNER TO needs two things (PostgreSQL 17 docs): the executing
+-- role can SET ROLE to the new owner, and the new owner has CREATE on the schema.
+-- The migration role (postgres, CREATEROLE, not superuser) only receives ADMIN
+-- OPTION on a role it creates, because createrole_self_grant is empty. Grant SET
+-- and CREATE only for the transfer and remove both before commit.
+grant studyhub_quiz_rpc to current_user with set true, inherit false;
+grant create on schema public to studyhub_quiz_rpc;
+alter function public.cas_quiz_progress(text, text, bigint, uuid, text, text, jsonb)
+    owner to studyhub_quiz_rpc;
+revoke create on schema public from studyhub_quiz_rpc;
+revoke studyhub_quiz_rpc from current_user;
 
 commit;
