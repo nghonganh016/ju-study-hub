@@ -6,6 +6,13 @@ type ChapterPageProps = {
     params: Promise<{ subjectId: string; chapterId: string }>;
 };
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return Object.entries(subjects).flatMap(([subjectId, subject]) =>
+        subject.chapters.map((chapter) => ({ subjectId, chapterId: chapter.id })));
+}
+
 export default async function ChapterPage({ params }: ChapterPageProps) {
     const { subjectId, chapterId } = await params;
     if (!isValidSubject(subjectId)) notFound();

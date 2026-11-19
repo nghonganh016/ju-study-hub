@@ -8,6 +8,14 @@ type SubjectPageProps = {
     params: Promise<{ subjectId: string }>;
 };
 
+// Content lives in the repository, so every subject page is built once at build time.
+// Unknown IDs return 404 without rendering on the server.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return Object.keys(subjects).map((subjectId) => ({ subjectId }));
+}
+
 export default async function SubjectPage({ params }: SubjectPageProps) {
     const { subjectId } = await params;
     if (!isValidSubject(subjectId)) notFound();

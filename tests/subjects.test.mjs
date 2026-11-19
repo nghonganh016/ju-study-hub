@@ -151,3 +151,32 @@ test('empty chapters show a safe message and the selected subject back link', as
         subjects.database.chapters.pop();
     }
 });
+
+test('shared catalog derives every view from the registry without changing IDs or content', () => {
+    const { subjectSections, reviewCatalog, bookmarkCatalog } = load('data/catalog.ts');
+    const { examSections, examCatalog } = load('data/exam-catalog.ts');
+    const refs = Object.entries(subjects).flatMap(([subjectId, subject]) => subject.chapters
+        .flatMap(chapter => chapter.questions.map(question => [subjectId, chapter.id, question.id])));
+    const plain = value => JSON.parse(JSON.stringify(value));
+    assert.deepEqual(plain(subjectSections.map(section => section.id)), plain(Object.keys(subjects)));
+    for (const section of subjectSections) {
+        assert.deepEqual(plain(section.chapters.map(chapter => chapter.id)), plain(subjects[section.id].chapters.map(chapter => chapter.id)));
+    }
+    assert.equal(examSections, subjectSections);
+    for (const catalog of [reviewCatalog, bookmarkCatalog, examCatalog]) {
+        assert.deepEqual(plain(catalog.map(item => [item.subjectId, item.chapterId, item.questionId])), plain(refs));
+    }
+    assert.ok(reviewCatalog.every(item => item.question.id === item.questionId));
+    assert.ok(bookmarkCatalog.every(item => !('question' in item)));
+});
+
+test('subject and chapter routes list exactly the registry and reject unknown IDs at the router', () => {
+    const subjectRoute = load('app/subjects/[subjectId]/page.tsx');
+    const chapterRoute = load('app/subjects/[subjectId]/[chapterId]/page.tsx');
+    const plain = value => JSON.parse(JSON.stringify(value));
+    assert.deepEqual(plain(subjectRoute.generateStaticParams()), Object.keys(subjects).map(subjectId => ({ subjectId })));
+    assert.deepEqual(plain(chapterRoute.generateStaticParams()), Object.entries(subjects).flatMap(([subjectId, subject]) =>
+        subject.chapters.map(chapter => ({ subjectId, chapterId: chapter.id }))));
+    assert.equal(subjectRoute.dynamicParams, false);
+    assert.equal(chapterRoute.dynamicParams, false);
+});

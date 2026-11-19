@@ -22,7 +22,8 @@ Ju đang hướng tới: refactor cho clean và tái lập được, thêm tính
 - `data/<subject>/index.ts`: mảng chapter, thứ tự mảng là thứ tự hiển thị.
   - Blockchain: `chapter-1`, `session-3` đến `session-8`.
   - Database: `session-1` đến `session-9`, `sample-midterm-test`.
-- `data/exam-catalog.ts`: catalog và sections cho Thi thử, có `contentRevision`.
+- `data/catalog.ts`: nơi duy nhất dựng các view từ registry cho client: `subjectSections` (môn và chapter, dùng cho bộ chọn phạm vi), `reviewCatalog` (đủ câu, dùng cho Review và luyện bookmark), `bookmarkCatalog` (chỉ prompt và ID). Trang mới cần catalog thì dùng module này, không tự dựng lại.
+- `data/exam-catalog.ts`: catalog Thi thử có `contentRevision`; `examSections` chính là `subjectSections`.
 - `types/quiz.ts`: `Chapter { id, title, description, revision, questions }` và `Question { id, prompt, options[{ id, text }], correctOptionId, explanation, source?, topic?, difficulty?, sources? }`. `QuestionSource` có hai loại `lecture` và `documentation`.
 - Quy ước ID câu: Blockchain `bc-session3-q001`, Database `db-s9-q001`. Option ID là `a` đến `d`; phím tắt 1 đến 4 map cố định sang `a` đến `d`.
 - Hai style file: Blockchain viết object literal TS; Database dùng key có ngoặc kép, sinh từ file nguồn trong `docs/`.
@@ -45,8 +46,8 @@ Ju đang hướng tới: refactor cho clean và tái lập được, thêm tính
 | Route | Vai trò |
 | --- | --- |
 | `/` | Chọn môn, link Câu đã lưu, Ôn câu sai (có đếm), Thi thử |
-| `/subjects/[subjectId]` | Danh sách chapter kèm `LevelProgress`; card link thẳng vào quiz |
-| `/subjects/[subjectId]/[chapterId]` | Trang giới thiệu chapter, hiện không có link nào trỏ tới |
+| `/subjects/[subjectId]` | Danh sách chapter kèm `LevelProgress`; card link thẳng vào quiz. Build tĩnh (`generateStaticParams`, `dynamicParams = false`) |
+| `/subjects/[subjectId]/[chapterId]` | Trang giới thiệu chapter, hiện không có link nào trỏ tới. Build tĩnh như trên |
 | `/quiz/[subjectId]/[chapterId]?questionId=` | Quiz thường qua `QuizRunner`; `questionId` mở một câu cụ thể |
 | `/review` | `ReviewMistakes`: chọn phạm vi và ôn câu sai |
 | `/bookmarks` | `BookmarkedQuestions`: chỉ nhận prompt và ID, không nhận đáp án |
@@ -97,15 +98,15 @@ Mọi truy cập `localStorage` đi qua `localStudyStorage` trong `lib/storage.t
 
 - `npm test` chạy `node --test tests/*.test.mjs`, không có framework. Test tự transpile TS bằng `typescript.transpileModule` rồi chạy trong `vm`, nên module được test chỉ nên import `@/...` hoặc đường dẫn tương đối tới file `.ts`. Import package ngoài sẽ làm loader của test báo lỗi.
 - Thêm logic mới vào `lib/` dạng hàm thuần, nhận storage, thời gian và random qua tham số, để test được bằng loader này.
-- Baseline 19/11/2026: 121/121 test đạt, 1202 câu. Số này đổi mỗi khi thêm test hoặc câu; cập nhật cả `README.md` khi thay đổi.
+- Baseline 19/11/2026: 123/123 test đạt, 1202 câu. Số này đổi mỗi khi thêm test hoặc câu; cập nhật cả `README.md` khi thay đổi.
 
 ## Nợ kỹ thuật đã biết
 
 Xoá mục khi đã xử lý.
 
 - `/review`, `/bookmarks/practice`, `/exam` truyền toàn bộ catalog, gồm đáp án và giải thích, làm props cho client component; payload tăng theo số câu.
-- Các route động chưa có `generateStaticParams`, dù nội dung cố định trong repo.
-- Code dựng `sections` và `catalog` lặp lại ở `app/review`, `app/bookmarks`, `app/bookmarks/practice` và `data/exam-catalog.ts`. Logic pending map lặp giữa `lib/bookmarks.ts` và `lib/mistakes.ts`.
+- Trang quiz `/quiz/[subjectId]/[chapterId]` vẫn render động vì đọc `searchParams` (`?questionId=`). Muốn build tĩnh phải chuyển việc đọc deep link sang client (`useSearchParams` trong Suspense), chạm vào `useQuizProgress`; cần test regression deep link trước.
+- Logic pending map lặp giữa `lib/bookmarks.ts` và `lib/mistakes.ts`; mẫu record tạm trong bộ nhớ lặp giữa `lib/bookmark-practice.ts` và `lib/exam.ts`.
 - `QuizRunner` nhận khoảng 20 props cho ba mode; refactor cần test trước.
 - `QuizQuestion` chỉ hiện `source`; `sources[]` chỉ hiện trong `ExamApp`.
 - Blockchain `session-6` đến `session-8` có `revision: 0`, các chapter khác bắt đầu từ 1.
