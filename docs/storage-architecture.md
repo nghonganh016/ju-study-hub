@@ -27,3 +27,32 @@ Thi thử đọc record sau mount, kiểm tra `attemptId` trước mỗi cập n
 UI hiện cập nhật bằng state trực tiếp, sự kiện `ju-study-hub:mistakes-changed` cho số câu sai cùng trang, và các sự kiện browser `storage`, `focus`, `pageshow` ở nơi cần thiết. Sự kiện `storage` chỉ đến tab khác, không đến chính trang ghi dữ liệu. Không thêm bus sự kiện mới vì các màn hình hiện có đã có đường cập nhật phù hợp.
 
 `StudyStorage` cố ý đồng bộ vì `localStorage` và hiệu ứng hiện tại đồng bộ. Không thể thay adapter này trực tiếp bằng lời gọi Supabase bất đồng bộ. Giai đoạn cloud cần thiết kế lớp đồng bộ bất đồng bộ riêng ở ranh giới state/hook và quy tắc đối chiếu dữ liệu. Trước khi triển khai phải chốt danh tính và quyền sở hữu dữ liệu, nhập dữ liệu local lần đầu, xung đột giữa thiết bị, hoạt động offline, đổi tài khoản/đăng xuất, lỗi mạng và migration phiên bản. Chưa có bất kỳ chức năng nào trong số đó.
+
+## Tách dữ liệu theo danh tính (Stage 4B, chưa nối vào ứng dụng)
+
+Cập nhật: 20/11/2026. Hai module thuần, có test, **chưa file nào của ứng dụng import chúng**; hành vi ứng dụng không đổi. Nối vào ứng dụng là việc của Stage 4C.
+
+- `lib/identity.ts`: kiểu `Identity` (`{ kind: "guest" }` hoặc `{ kind: "user", userId }`), `GUEST`, `identityFromUserId`, `isValidIdentity`, ánh xạ khóa (`physicalKey`, `parseAccountKey`, `logicalKeyOf`) và `matchesStorageEvent` cho các listener `storage`.
+- `lib/scoped-storage.ts`: `scopedStorage(base, resolveIdentity)` bọc một `StudyStorage`; mọi khóa rơi vào không gian của danh tính hiện tại.
+
+| Danh tính | Khóa vật lý trong `localStorage` |
+| --- | --- |
+| Khách | Đúng khóa logic hiện nay, từng byte (ví dụ `ju-study-hub:bookmarks:v1`). Không đổi key hay schema. |
+| Tài khoản | `ju-study-hub-account:<userId>:<khóa logic>`, `userId` là UUID chữ thường. |
+
+Quy tắc đã chốt và được test bảo vệ:
+
+- **Tiền tố tài khoản khác tiền tố khách.** `ju-study-hub-account:` không bắt đầu bằng `ju-study-hub:`. Cổng Stage 1 (`readRawSource`) coi mọi khóa lạ dưới `ju-study-hub:` là lỗi và chặn cả ứng dụng, nên khóa tài khoản không được dùng tiền tố đó. Chỉ `lib/identity.ts` được nhắc tới chuỗi `ju-study-hub-account`; test quét mã nguồn để giữ điều này.
+- **Danh tính được đọc ở mỗi lần gọi**, không chốt lúc tạo adapter. Đổi tài khoản không cần adapter mới, dữ liệu mỗi bên giữ nguyên dưới khóa của bên đó, không bên nào xóa hay đọc được dữ liệu của bên kia.
+- **Danh tính hỏng thì ném lỗi, không bao giờ rơi về khách.** Khóa được tính **trước** khi chạm vào storage, nên danh tính sai không gây một lần đọc hay ghi nào. `userId` chỉ nhận UUID chữ thường chuẩn (chặn dấu hai chấm, đường dẫn, khoảng trắng, chữ hoa chưa chuẩn hóa).
+- **Khóa dưới tiền tố tài khoản bị từ chối** với cả khách lẫn tài khoản, và khóa không phải chuỗi cũng vậy, để một lỗi lập trình không thể ghi vào không gian của người khác.
+- **Lỗi của storage nền đi qua nguyên vẹn** (cùng một đối tượng lỗi), vì các module hiện có đã xử lý storage bị chặn hoặc đầy.
+- `matchesStorageEvent` trả `true` khi `event.key === null` (storage bị xóa cả), và chỉ khớp khóa của đúng chủ sở hữu; khóa của tài khoản khác hay của khách không làm listener của tài khoản hiện tại làm mới.
+
+Việc còn lại cho 4C (nêu ở đây để không bị bỏ sót):
+
+1. Cho `localStudyStorage` (hoặc lớp thay nó) đi qua `scopedStorage` với danh tính hiện tại, được xác định **trước khi** các component mount (cổng khởi động đã có sẵn chỗ để làm việc này).
+2. Đổi 4 listener `storage` (`BookmarkedQuestions`, `ExamApp`, `LevelProgress`, `QuizRunner`) từ `event.key === KEY` sang `matchesStorageEvent`.
+3. Tải lại trang khi danh tính đổi, vì `bookmarks`, `mistakes`, `exam` và `bookmark-practice` giữ biến cấp module (`pending`, `fallback`, `memory`) không gắn với danh tính; tab khác cũng phải phát hiện đổi tài khoản.
+4. Các module có `window.dispatchEvent` riêng (sự kiện `ju-study-hub:mistakes-changed`) cần được xem lại, vì sự kiện cùng tab không mang thông tin danh tính.
+5. `IndexedDB` staging của Stage 1 chụp **dữ liệu khách**; chưa quyết định có chụp dữ liệu tài khoản hay không (không cần ở Stage 4).
