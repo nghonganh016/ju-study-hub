@@ -12,6 +12,10 @@ const catalogExports = {};
 vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/bookmark-catalog.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { exports: catalogExports });
+const identityExports = {};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/identity.ts', 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { exports: identityExports });
 
 const bookmark = { subjectId: 'blockchain', chapterId: 'chapter-1', questionId: 'q1' };
 const catalog = [{ ...bookmark, subjectTitle: 'Blockchain', chapterTitle: 'Wallet', prompt: 'What is a wallet?' }];
@@ -42,6 +46,8 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync('components/BookmarkedQues
     if (id === 'next/navigation') return { useRouter: fakeReact.useRouter };
     if (id.endsWith('.css')) return { default: {} };
     if (id === '@/lib/bookmark-catalog') return catalogExports;
+    if (id === '@/lib/identity') return identityExports;
+    if (id === '@/lib/active-identity') return { getActiveIdentity: () => ({ kind: 'guest' }) };
     if (id === '@/lib/bookmark-practice') return {
         selectPracticeItems(refs, items, scope) { return refs.filter(ref =>
             items.some(item => JSON.stringify([item.subjectId, item.chapterId, item.questionId])

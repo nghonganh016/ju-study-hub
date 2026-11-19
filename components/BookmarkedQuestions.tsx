@@ -9,6 +9,8 @@ import { BOOKMARKS_KEY, bookmarkStorageStatus, flushBookmarks, readBookmarks,
 import { filterBookmarkEntries, resolveBookmarkEntries,
     type BookmarkQuestion, type BookmarkSection } from "@/lib/bookmark-catalog";
 import { readPractice, selectPracticeItems, startPractice, type PracticeRecord } from "@/lib/bookmark-practice";
+import { getActiveIdentity } from "@/lib/active-identity";
+import { matchesStorageEvent } from "@/lib/identity";
 import { mistakeId } from "@/lib/mistakes";
 
 type StorageStatus = ReturnType<typeof bookmarkStorageStatus>;
@@ -32,7 +34,7 @@ export default function BookmarkedQuestions({ catalog, sections }: { catalog: Bo
         };
         queueMicrotask(() => { if (!cancelled) sync(); });
         const onStorage = (event: StorageEvent) => {
-            if (event.key === BOOKMARKS_KEY || event.key === null) sync();
+            if (matchesStorageEvent(getActiveIdentity(), event.key, BOOKMARKS_KEY)) sync();
         };
         window.addEventListener("storage", onStorage);
         window.addEventListener("focus", sync);

@@ -12,6 +12,8 @@ import BookmarkButton from "@/components/BookmarkButton";
 import QuizNavigation, { QUESTIONS_PER_PAGE } from "@/components/QuizNavigation";
 import QuizResult from "@/components/QuizResult";
 import MistakeLink from "@/components/MistakeLink";
+import { getActiveIdentity } from "@/lib/active-identity";
+import { matchesStorageEvent } from "@/lib/identity";
 import { recordAttempt, type ReviewItem, type MistakeRef } from "@/lib/mistakes";
 import { addBookmark, BOOKMARKS_KEY, flushBookmarks, isBookmarked, isBookmarkPending,
     removeBookmark } from "@/lib/bookmarks";
@@ -59,7 +61,7 @@ export default function QuizRunner({ subjectId, subjectTitle, chapterId, chapter
         // Keep the server and first client render identical, including Strict Mode replays.
         queueMicrotask(() => { if (!cancelled) sync(); });
         const onStorage = (event: StorageEvent) => {
-            if (event.key === BOOKMARKS_KEY || event.key === null) sync();
+            if (matchesStorageEvent(getActiveIdentity(), event.key, BOOKMARKS_KEY)) sync();
         };
         window.addEventListener("storage", onStorage);
         window.addEventListener("focus", sync);

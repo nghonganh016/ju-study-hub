@@ -9,6 +9,8 @@ import consoleStyles from "@/components/QuizConsole.module.css";
 import styles from "@/components/Exam.module.css";
 import { EXAM_KEY, changeExamAnswer, createExam, examPool, incorrectExamRefs, moveExam, readExam, saveExam,
     submitExam, updateExam, type ExamCatalogItem, type ExamConfig, type ExamRecord } from "@/lib/exam";
+import { getActiveIdentity } from "@/lib/active-identity";
+import { matchesStorageEvent } from "@/lib/identity";
 import { MISTAKES_KEY, mistakeId, parseMistakes, recordAttempt } from "@/lib/mistakes";
 import { localStudyStorage } from "@/lib/storage";
 
@@ -118,7 +120,7 @@ export default function ExamApp({ catalog, sections, initialView }: {
     useEffect(() => {
         if (!loaded) return;
         const onStorage = (event: StorageEvent) => {
-            if (event.key !== EXAM_KEY && event.key !== null) return;
+            if (!matchesStorageEvent(getActiveIdentity(), event.key, EXAM_KEY)) return;
             const state = readExam();
             if (state.record) showRecord(state.record, state.saved);
             setError(state.error);

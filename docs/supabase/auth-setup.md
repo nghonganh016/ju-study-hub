@@ -20,7 +20,7 @@ Cập nhật: 20/11/2026. Tài liệu này là checklist để Ju tạo Google O
 | --- | --- | --- |
 | 4A | Cấu hình và tài liệu (tài liệu này) | **Xong 20/11/2026**: Ju đã tạo OAuth client và bật Google trên local; phía Supabase đã được kiểm tra (xem cuối tài liệu) |
 | 4B | Hàm thuần: kiểu danh tính, tiền tố khóa, adapter tách theo danh tính, kèm test | **Xong 20/11/2026** (`lib/identity.ts`, `lib/scoped-storage.ts`, 10 test); chưa nối vào ứng dụng. Chi tiết và việc còn lại cho 4C ở [storage-architecture.md](../storage-architecture.md) |
-| 4C | Nối adapter vào cổng khởi động, sửa 4 chỗ nghe `storage`, tải lại khi đổi danh tính | Chưa làm |
+| 4C | Nối adapter vào cổng khởi động, sửa 4 chỗ nghe `storage`, tải lại khi đổi danh tính | **Xong 20/11/2026**: `localStudyStorage` đi qua danh tính, cổng xác định danh tính trước khi mount, 4 listener theo danh tính, tải lại khi đổi. Chưa có đăng nhập thật (4D). Chi tiết ở [storage-architecture.md](../storage-architecture.md) |
 | 4D | Thêm SDK, trạng thái đăng nhập, nút Google, đăng xuất, trang callback | Chưa làm |
 | 4E | Nghiệm thu: đổi tài khoản, reload, storage bị chặn, hồi quy | Chưa làm |
 

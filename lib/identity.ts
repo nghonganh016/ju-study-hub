@@ -30,6 +30,12 @@ export function isValidIdentity(value: unknown): value is Identity {
     return record.kind === "user" && keys.length === 2 && typeof record.userId === "string" && USER_ID.test(record.userId);
 }
 
+// Equal only when both are valid and name the same owner; a broken value is never "the same".
+export function sameIdentity(a: unknown, b: unknown): boolean {
+    if (!isValidIdentity(a) || !isValidIdentity(b)) return false;
+    return a.kind === "guest" ? b.kind === "guest" : b.kind === "user" && a.userId === b.userId;
+}
+
 export function parseAccountKey(key: string): { userId: string; logicalKey: string } | null {
     if (!key.startsWith(ACCOUNT_KEY_PREFIX)) return null;
     const rest = key.slice(ACCOUNT_KEY_PREFIX.length);

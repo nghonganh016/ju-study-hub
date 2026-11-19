@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getActiveIdentity } from "@/lib/active-identity";
+import { matchesStorageEvent } from "@/lib/identity";
 import { quizProgressKey, readLevelProgress, summarizeProgress } from "@/lib/quiz-progress";
 import { localStudyStorage } from "@/lib/storage";
 import styles from "@/components/LevelSelect.module.css";
@@ -23,7 +25,7 @@ export default function LevelProgress({ subjectId, chapterId, chapterTitle, ques
             }
         };
         const onStorage = (event: StorageEvent) => {
-            if (event.key === key || event.key === null) refresh();
+            if (matchesStorageEvent(getActiveIdentity(), event.key, key)) refresh();
         };
         refresh();
         window.addEventListener("focus", refresh);
