@@ -23,6 +23,7 @@ Ju đang hướng tới: refactor cho clean và tái lập được, thêm tính
   - Blockchain: `chapter-1`, `session-3` đến `session-8`.
   - Database: `session-1` đến `session-9`, `sample-midterm-test`.
 - `data/catalog.ts`: nơi duy nhất dựng các view từ registry cho client: `subjectSections` (môn và chapter, dùng cho bộ chọn phạm vi), `reviewCatalog` (đủ câu, dùng cho Review và luyện bookmark), `bookmarkCatalog` (chỉ prompt và ID). Trang mới cần catalog thì dùng module này, không tự dựng lại.
+- `components/LazyCatalog.tsx` là nơi duy nhất `import()` hai module catalog. Các trang `/review`, `/bookmarks`, `/bookmarks/practice`, `/exam`, `/exam/attempt` chỉ render wrapper `Lazy*` từ file này, nên HTML và RSC chỉ còn khoảng 7 KB và catalog (khoảng 217 KB gzip, một chunk dùng chung, cache được) tải sau khi mount. Không import `data/catalog`, `data/exam-catalog` hay `data/subjects` vào trang hoặc truyền catalog qua props từ server component, vì sẽ nhúng lại toàn bộ ngân hàng vào mỗi trang; `tests/lazy-catalog.test.mjs` kiểm tra điều này. Cơ chế tải: `lib/lazy-resource.ts` và `hooks/useLazyResource.ts` (có trạng thái lỗi và nút Thử lại).
 - `data/exam-catalog.ts`: catalog Thi thử có `contentRevision`; `examSections` chính là `subjectSections`.
 - `types/quiz.ts`: `Chapter { id, title, description, revision, questions }` và `Question { id, prompt, options[{ id, text }], correctOptionId, explanation, source?, topic?, difficulty?, sources? }`. `QuestionSource` có hai loại `lecture` và `documentation`.
 - Quy ước ID câu: Blockchain `bc-session3-q001`, Database `db-s9-q001`. Option ID là `a` đến `d`; phím tắt 1 đến 4 map cố định sang `a` đến `d`.
@@ -98,7 +99,7 @@ Mọi truy cập `localStorage` đi qua `localStudyStorage` trong `lib/storage.t
 
 - `npm test` chạy `node --test tests/*.test.mjs`, không có framework. Test tự transpile TS bằng `typescript.transpileModule` rồi chạy trong `vm`, nên module được test chỉ nên import `@/...` hoặc đường dẫn tương đối tới file `.ts`. Import package ngoài sẽ làm loader của test báo lỗi.
 - Thêm logic mới vào `lib/` dạng hàm thuần, nhận storage, thời gian và random qua tham số, để test được bằng loader này.
-- Baseline 19/11/2026: 123/123 test đạt, 1202 câu. Số này đổi mỗi khi thêm test hoặc câu; cập nhật cả `README.md` khi thay đổi.
+- Baseline 19/11/2026: 126/126 test đạt, 1202 câu. Số này đổi mỗi khi thêm test hoặc câu; cập nhật cả `README.md` khi thay đổi.
 
 ## Nợ kỹ thuật đã biết
 
@@ -110,5 +111,7 @@ Xoá mục khi đã xử lý.
 - `QuizRunner` nhận khoảng 20 props cho ba mode; refactor cần test trước.
 - `QuizQuestion` chỉ hiện `source`; `sources[]` chỉ hiện trong `ExamApp`.
 - Blockchain `session-6` đến `session-8` có `revision: 0`, các chapter khác bắt đầu từ 1.
+- Catalog vẫn là toàn bộ ngân hàng: mỗi lần mở một trang Lazy tải cả chunk dù người học chỉ cần vài chapter, và chunk lớn dần theo số câu. Tải theo chapter cần tách chỉ mục (ID, tiêu đề) khỏi nội dung, vì `ReviewMistakes` coi câu không có trong catalog là "không còn trong ngân hàng" (cảnh báo và bỏ khỏi lượt); nên làm cùng thiết kế Supabase.
+- `MistakeLink` nhận `questionCatalog` (1202 ref) qua props: trang chủ khoảng 118 KB thô (8 KB gzip), mỗi trang quiz thêm khoảng 100 KB thô. Chưa xử lý.
 - Rủi ro chưa kiểm thử: nếu IndexedDB không dùng được, `StorageBootstrapGate` chặn toàn site.
 - `.gitignore` ignore toàn bộ `.env*`, kể cả `.env.example`.

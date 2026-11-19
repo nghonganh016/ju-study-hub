@@ -31,6 +31,7 @@ node node_modules/next/dist/bin/next build --webpack
 | `types/quiz.ts` | Kiểu dữ liệu câu hỏi, đáp án, chapter và metadata nguồn |
 | `components/QuizRunner.tsx` | Ghép UI quiz và Review; xử lý shortcut, focus, feedback, mistakes và bookmark |
 | `hooks/useQuizProgress.ts` | State câu/đáp án, khôi phục/lưu/reset tiến độ và số liệu chấm |
+| `components/LazyCatalog.tsx` | Tải lười ngân hàng câu hỏi cho Review, Bookmark, luyện bookmark và Thi thử, để trang chỉ gửi vỏ nhỏ |
 | `components/LevelProgress.tsx` | Đọc tiến độ quiz thường trên card chapter |
 | `lib/quiz-progress.ts` | Khóa, khôi phục và tóm tắt tiến độ quiz thường |
 | `lib/storage.ts` | Interface lưu chuỗi đồng bộ và adapter `localStorage` dùng chung |

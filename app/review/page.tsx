@@ -1,6 +1,5 @@
-import { reviewCatalog, subjectSections } from "@/data/catalog";
-import ReviewMistakes from "@/components/ReviewMistakes";
+import { LazyReviewMistakes } from "@/components/LazyCatalog";
 
 export default function ReviewPage() {
-    return <ReviewMistakes catalog={reviewCatalog} sections={subjectSections} />;
+    return <LazyReviewMistakes />;
 }

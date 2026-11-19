@@ -25,7 +25,7 @@ function load(file) {
         if (id === 'next/link') return { default: props => React.createElement('a', props) };
         if (id.endsWith('.css')) return { default: {} };
         if (id === '@/components/QuizRunner') return { default: Runner };
-        if (id === '@/components/BookmarkedQuestions') return { default: Bookmarks };
+        if (id === '@/components/LazyCatalog') return { LazyBookmarkedQuestions: Bookmarks };
         if (id.startsWith('@/') || id.startsWith('.')) {
             const base = id.startsWith('@/') ? path.resolve(id.slice(2)) : path.resolve(path.dirname(file), id);
             const target = [base + '.ts', base + '.tsx', path.join(base, 'index.ts')].find(fs.existsSync);
@@ -83,10 +83,9 @@ test('homepage links to every subject and chapter cards open quizzes directly', 
     }
 });
 
-test('bookmarks page sends only question identity, titles and prompts to its client list', () => {
-    const tree = bookmarksPage();
-    assert.equal(tree.type, Bookmarks);
-    const { catalog, sections } = tree.props;
+test('bookmarks page defers the bank; its catalog holds only question identity, titles and prompts', () => {
+    assert.equal(bookmarksPage().type, Bookmarks);
+    const { bookmarkCatalog: catalog, subjectSections: sections } = load('data/catalog.ts');
     assert.equal(catalog.length, sections.reduce((count, subject) => count +
         subject.chapters.reduce((sum, chapter) => sum + subjects[subject.id].chapters.find(item => item.id === chapter.id).questions.length, 0), 0));
     for (const item of catalog) {

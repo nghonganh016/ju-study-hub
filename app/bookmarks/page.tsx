@@ -1,6 +1,5 @@
-import BookmarkedQuestions from "@/components/BookmarkedQuestions";
-import { bookmarkCatalog, subjectSections } from "@/data/catalog";
+import { LazyBookmarkedQuestions } from "@/components/LazyCatalog";
 
 export default function BookmarksPage() {
-    return <BookmarkedQuestions catalog={bookmarkCatalog} sections={subjectSections} />;
+    return <LazyBookmarkedQuestions />;
 }
