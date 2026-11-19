@@ -56,6 +56,6 @@ node node_modules/next/dist/bin/next build --webpack
 
 `npm test` chạy `node --test tests/*.test.mjs` bằng Node test runner có sẵn, không dùng framework mới. Test kiểm tra dữ liệu/registry, các module storage, Review, Bookmark và một số contract component. Chúng không thay thế kiểm tra tương tác thực tế trên trình duyệt. Nếu TypeScript báo thiếu `.next/types` ở checkout mới, tạo Next types bằng `node node_modules/next/dist/bin/next typegen` hoặc chạy build trước rồi chạy lại TypeScript.
 
-Baseline ngày 13/10/2026: `npm test` đạt 65/65 test sau Task 3. Database đã bỏ chapter thử `chapter-2` và rút Session 1 còn 58 câu theo quyết định của Ju. Xem [nhật ký](docs/progress.md) để biết phạm vi kiểm tra.
+Baseline ngày 19/11/2026: `npm test` đạt 121/121 test với 1202 câu (Blockchain 653, Database 549, gồm Database Session 1–9 và bài thi mẫu). Số test và số câu thay đổi theo từng task; xem [nhật ký](docs/progress.md) để biết phạm vi kiểm tra của từng lần.
 
 Quy tắc cộng tác và phạm vi thay đổi xem [AGENTS.md](AGENTS.md). Nhật ký kiểm tra nằm ở [docs/progress.md](docs/progress.md).

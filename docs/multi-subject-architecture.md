@@ -1,10 +1,10 @@
 # Kiến trúc nhiều môn học
 
-Cập nhật: 20/10/2026. Tài liệu mô tả code hiện tại. Lịch sử các thay đổi đã hoàn thành nằm trong `docs/progress.md`.
+Cập nhật: 19/11/2026. Tài liệu mô tả code hiện tại. Lịch sử các thay đổi đã hoàn thành nằm trong `docs/progress.md`.
 
 ## Registry và dữ liệu
 
-`data/subjects.ts` đăng ký `blockchain` và `database`. Khóa của mỗi mục là subject ID ổn định trong URL và key tiến độ. Mỗi mục có `title`, `description`, `accent` và `chapters`. Mảng chapter được nhập từ `data/blockchain/index.ts` hoặc `data/database/index.ts`; thứ tự mảng quyết định thứ tự hiển thị. Hiện Blockchain có `chapter-1` và Session 3–8; Database có Session 1–6 và bài thi mẫu `sample-midterm-test`. Chapter thử `database/chapter-2` không còn trong registry.
+`data/subjects.ts` đăng ký `blockchain` và `database`. Khóa của mỗi mục là subject ID ổn định trong URL và key tiến độ. Mỗi mục có `title`, `description`, `accent` và `chapters`. Mảng chapter được nhập từ `data/blockchain/index.ts` hoặc `data/database/index.ts`; thứ tự mảng quyết định thứ tự hiển thị. Hiện Blockchain có `chapter-1` và Session 3–8; Database có Session 1–9 và bài thi mẫu `sample-midterm-test`. Chapter thử `database/chapter-2` không còn trong registry.
 
 `types/quiz.ts` định nghĩa `Chapter`, `Question` và `QuestionSource`. Mỗi câu có ID, prompt, options, đáp án đúng và explanation. `source`, `topic`, `difficulty`, `sources` là metadata tùy chọn. `questionCatalog` từ registry chứa bộ ba ID môn/chapter/câu để đối chiếu kho câu sai; không sao chép toàn bộ nội dung câu vào đó. `data/exam-catalog.ts` tạo catalog Thi thử từ cùng registry, gồm cả câu hỏi và revision của chapter để chụp đề khi bắt đầu lượt thi.
 

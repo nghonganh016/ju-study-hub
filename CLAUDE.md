@@ -1,1 +1,113 @@
 @AGENTS.md
+
+# Bản đồ dự án cho Claude
+
+Phần này bổ sung cho `AGENTS.md`: quy tắc cộng tác và checklist kiểm tra nằm ở `AGENTS.md`, còn đây là kiến thức về code để làm việc nhanh hơn. Đối chiếu source ngày 19/11/2026. Source vẫn là nguồn sự thật; khi thấy mục nào lệch, báo Ju và đề xuất cập nhật.
+
+## Mục tiêu phát triển
+
+Ju đang hướng tới: refactor cho clean và tái lập được, thêm tính năng, sửa và thêm câu hỏi cho Blockchain và Database, tối ưu để nhiều người dùng, tích hợp database và đăng nhập. Ju cũng muốn học cách xây website nhiều người dùng, nên khi đụng tới các chủ đề đó hãy giải thích lý do thiết kế và đánh đổi.
+
+## Stack
+
+- Next.js 16.3.8 App Router, React 19.2, TypeScript strict, npm. Alias `@/*` trỏ về thư mục gốc.
+- Style: Tailwind 4 kết hợp CSS Modules trong `components/*.module.css` (phần lớn giao diện quiz dùng `QuizConsole.module.css`). Font Nunito và Baloo 2 qua `next/font`.
+- KaTeX qua `react-katex`, `@vercel/analytics`. Supabase CLI là devDependency; chưa có Supabase SDK trong app.
+- `params` và `searchParams` của page là Promise. Đọc `node_modules/next/dist/docs/` trước khi dùng API Next chưa chắc chắn.
+- `next dev` tự ghi block Next.js vào `AGENTS.md`; `CLAUDE.md` không bị ghi đè vì `AGENTS.md` đã chứa block đó.
+
+## Nội dung học
+
+- `data/subjects.ts`: registry `blockchain` và `database` với `title`, `description`, `accent` (`cyan` | `lavender`), `chapters`. Xuất `questionCatalog` (chỉ bộ ba ID), `SubjectId`, `isValidSubject()`.
+- `data/<subject>/index.ts`: mảng chapter, thứ tự mảng là thứ tự hiển thị.
+  - Blockchain: `chapter-1`, `session-3` đến `session-8`.
+  - Database: `session-1` đến `session-9`, `sample-midterm-test`.
+- `data/exam-catalog.ts`: catalog và sections cho Thi thử, có `contentRevision`.
+- `types/quiz.ts`: `Chapter { id, title, description, revision, questions }` và `Question { id, prompt, options[{ id, text }], correctOptionId, explanation, source?, topic?, difficulty?, sources? }`. `QuestionSource` có hai loại `lecture` và `documentation`.
+- Quy ước ID câu: Blockchain `bc-session3-q001`, Database `db-s9-q001`. Option ID là `a` đến `d`; phím tắt 1 đến 4 map cố định sang `a` đến `d`.
+- Hai style file: Blockchain viết object literal TS; Database dùng key có ngoặc kép, sinh từ file nguồn trong `docs/`.
+- `source` là link PDF `/references/<subject>-session-N-slides.pdf#page=N` trong `public/references/`. `sources[]` là metadata chi tiết.
+- `components/MathText.tsx` chỉ render công thức khi có `$...$` hoặc `$$...$$`. Ký tự `$` thường (toán tử MongoDB, tham số SQL `$1`) phải escape thành `\$` trong data.
+- `Chapter.revision` là revision nội dung; tăng khi sửa nội dung câu của chapter đó. Thi thử chụp giá trị này vào snapshot đề.
+
+### Thêm hoặc sửa câu hỏi
+
+1. Nguồn `.md` và `.json` đặt trong `docs/`, PDF slide trong `public/references/`.
+2. Tạo hoặc sửa `data/<subject>/session-N.ts`; giữ ID cũ, ID mới không trùng, escape `$`.
+3. Đăng ký chapter mới trong `index.ts`.
+4. Cập nhật có chủ đích baseline trong `tests/quiz-data.test.mjs` (số câu, revision, SHA-256 của thứ tự ID) và `tests/subjects.test.mjs`; mỗi session có `tests/session-N-reviewed.test.mjs` đối chiếu data với file nguồn.
+5. Chạy kiểm tra theo `AGENTS.md`, kiểm tra browser, ghi `docs/progress.md`.
+
+Đổi nghĩa câu hoặc option cũ ảnh hưởng tiến độ, câu sai và bookmark đã lưu theo ID; cần nêu tác động với Ju trước.
+
+## Route
+
+| Route | Vai trò |
+| --- | --- |
+| `/` | Chọn môn, link Câu đã lưu, Ôn câu sai (có đếm), Thi thử |
+| `/subjects/[subjectId]` | Danh sách chapter kèm `LevelProgress`; card link thẳng vào quiz |
+| `/subjects/[subjectId]/[chapterId]` | Trang giới thiệu chapter, hiện không có link nào trỏ tới |
+| `/quiz/[subjectId]/[chapterId]?questionId=` | Quiz thường qua `QuizRunner`; `questionId` mở một câu cụ thể |
+| `/review` | `ReviewMistakes`: chọn phạm vi và ôn câu sai |
+| `/bookmarks` | `BookmarkedQuestions`: chỉ nhận prompt và ID, không nhận đáp án |
+| `/bookmarks/practice` | `BookmarkPractice`: lượt luyện câu đã lưu |
+| `/exam`, `/exam/attempt` | `ExamApp`: cấu hình (10/20/30/tất cả câu; 15/30/60 phút hoặc không giới hạn) và làm bài |
+| `/dev/math`, `/dev/quiz-console` | Chỉ mở ở development |
+
+`app/layout.tsx` bọc toàn app trong `StorageBootstrapGate`.
+
+## Luồng tương tác
+
+- `components/QuizRunner.tsx` dùng chung cho mode `quiz`, `review`, `bookmark`: URL, focus, phím tắt (1 đến 4, mũi tên trái phải, Enter), feedback, ghi câu sai, bookmark và render `QuizQuestion`, `QuizNavigation`, `QuizResult`, `QuizCompanion`.
+- `hooks/useQuizProgress.ts` giữ câu hiện tại, đáp án `{ optionId, isSubmitted }`, trang navigator. Khôi phục trong `queueMicrotask` sau mount và chỉ ghi khi `restoredKey === storageKey`, để Strict Mode và hydration không ghi đè dữ liệu cũ. Mode `review` và `bookmark` báo tiến độ lên component cha qua callback, không tự ghi storage.
+- Câu sai: chấm sai ở quiz thường hoặc Thi thử thì thêm vào kho; đúng trong Review thì xoá; đúng ở quiz thường không xoá; bỏ trống trong Thi thử không thêm.
+- `ReviewMistakes` remount `QuizRunner` bằng `key={generation}`; `BookmarkPractice` dùng `roundId` làm key.
+- Thi thử có vòng đời riêng trong `lib/exam.ts` (hàm thuần, nhận `now` và `random` để test): Fisher-Yates trộn câu nhưng giữ thứ tự đáp án, snapshot nội dung câu, deadline tuyệt đối, tự nộp khi hết giờ. `mistakesApplied` chỉ bật sau khi xác nhận câu sai đã ghi bền.
+
+## Storage
+
+Mọi truy cập `localStorage` đi qua `localStudyStorage` trong `lib/storage.ts` (interface đồng bộ). Không thay trực tiếp interface này bằng lời gọi async.
+
+| Key | Module |
+| --- | --- |
+| `ju-study-hub:quiz-progress:<subjectId>:<chapterId>` (v1) | `lib/quiz-progress.ts` |
+| `ju-study-hub:mistakes:v1` | `lib/mistakes.ts`, event `ju-study-hub:mistakes-changed` |
+| `ju-study-hub:review-state:v2` (nguồn Review chính) | `lib/review-state.ts` |
+| `ju-study-hub:review-round:v1`, `ju-study-hub:review-progress:v1` | Legacy, chỉ đọc để migrate khi chưa có v2 |
+| `ju-study-hub:bookmarks:v1` | `lib/bookmarks.ts` |
+| `ju-study-hub:bookmark-practice:v1` | `lib/bookmark-practice.ts` |
+| `ju-study-hub:exam-attempt:v1` | `lib/exam.ts` |
+| IndexedDB `ju-study-hub-import-staging` | `lib/import-staging-capture.ts`, `lib/import-staging-idb.ts` |
+
+- Ref câu luôn là bộ ba `(subjectId, chapterId, questionId)`, mã hoá key bằng `JSON.stringify([...])` qua `mistakeId`.
+- Bookmark và câu sai giữ pending map trong bộ nhớ khi ghi lỗi rồi ghép lại với bản mới nhất khi ghi lại. Practice và Thi thử giữ record tạm trong bộ nhớ.
+- Parser kiểm tra version, bỏ phần hỏng và không tự xoá ref orphan (câu không còn trong catalog).
+- `StorageBootstrapGate` chụp raw các key trên vào IndexedDB trước khi render app (Stage 1 của kế hoạch Supabase). Thêm key mới mang prefix `ju-study-hub:` mà không khai báo trong `FIXED_RAW_KEYS` sẽ làm gate báo `unsupported-key` và chặn app.
+- Chi tiết schema: `docs/storage-architecture.md`.
+
+## Supabase, đăng nhập và database
+
+- Thiết kế: `docs/supabase/decisions.md` (D1 đến D10, đã duyệt), `implementation-plan.md` (Stage 0 đến 14), `data-model.md`, `cas-rpc-design.md`, `import-staging-design.md`. `schema-draft.sql` là bản nháp cũ, không áp dụng.
+- Đã làm: Stage 1 (raw capture và gate); migration core `supabase/migrations/20261022100804_create_core_schema.sql` với bốn bảng `quiz_progress`, `bookmarks`, `mistakes`, `review_rounds`, RLS owner, trigger revision, tombstone, không cấp DELETE. Đã kiểm chứng trên Supabase local (Stage 2C, `docs/supabase/core-migration-validation.md`).
+- Đang chặn: Stage 3B, RPC `cas_quiz_progress` lỗi `42501 must be able to SET ROLE`; SQL giữ ở `supabase/migrations/20261022175648_quiz_progress_cas_rpc.sql.stage3b-blocked`.
+- Chưa làm: Auth (dự kiến Google OAuth ở Stage 4), outbox local-first, import và sync. Practice và Thi thử thuộc giai đoạn mở rộng.
+- Nguyên tắc đã chốt: guest vẫn dùng local; không last-write-wins, dùng revision và CAS; tombstone thay cho xoá; không tự chuyển dữ liệu guest hoặc tài khoản A sang B; không đưa secret hoặc service role key vào browser hay repo. Mỗi stage dừng để Ju review; không tạo project cloud, áp migration production hay deploy khi chưa được yêu cầu.
+
+## Test
+
+- `npm test` chạy `node --test tests/*.test.mjs`, không có framework. Test tự transpile TS bằng `typescript.transpileModule` rồi chạy trong `vm`, nên module được test chỉ nên import `@/...` hoặc đường dẫn tương đối tới file `.ts`. Import package ngoài sẽ làm loader của test báo lỗi.
+- Thêm logic mới vào `lib/` dạng hàm thuần, nhận storage, thời gian và random qua tham số, để test được bằng loader này.
+- Baseline 19/11/2026: 121/121 test đạt, 1202 câu. Số này đổi mỗi khi thêm test hoặc câu; cập nhật cả `README.md` khi thay đổi.
+
+## Nợ kỹ thuật đã biết
+
+Xoá mục khi đã xử lý.
+
+- `/review`, `/bookmarks/practice`, `/exam` truyền toàn bộ catalog, gồm đáp án và giải thích, làm props cho client component; payload tăng theo số câu.
+- Các route động chưa có `generateStaticParams`, dù nội dung cố định trong repo.
+- Code dựng `sections` và `catalog` lặp lại ở `app/review`, `app/bookmarks`, `app/bookmarks/practice` và `data/exam-catalog.ts`. Logic pending map lặp giữa `lib/bookmarks.ts` và `lib/mistakes.ts`.
+- `QuizRunner` nhận khoảng 20 props cho ba mode; refactor cần test trước.
+- `QuizQuestion` chỉ hiện `source`; `sources[]` chỉ hiện trong `ExamApp`.
+- Blockchain `session-6` đến `session-8` có `revision: 0`, các chapter khác bắt đầu từ 1.
+- Rủi ro chưa kiểm thử: nếu IndexedDB không dùng được, `StorageBootstrapGate` chặn toàn site.
+- `.gitignore` ignore toàn bộ `.env*`, kể cả `.env.example`.

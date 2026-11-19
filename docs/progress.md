@@ -798,3 +798,9 @@
 - Tạo `data/database/session-9.ts` với 62 ID nguồn `db-s9-q001`–`db-s9-q062`, revision 1; giữ nguyên nội dung hiển thị và link trang PDF. Escape 92 ký tự `$` của toán tử MongoDB cho `MathText` hiển thị nguyên vẹn. Đăng ký chapter mà không đổi nội dung hoặc key storage session khác. Tổng toàn app từ 1140 lên 1202 câu; 0 giữ, 0 sửa, 0 bỏ, 62 thêm trong Session 9.
 - Test nguồn đối chiếu Markdown, JSON và TypeScript; test registry, ID, schema, progress, bookmark, Review, luyện bookmark và Thi thử đều đạt. Full suite 121/121 đạt; ESLint, TypeScript, production build Webpack và `git diff --check` đạt.
 - Browser production `localhost:3145`: quiz hiện 62 câu; câu 1 chấm đúng và link trang 6, câu 2 giữ nháp sau reload, toán tử `$group`/`$lookup`/`$size` hiện nguyên vẹn, nhóm cuối 51–62 và câu 62 mở đúng. Bookmark và chấm sai câu 62 làm Review tăng một câu; PDF trả HTTP 200. Chưa làm thủ công cả 62 câu trên browser; test tự động đã so toàn bộ nội dung. Không commit, push hoặc deploy.
+
+## 19/11/2026: Bước 1, đồng bộ tài liệu và metadata với source
+
+- Sửa ba chỗ lệch với source: `docs/multi-subject-architecture.md` ghi Database Session 1–9 (trước là 1–6) và đổi ngày cập nhật; `README.md` ghi baseline 121/121 test, 1202 câu (Blockchain 653, Database 549) thay cho 65/65; `app/layout.tsx` đổi metadata từ "Create Next App" sang "Ju Study Hub" kèm mô tả tiếng Việt. Không đổi logic, route, dữ liệu hay key storage.
+- Bổ sung phần bản đồ dự án vào `CLAUDE.md` (stack, nội dung học, route, storage, trạng thái Supabase, test, nợ kỹ thuật) và gỡ mục tài liệu lệch khỏi danh sách nợ.
+- `npm test` 121/121 đạt; ESLint, TypeScript `--noEmit --incremental false`, production build Webpack và `git diff --check` đạt. Production `next start` trả `<title>Ju Study Hub</title>` ở `/` và `/subjects/database`. Chưa kiểm tra trên tab trình duyệt thật. Không commit, push hoặc deploy.
