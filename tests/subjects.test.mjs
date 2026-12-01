@@ -24,8 +24,8 @@ function load(file) {
         if (id === 'next/navigation') return { notFound() { throw notFoundError; } };
         if (id === 'next/link') return { default: props => React.createElement('a', props) };
         if (id.endsWith('.css')) return { default: {} };
-        if (id === '@/components/QuizRunner') return { default: Runner };
-        if (id === '@/components/BookmarkedQuestions') return { default: Bookmarks };
+        if (id === '@/components/QuizChapter') return { default: Runner };
+        if (id === '@/components/LazyCatalog') return { LazyBookmarkedQuestions: Bookmarks };
         if (id.startsWith('@/') || id.startsWith('.')) {
             const base = id.startsWith('@/') ? path.resolve(id.slice(2)) : path.resolve(path.dirname(file), id);
             const target = [base + '.ts', base + '.tsx', path.join(base, 'index.ts')].find(fs.existsSync);
@@ -64,7 +64,7 @@ test('registry validates only own keys and reuses original chapter collections',
     for (const id of ['', 'missing', 'constructor', 'toString', '__proto__', 'Blockchain']) {
         assert.equal(isValidSubject(id), false);
     }
-    assert.deepEqual(Array.from(subjects.database.chapters, chapter => chapter.id), ['session-1', 'session-2', 'session-3', 'session-4', 'session-5', 'session-6', 'session-7', 'session-8', 'session-9', 'sample-midterm-test']);
+    assert.deepEqual(Array.from(subjects.database.chapters, chapter => chapter.id), ['session-1', 'session-2', 'session-3', 'session-4', 'session-5', 'session-6', 'session-7', 'session-8', 'session-9', 'session-10', 'session-11', 'sample-midterm-test']);
 });
 
 test('homepage links to every subject and chapter cards open quizzes directly', async () => {
@@ -83,10 +83,9 @@ test('homepage links to every subject and chapter cards open quizzes directly', 
     }
 });
 
-test('bookmarks page sends only question identity, titles and prompts to its client list', () => {
-    const tree = bookmarksPage();
-    assert.equal(tree.type, Bookmarks);
-    const { catalog, sections } = tree.props;
+test('bookmarks page defers the bank; its catalog holds only question identity, titles and prompts', () => {
+    assert.equal(bookmarksPage().type, Bookmarks);
+    const { bookmarkCatalog: catalog, subjectSections: sections } = load('data/catalog.ts');
     assert.equal(catalog.length, sections.reduce((count, subject) => count +
         subject.chapters.reduce((sum, chapter) => sum + subjects[subject.id].chapters.find(item => item.id === chapter.id).questions.length, 0), 0));
     for (const item of catalog) {
@@ -109,20 +108,23 @@ test('every chapter routes to its own quiz and passes unchanged questions and ID
             assert.equal(runner.props.subjectId, subjectId);
             assert.equal(runner.props.chapterId, chapter.id);
             assert.equal(runner.props.questions, chapter.questions);
-            assert.equal(runner.props.requestedQuestionId, null);
-            assert.ok(runner.key.endsWith(`${subjectId}=2${chapter.id}`));
+            // The key remounts the quiz (and its progress state) when the chapter changes.
+            assert.equal(runner.key, `${subjectId}:${chapter.id}`);
         }
     }
 });
 
-test('quiz route passes the requested question ID without changing the question collection', async () => {
-    const chapter = subjects.blockchain.chapters[0];
-    const questionId = chapter.questions[3].id;
-    const runner = findRunner(await page(quizPage, 'blockchain', chapter.id, { questionId }));
-    assert.equal(runner.props.requestedQuestionId, questionId);
-    assert.equal(runner.props.questions, chapter.questions);
-    const invalid = findRunner(await page(quizPage, 'blockchain', chapter.id, { questionId: ['a', 'b'] }));
-    assert.equal(invalid.props.requestedQuestionId, null);
+test('quiz route is prerendered for every chapter and never reads searchParams', () => {
+    const route = load('app/quiz/[subjectId]/[chapterId]/page.tsx');
+    const plain = value => JSON.parse(JSON.stringify(value));
+    assert.deepEqual(plain(route.generateStaticParams()), Object.entries(subjects).flatMap(([subjectId, subject]) =>
+        subject.chapters.map(chapter => ({ subjectId, chapterId: chapter.id }))));
+    assert.equal(route.dynamicParams, false);
+    // Reading searchParams here would make Next render the page on every request.
+    const source = fs.readFileSync('app/quiz/[subjectId]/[chapterId]/page.tsx', 'utf8');
+    assert.ok(!/searchParams/.test(source.replace(/\/\/.*$/gm, '')), 'quiz page must not read searchParams');
+    const chapter = fs.readFileSync('components/QuizChapter.tsx', 'utf8');
+    assert.ok(chapter.includes('useSearchParams') && chapter.includes('<Suspense'));
 });
 
 test('invalid subjects and chapters call notFound, including chapters from another subject', async () => {
@@ -150,4 +152,33 @@ test('empty chapters show a safe message and the selected subject back link', as
     } finally {
         subjects.database.chapters.pop();
     }
+});
+
+test('shared catalog derives every view from the registry without changing IDs or content', () => {
+    const { subjectSections, reviewCatalog, bookmarkCatalog } = load('data/catalog.ts');
+    const { examSections, examCatalog } = load('data/exam-catalog.ts');
+    const refs = Object.entries(subjects).flatMap(([subjectId, subject]) => subject.chapters
+        .flatMap(chapter => chapter.questions.map(question => [subjectId, chapter.id, question.id])));
+    const plain = value => JSON.parse(JSON.stringify(value));
+    assert.deepEqual(plain(subjectSections.map(section => section.id)), plain(Object.keys(subjects)));
+    for (const section of subjectSections) {
+        assert.deepEqual(plain(section.chapters.map(chapter => chapter.id)), plain(subjects[section.id].chapters.map(chapter => chapter.id)));
+    }
+    assert.equal(examSections, subjectSections);
+    for (const catalog of [reviewCatalog, bookmarkCatalog, examCatalog]) {
+        assert.deepEqual(plain(catalog.map(item => [item.subjectId, item.chapterId, item.questionId])), plain(refs));
+    }
+    assert.ok(reviewCatalog.every(item => item.question.id === item.questionId));
+    assert.ok(bookmarkCatalog.every(item => !('question' in item)));
+});
+
+test('subject and chapter routes list exactly the registry and reject unknown IDs at the router', () => {
+    const subjectRoute = load('app/subjects/[subjectId]/page.tsx');
+    const chapterRoute = load('app/subjects/[subjectId]/[chapterId]/page.tsx');
+    const plain = value => JSON.parse(JSON.stringify(value));
+    assert.deepEqual(plain(subjectRoute.generateStaticParams()), Object.keys(subjects).map(subjectId => ({ subjectId })));
+    assert.deepEqual(plain(chapterRoute.generateStaticParams()), Object.entries(subjects).flatMap(([subjectId, subject]) =>
+        subject.chapters.map(chapter => ({ subjectId, chapterId: chapter.id }))));
+    assert.equal(subjectRoute.dynamicParams, false);
+    assert.equal(chapterRoute.dynamicParams, false);
 });

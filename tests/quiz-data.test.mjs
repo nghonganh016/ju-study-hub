@@ -46,7 +46,9 @@ const expected = {
     'database/session-6': [50, 1, 'e9140610000b13c44a3eb1f13772816eaf9738c70bc80c2aeb25178f8740434b'],
     'database/session-7': [49, 1, '5c225e013fcd695c2d499cf204bf966b08b67dc99b073d7a656bc72c8c2f6b0b'],
     'database/session-8': [63, 1, 'a930cfb21d1131739efccbf75d6ba0ec83e461664cce44c1fd2536d1e8578bc8'],
-    'database/session-9': [62, 1, '4d68d45dda336ed4307690a5cd54d14bb470caa631a3668f33724d968adc5dee'],
+    'database/session-9': [74, 2, 'db2d52aace5b563db3cb6ab8a9563744c3acc8545575a5246efc554d594fe1c3'],
+    'database/session-10': [83, 1, '77d524ca5cfb1e91fc8313833f5e7ed64504e31b9dd2f99440ff07fc9d53ed0a'],
+    'database/session-11': [49, 1, '21ca5d7b797311995fa9fefbb0b33619a62c585982a2dd443b44d17783aef73b'],
     'database/sample-midterm-test': [40, 1, '07c8cdcfb25dcbc6a3a9ca550d4d7c08d54f71ce517506a97a6a0bcf4dfdabd9'],
 };
 
@@ -106,7 +108,7 @@ test('every rendered question has the supported schema and valid answer IDs', ()
             }
         }
     }
-    assert.equal(seenIds.size, 1202);
+    assert.equal(seenIds.size, 1346);
 });
 
 test('sample midterm has all 40 MCQs, validated answers and available lecture sources', () => {
@@ -359,7 +361,7 @@ test('Database Session 9 keeps progress and study-mode references scoped to curr
     assert.deepEqual(JSON.parse(JSON.stringify(rounds.createReviewRound(refs, catalog, rounds.ALL_SCOPE).map(item => item.questionId))), [current.questionId]);
     assert.deepEqual(JSON.parse(JSON.stringify(practice.selectPracticeItems(refs, catalog, { subjectId: 'database', chapterId: chapter.id })
         .map(item => item.questionId))), [current.questionId]);
-    assert.equal(exam.examPool(catalog, { subjectId: 'database', chapterId: chapter.id, count: 'all', minutes: null }).length, 62);
+    assert.equal(exam.examPool(catalog, { subjectId: 'database', chapterId: chapter.id, count: 'all', minutes: null }).length, 74);
 });
 
 test('Database Session 1 preserves supplied questions and links to actual lecture pages', () => {

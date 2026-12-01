@@ -27,3 +27,37 @@ Thi thử đọc record sau mount, kiểm tra `attemptId` trước mỗi cập n
 UI hiện cập nhật bằng state trực tiếp, sự kiện `ju-study-hub:mistakes-changed` cho số câu sai cùng trang, và các sự kiện browser `storage`, `focus`, `pageshow` ở nơi cần thiết. Sự kiện `storage` chỉ đến tab khác, không đến chính trang ghi dữ liệu. Không thêm bus sự kiện mới vì các màn hình hiện có đã có đường cập nhật phù hợp.
 
 `StudyStorage` cố ý đồng bộ vì `localStorage` và hiệu ứng hiện tại đồng bộ. Không thể thay adapter này trực tiếp bằng lời gọi Supabase bất đồng bộ. Giai đoạn cloud cần thiết kế lớp đồng bộ bất đồng bộ riêng ở ranh giới state/hook và quy tắc đối chiếu dữ liệu. Trước khi triển khai phải chốt danh tính và quyền sở hữu dữ liệu, nhập dữ liệu local lần đầu, xung đột giữa thiết bị, hoạt động offline, đổi tài khoản/đăng xuất, lỗi mạng và migration phiên bản. Chưa có bất kỳ chức năng nào trong số đó.
+
+## Tách dữ liệu theo danh tính (Stage 4B và 4C)
+
+Cập nhật: 20/11/2026. Lõi thuần ở 4B; từ 4C đã được nối vào ứng dụng. **Chưa có đăng nhập thật** (Stage 4D), nên mọi người dùng vẫn là khách và ứng dụng chạy y hệt trước đây; khác biệt chỉ xuất hiện khi nguồn danh tính trả về một tài khoản.
+
+- `lib/identity.ts`: kiểu `Identity` (`{ kind: "guest" }` hoặc `{ kind: "user", userId }`), `GUEST`, `identityFromUserId`, `isValidIdentity`, ánh xạ khóa (`physicalKey`, `parseAccountKey`, `logicalKeyOf`) và `matchesStorageEvent` cho các listener `storage`.
+- `lib/scoped-storage.ts`: `scopedStorage(base, resolveIdentity)` bọc một `StudyStorage`; mọi khóa rơi vào không gian của danh tính hiện tại.
+
+| Danh tính | Khóa vật lý trong `localStorage` |
+| --- | --- |
+| Khách | Đúng khóa logic hiện nay, từng byte (ví dụ `ju-study-hub:bookmarks:v1`). Không đổi key hay schema. |
+| Tài khoản | `ju-study-hub-account:<userId>:<khóa logic>`, `userId` là UUID chữ thường. |
+
+Quy tắc đã chốt và được test bảo vệ:
+
+- **Tiền tố tài khoản khác tiền tố khách.** `ju-study-hub-account:` không bắt đầu bằng `ju-study-hub:`. Cổng Stage 1 (`readRawSource`) coi mọi khóa lạ dưới `ju-study-hub:` là lỗi và chặn cả ứng dụng, nên khóa tài khoản không được dùng tiền tố đó. Chỉ `lib/identity.ts` được nhắc tới chuỗi `ju-study-hub-account`; test quét mã nguồn để giữ điều này.
+- **Danh tính được đọc ở mỗi lần gọi**, không chốt lúc tạo adapter. Đổi tài khoản không cần adapter mới, dữ liệu mỗi bên giữ nguyên dưới khóa của bên đó, không bên nào xóa hay đọc được dữ liệu của bên kia.
+- **Danh tính hỏng thì ném lỗi, không bao giờ rơi về khách.** Khóa được tính **trước** khi chạm vào storage, nên danh tính sai không gây một lần đọc hay ghi nào. `userId` chỉ nhận UUID chữ thường chuẩn (chặn dấu hai chấm, đường dẫn, khoảng trắng, chữ hoa chưa chuẩn hóa).
+- **Khóa dưới tiền tố tài khoản bị từ chối** với cả khách lẫn tài khoản, và khóa không phải chuỗi cũng vậy, để một lỗi lập trình không thể ghi vào không gian của người khác.
+- **Lỗi của storage nền đi qua nguyên vẹn** (cùng một đối tượng lỗi), vì các module hiện có đã xử lý storage bị chặn hoặc đầy.
+- `matchesStorageEvent` trả `true` khi `event.key === null` (storage bị xóa cả), và chỉ khớp khóa của đúng chủ sở hữu; khóa của tài khoản khác hay của khách không làm listener của tài khoản hiện tại làm mới.
+
+### Cách nối vào ứng dụng (Stage 4C)
+
+- `lib/storage.ts`: `localStudyStorage` giờ là `scopedStorage(browserStorage, getActiveIdentity)`. `browserStorage` (`window.localStorage` trần) là private; 9 module cũ vẫn import `localStudyStorage` và **không phải sửa**. Chỉ `lib/storage.ts`, bản chụp thô của Stage 1 (`lib/import-staging-idb.ts`) và `lib/identity-source.ts` được nhắc tới `localStorage`; test quét mã nguồn để giữ điều này, vì đọc thẳng `localStorage` sẽ bỏ qua không gian theo danh tính.
+- `lib/active-identity.ts`: danh tính của lần tải trang này. Được đặt **một lần** trước khi component nào đọc storage; đọc khi chưa đặt thì ném lỗi (không giả định là khách); đặt sang danh tính khác thì ném lỗi, vì các module `bookmarks`, `mistakes`, `exam`, `bookmark-practice` giữ biến cấp module không gắn với chủ sở hữu.
+- `lib/identity-source.ts`: nơi danh tính đến từ đâu. Hiện luôn là khách. **Chỉ ở development**, khóa `jsh-dev-identity` (giá trị là một user ID) cho phép đóng vai một tài khoản để kiểm tra cách ly mà không cần SDK; ở production nó bị bỏ qua, không được đọc, và chuỗi này không có trong bundle (đã kiểm tra trên bản build). Khóa này nằm ngoài tiền tố `ju-study-hub:` nên bản chụp thô không thấy. Giá trị sai là lỗi, không phải khách. Stage 4D thay nguồn này bằng phiên đăng nhập thật.
+- `components/StorageBootstrapGate.tsx`: thứ tự là chụp thô, rồi xác định danh tính, rồi mới cho component con mount. Danh tính không xác định hoặc không áp dụng được thì chặn dữ liệu, hiện thông báo và nút Thử lại (không rơi về khách). Sau khi mở, cổng theo dõi đổi danh tính ở tab khác: khác danh tính hiện tại, hoặc không đọc được, thì tải lại trang.
+- Bốn listener `storage` (`BookmarkedQuestions`, `ExamApp`, `LevelProgress`, `QuizRunner`) dùng `matchesStorageEvent(getActiveIdentity(), event.key, KEY)`. Kiểm tra trên browser: sự kiện của khóa chính chủ làm mới, của tài khoản khác hoặc của khách thì bị bỏ qua, và `null` (xóa cả storage) làm mới.
+- Sự kiện `ju-study-hub:mistakes-changed` chỉ phát trong cùng tab; vì danh tính cố định suốt một lần tải trang nên không có rò rỉ giữa các danh tính, không cần đổi.
+
+Kiểm chứng trên browser (development, origin `127.0.0.1:3000`): khách, tài khoản A và tài khoản B có ba vùng dữ liệu riêng (khóa gốc, `...:A:...`, `...:B:...`); đổi qua lại không trộn; bookmark của A không rò sang B hay khách; tab khác đổi danh tính thì tab này tự tải lại và chạy với tư cách mới; giá trị danh tính hỏng chặn dữ liệu rồi mở lại sau khi sửa. Bản production giữ nguyên hành vi của khách trên mọi luồng (quiz, bookmark, Review, luyện bookmark, Thi thử, khôi phục sau tải lại).
+
+Giới hạn đã biết: trên địa chỉ không an toàn như `http://192.168.x.x` (không phải localhost, không có HTTPS) trình duyệt không cung cấp `crypto.subtle`, nên bản chụp thô của Stage 1 lỗi và ứng dụng không mở được dữ liệu. Đây là hành vi có từ Stage 1, không do 4C, và ảnh hưởng việc thử trên điện thoại qua địa chỉ LAN. IndexedDB staging của Stage 1 vẫn chỉ chụp **dữ liệu khách**; chưa quyết định có chụp dữ liệu tài khoản hay không (không cần ở Stage 4).

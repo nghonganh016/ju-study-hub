@@ -1,10 +1,10 @@
 # Kiến trúc nhiều môn học
 
-Cập nhật: 20/10/2026. Tài liệu mô tả code hiện tại. Lịch sử các thay đổi đã hoàn thành nằm trong `docs/progress.md`.
+Cập nhật: 19/11/2026. Tài liệu mô tả code hiện tại. Lịch sử các thay đổi đã hoàn thành nằm trong `docs/progress.md`.
 
 ## Registry và dữ liệu
 
-`data/subjects.ts` đăng ký `blockchain` và `database`. Khóa của mỗi mục là subject ID ổn định trong URL và key tiến độ. Mỗi mục có `title`, `description`, `accent` và `chapters`. Mảng chapter được nhập từ `data/blockchain/index.ts` hoặc `data/database/index.ts`; thứ tự mảng quyết định thứ tự hiển thị. Hiện Blockchain có `chapter-1` và Session 3–8; Database có Session 1–6 và bài thi mẫu `sample-midterm-test`. Chapter thử `database/chapter-2` không còn trong registry.
+`data/subjects.ts` đăng ký `blockchain` và `database`. Khóa của mỗi mục là subject ID ổn định trong URL và key tiến độ. Mỗi mục có `title`, `description`, `accent` và `chapters`. Mảng chapter được nhập từ `data/blockchain/index.ts` hoặc `data/database/index.ts`; thứ tự mảng quyết định thứ tự hiển thị. Hiện Blockchain có `chapter-1` và Session 3–8; Database có Session 1–9 và bài thi mẫu `sample-midterm-test`. Chapter thử `database/chapter-2` không còn trong registry.
 
 `types/quiz.ts` định nghĩa `Chapter`, `Question` và `QuestionSource`. Mỗi câu có ID, prompt, options, đáp án đúng và explanation. `source`, `topic`, `difficulty`, `sources` là metadata tùy chọn. `questionCatalog` từ registry chứa bộ ba ID môn/chapter/câu để đối chiếu kho câu sai; không sao chép toàn bộ nội dung câu vào đó. `data/exam-catalog.ts` tạo catalog Thi thử từ cùng registry, gồm cả câu hỏi và revision của chapter để chụp đề khi bắt đầu lượt thi.
 
@@ -22,9 +22,11 @@ app/subjects/[subjectId]/[chapterId]/page.tsx
 app/quiz/[subjectId]/[chapterId]/page.tsx → QuizRunner
 ```
 
-Các trang động nhận `params` dạng Promise, kiểm tra subject và tìm chapter trong đúng môn; ID không có trả 404. Trang quiz xử lý chapter rỗng và truyền `subjectId`, `chapterId`, tiêu đề, câu hỏi và catalog vào `QuizRunner`. `searchParams.questionId` tùy chọn mở câu đã bookmark; ID không hợp lệ rơi về vị trí khôi phục. Trang `/bookmarks` liệt kê câu đã đánh dấu; `/review` chọn phạm vi môn/chapter và tạo lượt ôn câu sai.
+Các trang động nhận `params` dạng Promise, kiểm tra subject và tìm chapter trong đúng môn; ID không có trả 404. Trang quiz được build tĩnh cho từng chapter (`generateStaticParams`, `dynamicParams = false`), xử lý chapter rỗng và truyền `subjectId`, `chapterId`, tiêu đề, câu hỏi và catalog vào `QuizChapter`. Trang không đọc `searchParams`, vì làm vậy buộc Next render lại ở mỗi request. `QuizChapter` (client, trong `Suspense`) đọc `?questionId=` bằng `useSearchParams`, qua `questionIdFromSearchParams` trong `lib/quiz-progress.ts`, rồi mới mount `QuizRunner` với giá trị đó, nên câu mở đầu vẫn được chọn trước khi khôi phục tiến độ. Tham số rỗng, lặp hoặc ID không hợp lệ rơi về vị trí khôi phục; khi người học tự chuyển câu, `QuizRunner` xóa tham số khỏi URL. Trang `/bookmarks` liệt kê câu đã đánh dấu; `/review` chọn phạm vi môn/chapter và tạo lượt ôn câu sai.
 
 Từ `/bookmarks`, người học lọc các câu còn trong catalog theo môn/chapter rồi bắt đầu hoặc tiếp tục lượt tại `/bookmarks/practice`. `BookmarkedQuestions` tạo lượt qua `lib/bookmark-practice.ts`; `BookmarkPractice` đối chiếu các ref đã lưu với catalog hiện tại và dùng `QuizRunner` ở mode `bookmark`. Lượt này giữ thứ tự câu đã chọn, không tự đổi khi bộ lọc hay danh sách bookmark thay đổi về sau; câu đã rời catalog không được đưa vào khi khôi phục.
+
+Các trang cần cả ngân hàng câu hỏi (`/review`, `/bookmarks`, `/bookmarks/practice`, `/exam`, `/exam/attempt`) không nhận catalog qua props từ server. Mỗi trang render một wrapper trong `components/LazyCatalog.tsx`; wrapper `import()` `data/catalog.ts` hoặc `data/exam-catalog.ts` sau khi mount, hiện trạng thái đang tải hoặc lỗi kèm nút Thử lại, rồi truyền toàn bộ catalog cho component như trước. Chunk catalog dùng chung giữa các trang nên chỉ tải một lần.
 
 Trang chủ liên kết tới `/exam` để cấu hình Thi thử; `/exam/attempt` dùng cùng `ExamApp` để làm bài hoặc xem kết quả gần nhất. `data/exam-catalog.ts` lấy câu từ registry; `lib/exam.ts` chọn câu không trùng bộ ba ID, trộn thứ tự câu nhưng giữ thứ tự đáp án và chụp nội dung các câu được chọn. Thi thử quản lý câu trả lời, deadline và nộp bài riêng; đáp án, giải thích, nguồn và kết quả chỉ hiện sau khi nộp. Câu sai còn trong catalog được thêm vào kho câu sai sau nộp; câu bỏ trống không được thêm.
 

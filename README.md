@@ -29,8 +29,10 @@ node node_modules/next/dist/bin/next build --webpack
 | `data/subjects.ts` | Registry hai môn, ID dùng trong URL và kho tiến độ |
 | `data/blockchain/`, `data/database/` | Các `Chapter` và mảng chapter của từng môn |
 | `types/quiz.ts` | Kiểu dữ liệu câu hỏi, đáp án, chapter và metadata nguồn |
+| `components/QuizChapter.tsx` | Đọc `?questionId=` ở client (trong Suspense) rồi mount `QuizRunner`; giữ trang quiz build tĩnh |
 | `components/QuizRunner.tsx` | Ghép UI quiz và Review; xử lý shortcut, focus, feedback, mistakes và bookmark |
 | `hooks/useQuizProgress.ts` | State câu/đáp án, khôi phục/lưu/reset tiến độ và số liệu chấm |
+| `components/LazyCatalog.tsx` | Tải lười ngân hàng câu hỏi cho Review, Bookmark, luyện bookmark và Thi thử, để trang chỉ gửi vỏ nhỏ |
 | `components/LevelProgress.tsx` | Đọc tiến độ quiz thường trên card chapter |
 | `lib/quiz-progress.ts` | Khóa, khôi phục và tóm tắt tiến độ quiz thường |
 | `lib/storage.ts` | Interface lưu chuỗi đồng bộ và adapter `localStorage` dùng chung |
@@ -39,7 +41,7 @@ node node_modules/next/dist/bin/next build --webpack
 | `tests/` | Test `.test.mjs` dùng Node test runner |
 | `public/references/`, `docs/` | PDF tham khảo và tài liệu dự án |
 
-Các route `/subjects/[subjectId]` và `/quiz/[subjectId]/[chapterId]` đọc registry rồi kiểm tra ID trước khi render. `?questionId=<id>` mở một câu cụ thể trong quiz. Chi tiết luồng dữ liệu và cách thêm môn/chapter nằm ở [tài liệu kiến trúc](docs/multi-subject-architecture.md).
+Các route `/subjects/[subjectId]` và `/quiz/[subjectId]/[chapterId]` đọc registry rồi kiểm tra ID trước khi render. Trang quiz được build tĩnh cho từng chapter; `?questionId=<id>` mở một câu cụ thể và được đọc ở trình duyệt bởi `components/QuizChapter.tsx`. Chi tiết luồng dữ liệu và cách thêm môn/chapter nằm ở [tài liệu kiến trúc](docs/multi-subject-architecture.md).
 
 ## Lưu tiến độ
 
@@ -56,6 +58,6 @@ node node_modules/next/dist/bin/next build --webpack
 
 `npm test` chạy `node --test tests/*.test.mjs` bằng Node test runner có sẵn, không dùng framework mới. Test kiểm tra dữ liệu/registry, các module storage, Review, Bookmark và một số contract component. Chúng không thay thế kiểm tra tương tác thực tế trên trình duyệt. Nếu TypeScript báo thiếu `.next/types` ở checkout mới, tạo Next types bằng `node node_modules/next/dist/bin/next typegen` hoặc chạy build trước rồi chạy lại TypeScript.
 
-Baseline ngày 13/10/2026: `npm test` đạt 65/65 test sau Task 3. Database đã bỏ chapter thử `chapter-2` và rút Session 1 còn 58 câu theo quyết định của Ju. Xem [nhật ký](docs/progress.md) để biết phạm vi kiểm tra.
+Baseline ngày 19/11/2026: `npm test` đạt 121/121 test với 1202 câu (Blockchain 653, Database 549, gồm Database Session 1–9 và bài thi mẫu). Số test và số câu thay đổi theo từng task; xem [nhật ký](docs/progress.md) để biết phạm vi kiểm tra của từng lần.
 
 Quy tắc cộng tác và phạm vi thay đổi xem [AGENTS.md](AGENTS.md). Nhật ký kiểm tra nằm ở [docs/progress.md](docs/progress.md).

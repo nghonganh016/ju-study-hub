@@ -3,11 +3,9 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { test } from 'node:test';
 import ts from 'typescript';
+import { loadStorageModules } from './helpers/load-storage.mjs';
 
 const source = ts.transpileModule(fs.readFileSync('lib/bookmarks.ts', 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-}).outputText;
-const adapter = ts.transpileModule(fs.readFileSync('lib/storage.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -23,8 +21,7 @@ function setup({ server = false, readBlocked = false, writeBlocked = false } = {
             setItem(key, value) { if (writeBlocked) throw Error('full'); writes++; data.set(key, value); },
         },
     };
-    const storageExports = {};
-    vm.runInNewContext(adapter, { exports: storageExports, window });
+    const storageExports = loadStorageModules(window).storage;
     vm.runInNewContext(source, { exports, window, require: () => storageExports });
     return { api: exports, data, get writes() { return writes; },
         availability(options) {

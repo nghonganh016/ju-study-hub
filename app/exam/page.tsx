@@ -1,6 +1,5 @@
-import ExamApp from "@/components/ExamApp";
-import { examCatalog, examSections } from "@/data/exam-catalog";
+import { LazyExamApp } from "@/components/LazyCatalog";
 
 export default function ExamPage() {
-    return <ExamApp catalog={examCatalog} sections={examSections} initialView="config" />;
+    return <LazyExamApp initialView="config" />;
 }

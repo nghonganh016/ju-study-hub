@@ -228,6 +228,25 @@ test('blocked storage remains usable in memory and deep links yield to manual na
     assert.equal(hook.current.submittedCount, 0);
 });
 
+test('clearing the deep link from the URL never moves the question, in either order', () => {
+    const linked = [];
+    const hook = mount({ requestedQuestionId: 'q2', onDeepLinkNavigate: () => linked.push('changed') });
+    hook.settle();
+    assert.equal(hook.current.currentIndex, 1);
+    // The app removes ?questionId= when the learner navigates by hand. The URL
+    // update and the question change can be observed in either order.
+    hook.act(current => current.navigate(0));
+    hook.update({ requestedQuestionId: null });
+    assert.equal(hook.current.currentIndex, 0);
+    hook.update({ requestedQuestionId: 'q2' });
+    assert.equal(hook.current.currentIndex, 1);
+    hook.update({ requestedQuestionId: null });
+    assert.equal(hook.current.currentIndex, 1);
+    hook.act(current => current.navigate(0));
+    assert.equal(hook.current.currentIndex, 0);
+    assert.deepEqual(linked, ['changed']);
+});
+
 test('quota failure retains in-memory answers without corrupting the last saved progress', () => {
     const key = progress.quizProgressKey('database', 'session-1');
     const raw = saved('q1', { q1: { optionId: 'a', isSubmitted: false } });

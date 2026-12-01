@@ -1,26 +1,26 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import vm from 'node:vm';
 import { test } from 'node:test';
-import ts from 'typescript';
+import { loadStorageModules } from './helpers/load-storage.mjs';
 
-const source = ts.transpileModule(fs.readFileSync('lib/storage.ts', 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-}).outputText;
+const A = 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11';
 
-function setup() {
+function browser() {
     const data = new Map();
+    const calls = [];
     let blocked = false;
     let full = false;
-    const exports = {};
     const window = { localStorage: {
-        getItem(key) { if (blocked) throw Error('blocked'); return data.get(key) ?? null; },
-        setItem(key, value) { if (blocked) throw Error('blocked'); if (full) throw Error('quota'); data.set(key, value); },
-        removeItem(key) { if (blocked) throw Error('blocked'); data.delete(key); },
+        getItem(key) { calls.push(['get', key]); if (blocked) throw Error('blocked'); return data.get(key) ?? null; },
+        setItem(key, value) { calls.push(['set', key]); if (blocked) throw Error('blocked'); if (full) throw Error('quota'); data.set(key, value); },
+        removeItem(key) { calls.push(['remove', key]); if (blocked) throw Error('blocked'); data.delete(key); },
     } };
-    vm.runInNewContext(source, { exports, window });
-    return { store: exports.localStudyStorage, data,
-        block(value) { blocked = value; }, full(value) { full = value; } };
+    return { window, data, calls, block(value) { blocked = value; }, full(value) { full = value; } };
+}
+
+function setup(options) {
+    const fixture = browser();
+    const modules = loadStorageModules(fixture.window, options);
+    return { ...fixture, store: modules.storage.localStudyStorage, modules };
 }
 
 test('adapter reads missing keys and preserves exact strings through write and removal', () => {
@@ -46,7 +46,46 @@ test('adapter propagates blocked and quota failures so callers can retain pendin
 });
 
 test('importing adapter during server rendering does not access window', () => {
-    const exports = {};
-    vm.runInNewContext(source, { exports });
-    assert.equal(typeof exports.localStudyStorage.getItem, 'function');
+    const { storage } = loadStorageModules(undefined, { identity: null });
+    assert.equal(typeof storage.localStudyStorage.getItem, 'function');
+});
+
+test('the guest identity reads and writes the exact keys the app has always used', () => {
+    const fixture = setup();
+    fixture.store.setItem('ju-study-hub:bookmarks:v1', '{"version":1,"items":[]}');
+    assert.deepEqual([...fixture.data.keys()], ['ju-study-hub:bookmarks:v1']);
+    assert.equal(fixture.data.get('ju-study-hub:bookmarks:v1'), '{"version":1,"items":[]}');
+});
+
+test('before the identity is resolved every access throws and the browser storage is never touched', () => {
+    const fixture = setup({ identity: null });
+    assert.throws(() => fixture.store.getItem('k'), /not resolved/);
+    assert.throws(() => fixture.store.setItem('k', 'v'), /not resolved/);
+    assert.throws(() => fixture.store.removeItem('k'), /not resolved/);
+    assert.deepEqual(fixture.calls, [], 'an unresolved identity must not fall back to the guest');
+    fixture.modules.activeIdentity.setActiveIdentity({ kind: 'guest' });
+    fixture.store.setItem('k', 'v');
+    assert.deepEqual(fixture.calls, [['set', 'k']]);
+});
+
+test('an account identity reads and writes only its own namespace and never sees guest data', () => {
+    const fixture = setup({ identity: { kind: 'user', userId: A } });
+    fixture.data.set('ju-study-hub:mistakes:v1', 'guest data');
+    assert.equal(fixture.store.getItem('ju-study-hub:mistakes:v1'), null);
+    fixture.store.setItem('ju-study-hub:mistakes:v1', 'account data');
+    assert.equal(fixture.data.get('ju-study-hub:mistakes:v1'), 'guest data', 'the guest key is untouched');
+    assert.equal(fixture.data.get(`ju-study-hub-account:${A}:ju-study-hub:mistakes:v1`), 'account data');
+    fixture.store.removeItem('ju-study-hub:mistakes:v1');
+    assert.equal(fixture.data.get('ju-study-hub:mistakes:v1'), 'guest data');
+    assert.equal(fixture.data.has(`ju-study-hub-account:${A}:ju-study-hub:mistakes:v1`), false);
+});
+
+test('storage failures reach the caller unchanged for an account identity as well', () => {
+    const fixture = setup({ identity: { kind: 'user', userId: A } });
+    fixture.block(true);
+    assert.throws(() => fixture.store.getItem('key'), /blocked/);
+    assert.throws(() => fixture.store.setItem('key', 'v'), /blocked/);
+    fixture.block(false);
+    fixture.full(true);
+    assert.throws(() => fixture.store.setItem('key', 'v'), /quota/);
 });

@@ -19,20 +19,23 @@ function field(block, pattern, id, name) {
     return values[0][1];
 }
 
-test('Database Session 9 matches all 62 Markdown and JSON questions and lecture pages', () => {
+test('Database Session 9 matches all 74 Markdown and JSON questions and lecture pages', () => {
     const headings = [...markdown.matchAll(/^### Q(\d+)\. (.+)$/gm)];
-    assert.equal(headings.length, 62);
-    assert.equal(reviewed.totalQuestions, 62);
-    assert.equal(reviewed.questions.length, 62);
-    assert.equal(questions.length, 62);
-    assert.equal(new Set(questions.map(question => question.id)).size, 62);
+    assert.equal(headings.length, 74);
+    assert.equal(reviewed.totalQuestions, 74);
+    assert.equal(reviewed.questions.length, 74);
+    assert.equal(questions.length, 74);
+    assert.equal(new Set(questions.map(question => question.id)).size, 74);
     assert.equal(exports.session9.title, `Session 9: ${reviewed.title}`);
     assert.equal(reviewed.source, 'DB9_MongoDB.pdf');
 
     for (const [index, heading] of headings.entries()) {
         const number = index + 1;
-        const id = `db-s9-q${String(number).padStart(3, '0')}`;
         const item = reviewed.questions[index];
+        const id = item.id;
+        const idNumber = Number(id.slice('db-s9-q'.length));
+        assert.match(id, /^db-s9-q[0-9]{3}$/);
+        assert.ok(idNumber < 53 || idNumber > 62, `${id}: retired hands-on ID must not be reused`);
         const question = questions[index];
         assert.equal(Number(heading[1]), number, 'missing or reordered Markdown question');
         assert.equal(item.id, id, 'missing or reordered JSON question');
@@ -72,6 +75,6 @@ test('Database Session 9 matches all 62 Markdown and JSON questions and lecture 
         assert.ok(question.sources[0].slideNumber > 0 && question.sources[0].slideTitle.trim());
     }
 
-    assert.equal(questions.reduce((count, question) => count + question.options.length, 0), 248);
+    assert.equal(questions.reduce((count, question) => count + question.options.length, 0), 296);
     assert.equal(fs.readFileSync('public/references/database-session-9-slides.pdf').subarray(0, 5).toString(), '%PDF-');
 });

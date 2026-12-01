@@ -7,6 +7,8 @@ import { session6 } from "./session-6";
 import { session7 } from "./session-7";
 import { session8 } from "./session-8";
 import { session9 } from "./session-9";
+import { session10 } from "./session-10";
+import { session11 } from "./session-11";
 import { sampleMidtermTest } from "./sample-midterm-test";
 
-export const chapters = [session1, session2, session3, session4, session5, session6, session7, session8, session9, sampleMidtermTest];
+export const chapters = [session1, session2, session3, session4, session5, session6, session7, session8, session9, session10, session11, sampleMidtermTest];

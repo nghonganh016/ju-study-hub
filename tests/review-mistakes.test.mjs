@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { test } from 'node:test';
 import ts from 'typescript';
+import { loadStorageModules } from './helpers/load-storage.mjs';
 
 const compile = (file, jsx = false) => ts.transpileModule(fs.readFileSync(file, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
@@ -40,7 +41,7 @@ function setup(data = new Map()) {
             require: name => dependencies[name] });
         return exports;
     }
-    const storage = load('lib/storage.ts', {});
+    const storage = loadStorageModules(window).storage;
     const mistakes = load('lib/mistakes.ts', { './storage': storage });
     const rounds = load('lib/review-round.ts', { './mistakes': mistakes });
     const progress = load('lib/quiz-progress.ts', {});
