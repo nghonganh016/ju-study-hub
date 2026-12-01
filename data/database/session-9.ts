@@ -3,8 +3,8 @@ import type { Chapter } from "@/types/quiz";
 export const session9: Chapter = {
   "id": "session-9",
   "title": "Session 9: NoSQL I: Document Stores with MongoDB",
-  "description": "62 câu hỏi về NoSQL, document model, schema design và MongoDB queries.",
-  "revision": 1,
+  "description": "74 câu hỏi về NoSQL, document model, schema design và MongoDB queries.",
+  "revision": 2,
   "questions": [
     {
       "id": "db-s9-q001",
@@ -1827,352 +1827,772 @@ export const session9: Chapter = {
       ]
     },
     {
-      "id": "db-s9-q053",
-      "prompt": "Which restriction applies specifically to the Mongo Playground environment described in the lab?",
+      "id": "db-s9-q063",
+      "prompt": "Which statement about transactions in MongoDB is correct?",
       "options": [
         {
           "id": "a",
-          "text": "It supports unlimited documents and persists all updates between runs."
+          "text": "MongoDB has no transactions at all; every write is only eventually consistent."
         },
         {
           "id": "b",
-          "text": "It requires MongoDB Atlas credentials for every query."
+          "text": "Single-document writes are atomic; multi-document transactions exist but are slower."
         },
         {
           "id": "c",
-          "text": "It only supports SQL SELECT statements."
+          "text": "Only writes to the _id field are atomic; other fields may be updated only partially."
         },
         {
           "id": "d",
-          "text": "It does not support chaining .sort() or .limit() after find(); use aggregate stages."
-        }
-      ],
-      "correctOptionId": "d",
-      "explanation": "The Playground lab notes supported operations and says to replace chained find sorting/limits with aggregate stages.",
-      "source": "/references/database-session-9-slides.pdf#page=35",
-      "topic": "Hands-on lab and applied MQL",
-      "sources": [
-        {
-          "kind": "lecture",
-          "file": "DB9_MongoDB.pdf",
-          "pdfPage": 35,
-          "slideNumber": 30,
-          "slideTitle": "5.1 Lab Setup: Mongo Playground (no installation)"
-        }
-      ]
-    },
-    {
-      "id": "db-s9-q054",
-      "prompt": "What is the document count of the rentals collection in the provided lab slice?",
-      "options": [
-        {
-          "id": "a",
-          "text": "48"
-        },
-        {
-          "id": "b",
-          "text": "52"
-        },
-        {
-          "id": "c",
-          "text": "599"
-        },
-        {
-          "id": "d",
-          "text": "16,044"
-        }
-      ],
-      "correctOptionId": "a",
-      "explanation": "The sample dataset table lists 48 rentals, 52 films, and 8 customers. 16,044 is the full dataset rental count.",
-      "source": "/references/database-session-9-slides.pdf#page=36",
-      "topic": "Hands-on lab and applied MQL",
-      "sources": [
-        {
-          "kind": "lecture",
-          "file": "DB9_MongoDB.pdf",
-          "pdfPage": 36,
-          "slideNumber": 31,
-          "slideTitle": "5.2 The Lab Dataset (a slice of dvdrental)"
-        }
-      ]
-    },
-    {
-      "id": "db-s9-q055",
-      "prompt": "According to the lab solution, which pair of customers lives in the United States?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Mary Smith and Linda Williams"
-        },
-        {
-          "id": "b",
-          "text": "Jennifer Davis and Mary Smith"
-        },
-        {
-          "id": "c",
-          "text": "Patricia Johnson and Jennifer Davis"
-        },
-        {
-          "id": "d",
-          "text": "Linda Williams and Patricia Johnson"
-        }
-      ],
-      "correctOptionId": "c",
-      "explanation": "The worked solution identifies Patricia Johnson (San Bernardino) and Jennifer Davis (Laredo).",
-      "source": "/references/database-session-9-slides.pdf#page=38",
-      "topic": "Hands-on lab and applied MQL",
-      "sources": [
-        {
-          "kind": "lecture",
-          "file": "DB9_MongoDB.pdf",
-          "pdfPage": 38,
-          "slideNumber": 33,
-          "slideTitle": "5.4 Part A: Solutions"
-        }
-      ]
-    },
-    {
-      "id": "db-s9-q056",
-      "prompt": "Why does the lab sort category counts with { n: -1, _id: 1 } instead of only { n: -1 }?",
-      "options": [
-        {
-          "id": "a",
-          "text": "To combine every category into one total."
-        },
-        {
-          "id": "b",
-          "text": "To break count ties consistently using the category key."
-        },
-        {
-          "id": "c",
-          "text": "To sort counts ascending and names descending."
-        },
-        {
-          "id": "d",
-          "text": "To preserve the physical insertion order of all films."
+          "text": "Multi-document transactions cost the same as in PostgreSQL, so design does not matter."
         }
       ],
       "correctOptionId": "b",
-      "explanation": "L4 sorts descending by count and ascending by category _id; the slide notes tied categories at five films.",
-      "source": "/references/database-session-9-slides.pdf#page=40",
-      "topic": "Hands-on lab and applied MQL",
+      "explanation": "'NoSQL has no transactions' is outdated. Single-document writes are atomic; multi-document ACID transactions exist (since 4.0) but cost more.",
+      "source": "/references/database-session-9-slides.pdf#page=8",
+      "topic": "Why NoSQL?",
       "sources": [
         {
           "kind": "lecture",
           "file": "DB9_MongoDB.pdf",
-          "pdfPage": 40,
-          "slideNumber": 35,
-          "slideTitle": "5.6 Part B: Solutions (L4–L5)"
+          "pdfPage": 8,
+          "slideNumber": 7,
+          "slideTitle": "1.3 ACID vs. BASE"
         }
       ]
     },
     {
-      "id": "db-s9-q057",
-      "prompt": "Which three customers have the highest totals in the provided lab results?",
+      "id": "db-s9-q064",
+      "prompt": "MongoDB is often called 'schema-less'. Which statement describes this correctly?",
       "options": [
         {
           "id": "a",
-          "text": "Customers 1, 2, 3 in that order."
+          "text": "MongoDB infers a schema from the first insert, then rejects documents that differ."
         },
         {
           "id": "b",
-          "text": "Customers 6, 2, 1 in that order."
+          "text": "Documents have no structure at all, so the database can never validate any of them."
         },
         {
           "id": "c",
-          "text": "Customers 3, 1, 2 in that order."
+          "text": "Schema-on-read: the application (or an optional validator) enforces the structure."
         },
         {
           "id": "d",
-          "text": "Customers 3, 2, 1 in that order."
-        }
-      ],
-      "correctOptionId": "d",
-      "explanation": "The L5 solution gives customer 3 = 35.94, customer 2 = 29.94, and customer 1 = 27.94.",
-      "source": "/references/database-session-9-slides.pdf#page=40",
-      "topic": "Hands-on lab and applied MQL",
-      "sources": [
-        {
-          "kind": "lecture",
-          "file": "DB9_MongoDB.pdf",
-          "pdfPage": 40,
-          "slideNumber": 35,
-          "slideTitle": "5.6 Part B: Solutions (L4–L5)"
-        }
-      ]
-    },
-    {
-      "id": "db-s9-q058",
-      "prompt": "Why does the lab use \\$round on total rental payments?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Binary floating-point values can display small representation errors, so totals are rounded to two decimals."
-        },
-        {
-          "id": "b",
-          "text": "MongoDB aggregation cannot add decimal values without rounding each input."
-        },
-        {
-          "id": "c",
-          "text": "Rounding is needed to satisfy a required document _id type."
-        },
-        {
-          "id": "d",
-          "text": "Rounding automatically turns each result into a Decimal128 value."
-        }
-      ],
-      "correctOptionId": "a",
-      "explanation": "The slide shows a binary-double artifact such as 12.940000000000001 and separately recommends Decimal128 for money.",
-      "source": "/references/database-session-9-slides.pdf#page=40",
-      "topic": "Hands-on lab and applied MQL",
-      "sources": [
-        {
-          "kind": "lecture",
-          "file": "DB9_MongoDB.pdf",
-          "pdfPage": 40,
-          "slideNumber": 35,
-          "slideTitle": "5.6 Part B: Solutions (L4–L5)"
-        }
-      ]
-    },
-    {
-      "id": "db-s9-q059",
-      "prompt": "Why is \\$lookup placed after \\$limit in the customer top-spenders solution?",
-      "options": [
-        {
-          "id": "a",
-          "text": "To avoid computing \\$sum across all 48 rentals."
-        },
-        {
-          "id": "b",
-          "text": "Because \\$lookup cannot operate before \\$sort in MongoDB."
-        },
-        {
-          "id": "c",
-          "text": "To join only the top three grouped customers instead of all grouped entries."
-        },
-        {
-          "id": "d",
-          "text": "Because \\$unwind must always be the first aggregation stage."
+          "text": "All documents in a collection must share the same fields; only the types may differ."
         }
       ],
       "correctOptionId": "c",
-      "explanation": "The worked solution reduces the input to three top customers before \\$lookup, lowering join work.",
-      "source": "/references/database-session-9-slides.pdf#page=41",
-      "topic": "Hands-on lab and applied MQL",
+      "explanation": "There is always a schema; in MongoDB it is schema-on-read, enforced by the application or an optional validator.",
+      "source": "/references/database-session-9-slides.pdf#page=13",
+      "topic": "The document model",
       "sources": [
         {
           "kind": "lecture",
           "file": "DB9_MongoDB.pdf",
-          "pdfPage": 41,
-          "slideNumber": 36,
-          "slideTitle": "5.7 Part B: Solutions (L6–L7)"
+          "pdfPage": 13,
+          "slideNumber": 11,
+          "slideTitle": "2.4 Schema-less = No Schema"
         }
       ]
     },
     {
-      "id": "db-s9-q060",
-      "prompt": "In the lab update, which combination changes film 1’s rental_rate and appends \"Commentaries\" to special_features?",
+      "id": "db-s9-q065",
+      "prompt": "Why is MongoDB's ObjectId better suited to a sharded cluster than a central auto-increment counter (like SERIAL)?",
       "options": [
         {
           "id": "a",
-          "text": "{ \\$inc: { rental_rate: 1.99 }, \\$pull: { special_features: \"Commentaries\" } }"
+          "text": "It is fully random like UUIDv4, so it never reveals when a document was created."
         },
         {
           "id": "b",
-          "text": "{ \\$set: { rental_rate: 1.99 }, \\$push: { special_features: \"Commentaries\" } }"
+          "text": "It is a 4-byte integer, so it takes less space than a 64-bit auto-increment counter."
         },
         {
           "id": "c",
-          "text": "{ \\$push: { rental_rate: 1.99 }, \\$set: { special_features: \"Commentaries\" } }"
+          "text": "It is assigned by the primary node, which guarantees a gap-free global sequence."
         },
         {
           "id": "d",
-          "text": "{ \\$unset: { rental_rate: 1.99 }, \\$add: { special_features: \"Commentaries\" } }"
-        }
-      ],
-      "correctOptionId": "b",
-      "explanation": "\\$set assigns the new rental_rate; \\$push appends the feature to the array in one update.",
-      "source": "/references/database-session-9-slides.pdf#page=41",
-      "topic": "Hands-on lab and applied MQL",
-      "sources": [
-        {
-          "kind": "lecture",
-          "file": "DB9_MongoDB.pdf",
-          "pdfPage": 41,
-          "slideNumber": 36,
-          "slideTitle": "5.7 Part B: Solutions (L6–L7)"
-        }
-      ]
-    },
-    {
-      "id": "db-s9-q061",
-      "prompt": "Two actors share the name “Susan Davis.” What should an aggregation use to distinguish their film counts?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Group by the literal string \"Susan Davis\"."
-        },
-        {
-          "id": "b",
-          "text": "Group by the film category rather than actor."
-        },
-        {
-          "id": "c",
-          "text": "Group by actors.name only, then count all films together."
-        },
-        {
-          "id": "d",
-          "text": "Group by each actor’s actor_id rather than their shared name."
+          "text": "It is created by the client without a central counter and is roughly time-ordered."
         }
       ],
       "correctOptionId": "d",
-      "explanation": "Self-practice E3 asks students to compare grouping by actors.name versus actors.actor_id; identifiers distinguish people with the same name.",
-      "source": "/references/database-session-9-slides.pdf#page=42",
-      "topic": "Hands-on lab and applied MQL",
+      "explanation": "ObjectId = timestamp + random + counter, created by the client. No central sequence is needed, and ids are roughly time-ordered.",
+      "source": "/references/database-session-9-slides.pdf#page=14",
+      "topic": "The document model",
       "sources": [
         {
           "kind": "lecture",
           "file": "DB9_MongoDB.pdf",
-          "pdfPage": 42,
-          "slideNumber": 37,
-          "slideTitle": "5.8 Self-Practice (20 min)"
+          "pdfPage": 14,
+          "slideNumber": 12,
+          "slideTitle": "2.5 The _id Field and ObjectId"
         }
       ]
     },
     {
-      "id": "db-s9-q062",
-      "prompt": "To list films that were never rented, which pattern does the self-practice hint suggest?",
+      "id": "db-s9-q066",
+      "prompt": "According to the PostgreSQL JSONB versus MongoDB comparison, which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text": "Start from films, \\$lookup rentals, then test the matches with \\$size."
+          "text": "PostgreSQL: full ACID, JOINs and FK, mostly vertical; MongoDB: single-document atomicity, built-in sharding, replica sets."
         },
         {
           "id": "b",
-          "text": "Start from rentals and use \\$inc to reconstruct unseen films."
+          "text": "PostgreSQL has no JSON support at all, so MongoDB is the only database system that can store semi-structured data well."
         },
         {
           "id": "c",
-          "text": "Search customers for films with missing address fields."
+          "text": "MongoDB offers full ACID, JOINs and foreign keys by default, while PostgreSQL only has single-document atomicity."
         },
         {
           "id": "d",
-          "text": "Update each film with a rental count and delete zero-count records."
+          "text": "Both systems scale out horizontally by default with built-in sharding, so only the query language really differs."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "E2 explicitly suggests a lookup from films to rentals followed by a \\$size test for no matches.",
-      "source": "/references/database-session-9-slides.pdf#page=42",
-      "topic": "Hands-on lab and applied MQL",
+      "explanation": "The comparison table: PostgreSQL + JSONB = tables, full ACID/JOIN/FK, mostly vertical; MongoDB = documents everywhere, single-document atomic, built-in sharding and replica sets.",
+      "source": "/references/database-session-9-slides.pdf#page=15",
+      "topic": "The document model",
       "sources": [
         {
           "kind": "lecture",
           "file": "DB9_MongoDB.pdf",
-          "pdfPage": 42,
-          "slideNumber": 37,
-          "slideTitle": "5.8 Self-Practice (20 min)"
+          "pdfPage": 15,
+          "slideNumber": 13,
+          "slideTitle": "2.6 PostgreSQL JSONB vs. MongoDB"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q067",
+      "prompt": "A popular product may receive 50,000 reviews, and the product page shows only the 3 newest. How should the reviews be stored in MongoDB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Store the reviews of all products together inside one single shared document"
+        },
+        {
+          "id": "b",
+          "text": "Encode the reviews into the product's _id field so they load with the product"
+        },
+        {
+          "id": "c",
+          "text": "Embed all 50,000 reviews as one big array inside the product document itself"
+        },
+        {
+          "id": "d",
+          "text": "A reviews collection with product_id, plus the 3 newest embedded in the product"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Subset pattern: reference (separate reviews collection with product_id) + embed only the newest N in the product document.",
+      "source": "/references/database-session-9-slides.pdf#page=24",
+      "topic": "Schema design: embed or reference",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 24,
+          "slideNumber": 21,
+          "slideTitle": "3.8 Think-Pair-Share: Suggested Answers"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q068",
+      "prompt": "What is the main advantage of embedding related data (e.g. a film's actors) inside one MongoDB document?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The embedded array can grow without limit, so it scales to millions of children."
+        },
+        {
+          "id": "b",
+          "text": "MongoDB checks embedded values like a foreign key, so invalid data is rejected."
+        },
+        {
+          "id": "c",
+          "text": "One read returns everything, and a write to that document is atomic by itself."
+        },
+        {
+          "id": "d",
+          "text": "The embedded data is never duplicated, so each update happens in only one place."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Embedding: one read returns everything, and a write to one document is atomic without a transaction.",
+      "source": "/references/database-session-9-slides.pdf#page=18",
+      "topic": "Schema design: embed or reference",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 18,
+          "slideNumber": 15,
+          "slideTitle": "3.2 Embedding (Nesting)"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q069",
+      "prompt": "A developer stores every rental of a customer as an array inside the customer document. Why is this a bad design?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fields inside embedded arrays cannot be indexed, so rentals can never be searched."
+        },
+        {
+          "id": "b",
+          "text": "MongoDB does not allow arrays of sub-documents, only arrays of simple scalar values."
+        },
+        {
+          "id": "c",
+          "text": "Every rental rewrites a bigger document, which finally hits the 16 MB size limit."
+        },
+        {
+          "id": "d",
+          "text": "Embedding makes the writes non-atomic, so a new rental could be saved only halfway."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "One-to-squillions must be referenced from the child. An unbounded array makes the document grow and rewrite on every insert, up to the 16 MB limit.",
+      "source": "/references/database-session-9-slides.pdf#page=22",
+      "topic": "Schema design: embed or reference",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 22,
+          "slideNumber": 19,
+          "slideTitle": "3.6 Anti-Patterns to Avoid"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q070",
+      "prompt": "A rentals collection stores customer_id to reference the customers collection. Which is a real drawback of this design?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The customer document grows with every rental until it hits the 16 MB limit."
+        },
+        {
+          "id": "b",
+          "text": "Rentals can no longer be queried on their own, only together with their customer."
+        },
+        {
+          "id": "c",
+          "text": "It needs a second query or \\$lookup, and an invalid customer_id is still accepted."
+        },
+        {
+          "id": "d",
+          "text": "The customer's name is copied into every rental, so renames touch many documents."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Referencing needs a second query or \\$lookup, and MongoDB does not check that the referenced _id exists.",
+      "source": "/references/database-session-9-slides.pdf#page=19",
+      "topic": "Schema design: embed or reference",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 19,
+          "slideNumber": 16,
+          "slideTitle": "3.3 Referencing (Linking)"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q071",
+      "prompt": "An LLM chatbot stores conversations. A typical conversation has about 20 messages, and the application always loads a whole conversation at once. The full history must be kept permanently. Which design fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MongoDB, a separate collection with one document per word"
+        },
+        {
+          "id": "b",
+          "text": "MongoDB, messages embedded in one conversation document"
+        },
+        {
+          "id": "c",
+          "text": "Neo4j, one node per message linked to the next message"
+        },
+        {
+          "id": "d",
+          "text": "Redis only, one key per message with a 30-minute TTL"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Read together and bounded -> embed messages in the conversation document (MongoDB). Very long chats: bucket pattern. Redis with TTL is only for recent context.",
+      "source": "/references/database-session-9-slides.pdf#page=24",
+      "topic": "Schema design: embed or reference",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 24,
+          "slideNumber": 21,
+          "slideTitle": "3.8 Think-Pair-Share: Suggested Answers"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q072",
+      "prompt": "How does the lecture contrast the relational design process with the document design process?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Relational: list the screens first, then denormalize everything. Document: normalize to 3NF, then let \\$lookup answer any query later."
+        },
+        {
+          "id": "b",
+          "text": "Relational: accept duplication to make reads faster. Document: forbid duplication so each fact is stored in exactly one place in practice."
+        },
+        {
+          "id": "c",
+          "text": "Relational: model entities, normalize to 3NF, JOIN later. Document: list the queries first, shape documents for them, accept duplication."
+        },
+        {
+          "id": "d",
+          "text": "Both start by listing the queries first; the only difference is that documents are written as JSON and tables as rows."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Relational design starts from entities and normalization; document design starts from access patterns (\"data that is accessed together should be stored together\") and accepts controlled duplication.",
+      "source": "/references/database-session-9-slides.pdf#page=17",
+      "topic": "Schema design: embed or reference",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 17,
+          "slideNumber": 14,
+          "slideTitle": "3.1 The Golden Rule"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q073",
+      "prompt": "Which set of questions does the lecture suggest asking when choosing between embedding and referencing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Is the child always read with the parent? Can the children grow without limit? Is the child updated alone or shared?"
+        },
+        {
+          "id": "b",
+          "text": "Is the collection already sharded? How many indexes does it have? Does every parent document have its own unique _id?"
+        },
+        {
+          "id": "c",
+          "text": "Is the child a string value? Is the child smaller than 16 MB? Is the parent stored on the primary node of the replica set?"
+        },
+        {
+          "id": "d",
+          "text": "Does the child need a foreign key? Is the parent normalized to 3NF? Is a transaction coordinator available in the cluster?"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The three questions from the decision guide: always read together? unbounded growth? updated independently or shared?",
+      "source": "/references/database-session-9-slides.pdf#page=20",
+      "topic": "Schema design: embed or reference",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 20,
+          "slideNumber": 17,
+          "slideTitle": "3.4 Decision Guide"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q074",
+      "prompt": "Which combination lists real drawbacks of embedding?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every read needs a second query, writes are never atomic, and embedded fields can never be indexed or updated."
+        },
+        {
+          "id": "b",
+          "text": "MongoDB rejects embedded arrays, embedded fields cannot be changed with \\$set, and one read cannot return the child."
+        },
+        {
+          "id": "c",
+          "text": "Embedded data needs a \\$lookup to be read, every write runs as a multi-document transaction, and duplication is impossible."
+        },
+        {
+          "id": "d",
+          "text": "The document grows toward the 16 MB limit, duplicated data needs many updates, and the child is hard to query alone."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Cons of embedding from the slide: growth up to 16 MB, duplicated data to update in many places, and the child is hard to query on its own (e.g. all actors needs \\$unwind).",
+      "source": "/references/database-session-9-slides.pdf#page=18",
+      "topic": "Schema design: embed or reference",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 18,
+          "slideNumber": 15,
+          "slideTitle": "3.2 Embedding (Nesting)"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q075",
+      "prompt": "Which benefits does referencing bring, according to the lecture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One read returns parent and child together, and MongoDB checks the foreign key automatically on every insert."
+        },
+        {
+          "id": "b",
+          "text": "No duplication and small documents, the child can be queried or updated alone, and it scales to millions."
+        },
+        {
+          "id": "c",
+          "text": "Parent and child are always written atomically, so no transaction is needed, even in different collections."
+        },
+        {
+          "id": "d",
+          "text": "The child is copied into every parent, so a rename must be applied once instead of in many places."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Referencing stores each child once (no duplication), allows independent queries/updates, and scales to unbounded children. The price is a second query or \\$lookup and no FK check.",
+      "source": "/references/database-session-9-slides.pdf#page=19",
+      "topic": "Schema design: embed or reference",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 19,
+          "slideNumber": 16,
+          "slideTitle": "3.3 Referencing (Linking)"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q076",
+      "prompt": "An e-commerce startup sells laptops, shoes and books. Each product type has very different attributes, new attributes are added every week, and the product page always loads one whole product. Which database fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neo4j, one node per attribute value"
+        },
+        {
+          "id": "b",
+          "text": "Redis Sorted Set, one member per product"
+        },
+        {
+          "id": "c",
+          "text": "Cassandra, one table per product attribute"
+        },
+        {
+          "id": "d",
+          "text": "MongoDB, one document per product"
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Document model: varied attributes, frequent schema change, one product read as one document. Classic MongoDB workload.",
+      "source": "/references/database-session-9-slides.pdf#page=33",
+      "topic": "MongoDB querying and aggregation",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 33,
+          "slideNumber": 29,
+          "slideTitle": "4.8 When to Choose MongoDB"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q077",
+      "prompt": "Why does a query such as \"films with actors.name = X\" need no \\$unwind and no JOIN?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MongoDB silently creates a hidden JOIN between the films collection and a separate actors collection at query time."
+        },
+        {
+          "id": "b",
+          "text": "The actors are embedded in the film document, so the filter on the array is evaluated directly on each film."
+        },
+        {
+          "id": "c",
+          "text": "actors.name is a foreign key, and MongoDB resolves foreign keys automatically while running the query."
+        },
+        {
+          "id": "d",
+          "text": "MongoDB copies every film into a temporary actors collection before the query starts, then filters that copy."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Searching inside arrays of embedded documents is the payoff of embedding: no \\$unwind and no JOIN are needed.",
+      "source": "/references/database-session-9-slides.pdf#page=27",
+      "topic": "MongoDB querying and aggregation",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 27,
+          "slideNumber": 23,
+          "slideTitle": "4.2 find(): Filters, Nested Fields and Arrays"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q078",
+      "prompt": "Why do most business operations on a well-embedded schema need no multi-document transaction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MongoDB automatically wraps every update on a collection in a multi-document ACID transaction behind the scenes."
+        },
+        {
+          "id": "b",
+          "text": "updateMany always locks the whole database, so no other write can interleave with the current operation."
+        },
+        {
+          "id": "c",
+          "text": "MongoDB never lets two writes reach the same collection at the same time, so conflicts cannot occur."
+        },
+        {
+          "id": "d",
+          "text": "All changes to one document apply all-or-nothing, and good embedding means an operation touches only one document."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Updates are atomic per document. With good embedding, a business operation touches a single document, so no transaction is needed.",
+      "source": "/references/database-session-9-slides.pdf#page=28",
+      "topic": "MongoDB querying and aggregation",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 28,
+          "slideNumber": 24,
+          "slideTitle": "4.3 Updates Are Atomic per Document"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q079",
+      "prompt": "Why does the lecture recommend putting \\$match early in a pipeline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Later stages then process fewer documents, the same idea as filter push-down in SQL."
+        },
+        {
+          "id": "b",
+          "text": "The _id index is rebuilt before \\$group runs, which makes grouping much faster on large inputs."
+        },
+        {
+          "id": "c",
+          "text": "Because \\$match is the only stage that is allowed to read the collection directly from storage."
+        },
+        {
+          "id": "d",
+          "text": "Because documents must always be filtered before any other stage can sort them or group them."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Putting \\$match early reduces the number of documents flowing through later stages, like filter push-down from Session 3.",
+      "source": "/references/database-session-9-slides.pdf#page=29",
+      "topic": "MongoDB querying and aggregation",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 29,
+          "slideNumber": 25,
+          "slideTitle": "4.4 The Aggregation Pipeline"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q080",
+      "prompt": "Which description of aggregation stages matches the lecture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\$group sorts documents, \\$project removes documents, \\$unwind joins arrays together, \\$lookup creates indexes on a collection."
+        },
+        {
+          "id": "b",
+          "text": "\\$group picks fields, \\$project groups documents, \\$unwind merges an array into one element, \\$lookup deletes matching documents."
+        },
+        {
+          "id": "c",
+          "text": "\\$group groups and aggregates, \\$project picks fields, \\$unwind emits one document per array element, \\$lookup joins collections."
+        },
+        {
+          "id": "d",
+          "text": "\\$group filters documents, \\$project joins collections, \\$unwind counts array elements, \\$lookup groups documents by _id."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Stage roles: \\$match = WHERE/HAVING, \\$group = GROUP BY, \\$project = SELECT list, \\$unwind = one output document per array element, \\$lookup = LEFT JOIN.",
+      "source": "/references/database-session-9-slides.pdf#page=29",
+      "topic": "MongoDB querying and aggregation",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 29,
+          "slideNumber": 25,
+          "slideTitle": "4.4 The Aggregation Pipeline"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q081",
+      "prompt": "Why should the foreignField of a \\$lookup be indexed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\$lookup refuses to run at all when the foreignField has no index, and returns an error for the stage."
+        },
+        {
+          "id": "b",
+          "text": "An index on the foreignField turns the output array into one single sub-document for every input document."
+        },
+        {
+          "id": "c",
+          "text": "The index makes MongoDB verify that every referenced _id exists, exactly like a foreign key constraint would."
+        },
+        {
+          "id": "d",
+          "text": "Without it, every input document scans the other collection, like a Nested Loop without an index."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "\\$lookup behaves like a nested loop; without an index on foreignField each input document scans the whole other collection.",
+      "source": "/references/database-session-9-slides.pdf#page=31",
+      "topic": "MongoDB querying and aggregation",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 31,
+          "slideNumber": 27,
+          "slideTitle": "4.6 $lookup: the \"JOIN\" of MongoDB"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q082",
+      "prompt": "How do MongoDB indexes and explain() terms relate to PostgreSQL concepts, and what do indexes cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "COLLSCAN ~ Index Scan, IXSCAN ~ Seq Scan, multikey ~ Hash Join; indexes speed up reads and writes at no extra cost."
+        },
+        {
+          "id": "b",
+          "text": "COLLSCAN ~ Seq Scan, IXSCAN + FETCH ~ Index Scan, multikey ~ GIN; B-Tree indexes speed up reads but cost writes and space."
+        },
+        {
+          "id": "c",
+          "text": "COLLSCAN ~ primary key, IXSCAN ~ WAL, multikey ~ Nested Loop; indexes are only ever used for sharding the data."
+        },
+        {
+          "id": "d",
+          "text": "COLLSCAN ~ GIN, IXSCAN ~ Seq Scan, multikey ~ B-Tree; indexes are free but cannot be built on array fields."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Same principles as Session 2: B-Tree indexes speed up reads, cost extra writes and space. An index on an array field is a multikey index (one entry per element).",
+      "source": "/references/database-session-9-slides.pdf#page=32",
+      "topic": "MongoDB querying and aggregation",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 32,
+          "slideNumber": 28,
+          "slideTitle": "4.7 Indexes and explain()"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q083",
+      "prompt": "Which workloads does the lecture list as a good fit for MongoDB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Banking ledgers, strict integrity rules such as FK and CHECK, and heavy ad-hoc reporting built on many JOINs."
+        },
+        {
+          "id": "b",
+          "text": "Highly connected data such as fraud rings and friends-of-friends queries that follow relationships of unknown depth."
+        },
+        {
+          "id": "c",
+          "text": "Product catalogs with varied attributes, content management, profiles, IoT events, ML metadata and LLM chat history."
+        },
+        {
+          "id": "d",
+          "text": "Multi-entity transactions that must always touch several collections together and keep foreign keys consistent."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The 'Poor fit' column lists banking ledgers, heavy JOIN reporting, highly connected data (graph DB) and strict integrity rules.",
+      "source": "/references/database-session-9-slides.pdf#page=33",
+      "topic": "MongoDB querying and aggregation",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 33,
+          "slideNumber": 29,
+          "slideTitle": "4.8 When to Choose MongoDB"
+        }
+      ]
+    },
+    {
+      "id": "db-s9-q084",
+      "prompt": "How does a MongoDB replica set behave during a network partition, in CAP terms?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One primary takes the writes; the minority side cannot accept writes in a partition, so it behaves as CP by default."
+        },
+        {
+          "id": "b",
+          "text": "Every node accepts writes on both sides of the partition and merges them later, so it behaves as AP by default."
+        },
+        {
+          "id": "c",
+          "text": "It gives up both consistency and availability and stops answering reads on every node until the network heals."
+        },
+        {
+          "id": "d",
+          "text": "It uses a masterless ring where any node coordinates writes, so no node is special during a network partition."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Replica set: one primary for writes; during a partition the minority side cannot accept writes, so by default MongoDB behaves as CP.",
+      "source": "/references/database-session-9-slides.pdf#page=33",
+      "topic": "MongoDB querying and aggregation",
+      "sources": [
+        {
+          "kind": "lecture",
+          "file": "DB9_MongoDB.pdf",
+          "pdfPage": 33,
+          "slideNumber": 29,
+          "slideTitle": "4.8 When to Choose MongoDB"
         }
       ]
     }

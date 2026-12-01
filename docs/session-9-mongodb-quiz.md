@@ -2,15 +2,14 @@
 
 Source: **DB9_MongoDB.pdf** (43 physical PDF pages).
 
-**Questions: 62**. Each question has exactly one correct option. Answer explanations and page citations are included for Study Hub.
+**Questions: 74**. Each question has exactly one correct option. Answer explanations and page citations are included for Study Hub.
 
 ## Topic coverage
 
-- Why NoSQL?: 10 questions
-- The document model: 12 questions
-- Schema design: embed or reference: 13 questions
-- MongoDB querying and aggregation: 17 questions
-- Hands-on lab and applied MQL: 10 questions
+- Why NoSQL?: 11 questions
+- The document model: 15 questions
+- Schema design: embed or reference: 22 questions
+- MongoDB querying and aggregation: 26 questions
 
 ## Why NoSQL?
 
@@ -123,7 +122,6 @@ D. Key–value (Redis)
 **Answer: C**
 **Explanation:** The NoSQL family table lists a vector family whose data unit is embedding vectors.
 **Source:** DB9_MongoDB.pdf, PDF page(s) 7.
-
 
 ## The document model
 
@@ -258,7 +256,6 @@ D. Replace SQL joins with MongoDB aggregation for every request.
 **Answer: C**
 **Explanation:** The lecture recommends PostgreSQL plus JSONB if roughly 90% of the data is relational.
 **Source:** DB9_MongoDB.pdf, PDF page(s) 15.
-
 
 ## Schema design: embed or reference
 
@@ -404,7 +401,6 @@ D. Whether to disable every index on foreign fields.
 **Answer: A**
 **Explanation:** The slide explicitly says to reconsider document design when the hottest query frequently needs $lookup.
 **Source:** DB9_MongoDB.pdf, PDF page(s) 22.
-
 
 ## MongoDB querying and aggregation
 
@@ -595,125 +591,263 @@ D. ML experiment metadata with variable fields.
 **Explanation:** The good-fit/poor-fit table lists banking ledgers with multi-entity transactions and strict integrity as poor fits.
 **Source:** DB9_MongoDB.pdf, PDF page(s) 33.
 
+## Why NoSQL?
 
-## Hands-on lab and applied MQL
+### Q53. Which statement about transactions in MongoDB is correct?
 
-### Q53. Which restriction applies specifically to the Mongo Playground environment described in the lab?
-
-A. It supports unlimited documents and persists all updates between runs.
-B. It requires MongoDB Atlas credentials for every query.
-C. It only supports SQL SELECT statements.
-D. It does not support chaining .sort() or .limit() after find(); use aggregate stages.
-
-**Answer: D**
-**Explanation:** The Playground lab notes supported operations and says to replace chained find sorting/limits with aggregate stages.
-**Source:** DB9_MongoDB.pdf, PDF page(s) 35.
-
-### Q54. What is the document count of the rentals collection in the provided lab slice?
-
-A. 48
-B. 52
-C. 599
-D. 16,044
-
-**Answer: A**
-**Explanation:** The sample dataset table lists 48 rentals, 52 films, and 8 customers. 16,044 is the full dataset rental count.
-**Source:** DB9_MongoDB.pdf, PDF page(s) 36.
-
-### Q55. According to the lab solution, which pair of customers lives in the United States?
-
-A. Mary Smith and Linda Williams
-B. Jennifer Davis and Mary Smith
-C. Patricia Johnson and Jennifer Davis
-D. Linda Williams and Patricia Johnson
-
-**Answer: C**
-**Explanation:** The worked solution identifies Patricia Johnson (San Bernardino) and Jennifer Davis (Laredo).
-**Source:** DB9_MongoDB.pdf, PDF page(s) 38.
-
-### Q56. Why does the lab sort category counts with { n: -1, _id: 1 } instead of only { n: -1 }?
-
-A. To combine every category into one total.
-B. To break count ties consistently using the category key.
-C. To sort counts ascending and names descending.
-D. To preserve the physical insertion order of all films.
+A. MongoDB has no transactions at all; every write is only eventually consistent.
+B. Single-document writes are atomic; multi-document transactions exist but are slower.
+C. Only writes to the _id field are atomic; other fields may be updated only partially.
+D. Multi-document transactions cost the same as in PostgreSQL, so design does not matter.
 
 **Answer: B**
-**Explanation:** L4 sorts descending by count and ascending by category _id; the slide notes tied categories at five films.
-**Source:** DB9_MongoDB.pdf, PDF page(s) 40.
+**Explanation:** 'NoSQL has no transactions' is outdated. Single-document writes are atomic; multi-document ACID transactions exist (since 4.0) but cost more.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 8.
 
-### Q57. Which three customers have the highest totals in the provided lab results?
+## The document model
 
-A. Customers 1, 2, 3 in that order.
-B. Customers 6, 2, 1 in that order.
-C. Customers 3, 1, 2 in that order.
-D. Customers 3, 2, 1 in that order.
+### Q54. MongoDB is often called 'schema-less'. Which statement describes this correctly?
 
-**Answer: D**
-**Explanation:** The L5 solution gives customer 3 = 35.94, customer 2 = 29.94, and customer 1 = 27.94.
-**Source:** DB9_MongoDB.pdf, PDF page(s) 40.
-
-### Q58. Why does the lab use $round on total rental payments?
-
-A. Binary floating-point values can display small representation errors, so totals are rounded to two decimals.
-B. MongoDB aggregation cannot add decimal values without rounding each input.
-C. Rounding is needed to satisfy a required document _id type.
-D. Rounding automatically turns each result into a Decimal128 value.
-
-**Answer: A**
-**Explanation:** The slide shows a binary-double artifact such as 12.940000000000001 and separately recommends Decimal128 for money.
-**Source:** DB9_MongoDB.pdf, PDF page(s) 40.
-
-### Q59. Why is $lookup placed after $limit in the customer top-spenders solution?
-
-A. To avoid computing $sum across all 48 rentals.
-B. Because $lookup cannot operate before $sort in MongoDB.
-C. To join only the top three grouped customers instead of all grouped entries.
-D. Because $unwind must always be the first aggregation stage.
+A. MongoDB infers a schema from the first insert, then rejects documents that differ.
+B. Documents have no structure at all, so the database can never validate any of them.
+C. Schema-on-read: the application (or an optional validator) enforces the structure.
+D. All documents in a collection must share the same fields; only the types may differ.
 
 **Answer: C**
-**Explanation:** The worked solution reduces the input to three top customers before $lookup, lowering join work.
-**Source:** DB9_MongoDB.pdf, PDF page(s) 41.
+**Explanation:** There is always a schema; in MongoDB it is schema-on-read, enforced by the application or an optional validator.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 13.
 
-### Q60. In the lab update, which combination changes film 1’s rental_rate and appends "Commentaries" to special_features?
+### Q55. Why is MongoDB's ObjectId better suited to a sharded cluster than a central auto-increment counter (like SERIAL)?
 
-A. { $inc: { rental_rate: 1.99 }, $pull: { special_features: "Commentaries" } }
-B. { $set: { rental_rate: 1.99 }, $push: { special_features: "Commentaries" } }
-C. { $push: { rental_rate: 1.99 }, $set: { special_features: "Commentaries" } }
-D. { $unset: { rental_rate: 1.99 }, $add: { special_features: "Commentaries" } }
-
-**Answer: B**
-**Explanation:** $set assigns the new rental_rate; $push appends the feature to the array in one update.
-**Source:** DB9_MongoDB.pdf, PDF page(s) 41.
-
-### Q61. Two actors share the name “Susan Davis.” What should an aggregation use to distinguish their film counts?
-
-A. Group by the literal string "Susan Davis".
-B. Group by the film category rather than actor.
-C. Group by actors.name only, then count all films together.
-D. Group by each actor’s actor_id rather than their shared name.
+A. It is fully random like UUIDv4, so it never reveals when a document was created.
+B. It is a 4-byte integer, so it takes less space than a 64-bit auto-increment counter.
+C. It is assigned by the primary node, which guarantees a gap-free global sequence.
+D. It is created by the client without a central counter and is roughly time-ordered.
 
 **Answer: D**
-**Explanation:** Self-practice E3 asks students to compare grouping by actors.name versus actors.actor_id; identifiers distinguish people with the same name.
-**Source:** DB9_MongoDB.pdf, PDF page(s) 42.
+**Explanation:** ObjectId = timestamp + random + counter, created by the client. No central sequence is needed, and ids are roughly time-ordered.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 14.
 
-### Q62. To list films that were never rented, which pattern does the self-practice hint suggest?
+### Q56. According to the PostgreSQL JSONB versus MongoDB comparison, which statement is correct?
 
-A. Start from films, $lookup rentals, then test the matches with $size.
-B. Start from rentals and use $inc to reconstruct unseen films.
-C. Search customers for films with missing address fields.
-D. Update each film with a rental count and delete zero-count records.
+A. PostgreSQL: full ACID, JOINs and FK, mostly vertical; MongoDB: single-document atomicity, built-in sharding, replica sets.
+B. PostgreSQL has no JSON support at all, so MongoDB is the only database system that can store semi-structured data well.
+C. MongoDB offers full ACID, JOINs and foreign keys by default, while PostgreSQL only has single-document atomicity.
+D. Both systems scale out horizontally by default with built-in sharding, so only the query language really differs.
 
 **Answer: A**
-**Explanation:** E2 explicitly suggests a lookup from films to rentals followed by a $size test for no matches.
-**Source:** DB9_MongoDB.pdf, PDF page(s) 42.
+**Explanation:** The comparison table: PostgreSQL + JSONB = tables, full ACID/JOIN/FK, mostly vertical; MongoDB = documents everywhere, single-document atomic, built-in sharding and replica sets.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 15.
+
+## Schema design: embed or reference
+
+### Q57. A popular product may receive 50,000 reviews, and the product page shows only the 3 newest. How should the reviews be stored in MongoDB?
+
+A. Store the reviews of all products together inside one single shared document
+B. Encode the reviews into the product's _id field so they load with the product
+C. Embed all 50,000 reviews as one big array inside the product document itself
+D. A reviews collection with product_id, plus the 3 newest embedded in the product
+
+**Answer: D**
+**Explanation:** Subset pattern: reference (separate reviews collection with product_id) + embed only the newest N in the product document.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 24.
+
+### Q58. What is the main advantage of embedding related data (e.g. a film's actors) inside one MongoDB document?
+
+A. The embedded array can grow without limit, so it scales to millions of children.
+B. MongoDB checks embedded values like a foreign key, so invalid data is rejected.
+C. One read returns everything, and a write to that document is atomic by itself.
+D. The embedded data is never duplicated, so each update happens in only one place.
+
+**Answer: C**
+**Explanation:** Embedding: one read returns everything, and a write to one document is atomic without a transaction.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 18.
+
+### Q59. A developer stores every rental of a customer as an array inside the customer document. Why is this a bad design?
+
+A. Fields inside embedded arrays cannot be indexed, so rentals can never be searched.
+B. MongoDB does not allow arrays of sub-documents, only arrays of simple scalar values.
+C. Every rental rewrites a bigger document, which finally hits the 16 MB size limit.
+D. Embedding makes the writes non-atomic, so a new rental could be saved only halfway.
+
+**Answer: C**
+**Explanation:** One-to-squillions must be referenced from the child. An unbounded array makes the document grow and rewrite on every insert, up to the 16 MB limit.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 22.
+
+### Q60. A rentals collection stores customer_id to reference the customers collection. Which is a real drawback of this design?
+
+A. The customer document grows with every rental until it hits the 16 MB limit.
+B. Rentals can no longer be queried on their own, only together with their customer.
+C. It needs a second query or $lookup, and an invalid customer_id is still accepted.
+D. The customer's name is copied into every rental, so renames touch many documents.
+
+**Answer: C**
+**Explanation:** Referencing needs a second query or $lookup, and MongoDB does not check that the referenced _id exists.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 19.
+
+### Q61. An LLM chatbot stores conversations. A typical conversation has about 20 messages, and the application always loads a whole conversation at once. The full history must be kept permanently. Which design fits best?
+
+A. MongoDB, a separate collection with one document per word
+B. MongoDB, messages embedded in one conversation document
+C. Neo4j, one node per message linked to the next message
+D. Redis only, one key per message with a 30-minute TTL
+
+**Answer: B**
+**Explanation:** Read together and bounded -> embed messages in the conversation document (MongoDB). Very long chats: bucket pattern. Redis with TTL is only for recent context.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 24.
+
+### Q62. How does the lecture contrast the relational design process with the document design process?
+
+A. Relational: list the screens first, then denormalize everything. Document: normalize to 3NF, then let $lookup answer any query later.
+B. Relational: accept duplication to make reads faster. Document: forbid duplication so each fact is stored in exactly one place in practice.
+C. Relational: model entities, normalize to 3NF, JOIN later. Document: list the queries first, shape documents for them, accept duplication.
+D. Both start by listing the queries first; the only difference is that documents are written as JSON and tables as rows.
+
+**Answer: C**
+**Explanation:** Relational design starts from entities and normalization; document design starts from access patterns ("data that is accessed together should be stored together") and accepts controlled duplication.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 17.
+
+### Q63. Which set of questions does the lecture suggest asking when choosing between embedding and referencing?
+
+A. Is the child always read with the parent? Can the children grow without limit? Is the child updated alone or shared?
+B. Is the collection already sharded? How many indexes does it have? Does every parent document have its own unique _id?
+C. Is the child a string value? Is the child smaller than 16 MB? Is the parent stored on the primary node of the replica set?
+D. Does the child need a foreign key? Is the parent normalized to 3NF? Is a transaction coordinator available in the cluster?
+
+**Answer: A**
+**Explanation:** The three questions from the decision guide: always read together? unbounded growth? updated independently or shared?
+**Source:** DB9_MongoDB.pdf, PDF page(s) 20.
+
+### Q64. Which combination lists real drawbacks of embedding?
+
+A. Every read needs a second query, writes are never atomic, and embedded fields can never be indexed or updated.
+B. MongoDB rejects embedded arrays, embedded fields cannot be changed with $set, and one read cannot return the child.
+C. Embedded data needs a $lookup to be read, every write runs as a multi-document transaction, and duplication is impossible.
+D. The document grows toward the 16 MB limit, duplicated data needs many updates, and the child is hard to query alone.
+
+**Answer: D**
+**Explanation:** Cons of embedding from the slide: growth up to 16 MB, duplicated data to update in many places, and the child is hard to query on its own (e.g. all actors needs $unwind).
+**Source:** DB9_MongoDB.pdf, PDF page(s) 18.
+
+### Q65. Which benefits does referencing bring, according to the lecture?
+
+A. One read returns parent and child together, and MongoDB checks the foreign key automatically on every insert.
+B. No duplication and small documents, the child can be queried or updated alone, and it scales to millions.
+C. Parent and child are always written atomically, so no transaction is needed, even in different collections.
+D. The child is copied into every parent, so a rename must be applied once instead of in many places.
+
+**Answer: B**
+**Explanation:** Referencing stores each child once (no duplication), allows independent queries/updates, and scales to unbounded children. The price is a second query or $lookup and no FK check.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 19.
+
+## MongoDB querying and aggregation
+
+### Q66. An e-commerce startup sells laptops, shoes and books. Each product type has very different attributes, new attributes are added every week, and the product page always loads one whole product. Which database fits best?
+
+A. Neo4j, one node per attribute value
+B. Redis Sorted Set, one member per product
+C. Cassandra, one table per product attribute
+D. MongoDB, one document per product
+
+**Answer: D**
+**Explanation:** Document model: varied attributes, frequent schema change, one product read as one document. Classic MongoDB workload.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 33.
+
+### Q67. Why does a query such as "films with actors.name = X" need no $unwind and no JOIN?
+
+A. MongoDB silently creates a hidden JOIN between the films collection and a separate actors collection at query time.
+B. The actors are embedded in the film document, so the filter on the array is evaluated directly on each film.
+C. actors.name is a foreign key, and MongoDB resolves foreign keys automatically while running the query.
+D. MongoDB copies every film into a temporary actors collection before the query starts, then filters that copy.
+
+**Answer: B**
+**Explanation:** Searching inside arrays of embedded documents is the payoff of embedding: no $unwind and no JOIN are needed.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 27.
+
+### Q68. Why do most business operations on a well-embedded schema need no multi-document transaction?
+
+A. MongoDB automatically wraps every update on a collection in a multi-document ACID transaction behind the scenes.
+B. updateMany always locks the whole database, so no other write can interleave with the current operation.
+C. MongoDB never lets two writes reach the same collection at the same time, so conflicts cannot occur.
+D. All changes to one document apply all-or-nothing, and good embedding means an operation touches only one document.
+
+**Answer: D**
+**Explanation:** Updates are atomic per document. With good embedding, a business operation touches a single document, so no transaction is needed.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 28.
+
+### Q69. Why does the lecture recommend putting $match early in a pipeline?
+
+A. Later stages then process fewer documents, the same idea as filter push-down in SQL.
+B. The _id index is rebuilt before $group runs, which makes grouping much faster on large inputs.
+C. Because $match is the only stage that is allowed to read the collection directly from storage.
+D. Because documents must always be filtered before any other stage can sort them or group them.
+
+**Answer: A**
+**Explanation:** Putting $match early reduces the number of documents flowing through later stages, like filter push-down from Session 3.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 29.
+
+### Q70. Which description of aggregation stages matches the lecture?
+
+A. $group sorts documents, $project removes documents, $unwind joins arrays together, $lookup creates indexes on a collection.
+B. $group picks fields, $project groups documents, $unwind merges an array into one element, $lookup deletes matching documents.
+C. $group groups and aggregates, $project picks fields, $unwind emits one document per array element, $lookup joins collections.
+D. $group filters documents, $project joins collections, $unwind counts array elements, $lookup groups documents by _id.
+
+**Answer: C**
+**Explanation:** Stage roles: $match = WHERE/HAVING, $group = GROUP BY, $project = SELECT list, $unwind = one output document per array element, $lookup = LEFT JOIN.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 29.
+
+### Q71. Why should the foreignField of a $lookup be indexed?
+
+A. $lookup refuses to run at all when the foreignField has no index, and returns an error for the stage.
+B. An index on the foreignField turns the output array into one single sub-document for every input document.
+C. The index makes MongoDB verify that every referenced _id exists, exactly like a foreign key constraint would.
+D. Without it, every input document scans the other collection, like a Nested Loop without an index.
+
+**Answer: D**
+**Explanation:** $lookup behaves like a nested loop; without an index on foreignField each input document scans the whole other collection.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 31.
+
+### Q72. How do MongoDB indexes and explain() terms relate to PostgreSQL concepts, and what do indexes cost?
+
+A. COLLSCAN ~ Index Scan, IXSCAN ~ Seq Scan, multikey ~ Hash Join; indexes speed up reads and writes at no extra cost.
+B. COLLSCAN ~ Seq Scan, IXSCAN + FETCH ~ Index Scan, multikey ~ GIN; B-Tree indexes speed up reads but cost writes and space.
+C. COLLSCAN ~ primary key, IXSCAN ~ WAL, multikey ~ Nested Loop; indexes are only ever used for sharding the data.
+D. COLLSCAN ~ GIN, IXSCAN ~ Seq Scan, multikey ~ B-Tree; indexes are free but cannot be built on array fields.
+
+**Answer: B**
+**Explanation:** Same principles as Session 2: B-Tree indexes speed up reads, cost extra writes and space. An index on an array field is a multikey index (one entry per element).
+**Source:** DB9_MongoDB.pdf, PDF page(s) 32.
+
+### Q73. Which workloads does the lecture list as a good fit for MongoDB?
+
+A. Banking ledgers, strict integrity rules such as FK and CHECK, and heavy ad-hoc reporting built on many JOINs.
+B. Highly connected data such as fraud rings and friends-of-friends queries that follow relationships of unknown depth.
+C. Product catalogs with varied attributes, content management, profiles, IoT events, ML metadata and LLM chat history.
+D. Multi-entity transactions that must always touch several collections together and keep foreign keys consistent.
+
+**Answer: C**
+**Explanation:** The 'Poor fit' column lists banking ledgers, heavy JOIN reporting, highly connected data (graph DB) and strict integrity rules.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 33.
+
+### Q74. How does a MongoDB replica set behave during a network partition, in CAP terms?
+
+A. One primary takes the writes; the minority side cannot accept writes in a partition, so it behaves as CP by default.
+B. Every node accepts writes on both sides of the partition and merges them later, so it behaves as AP by default.
+C. It gives up both consistency and availability and stops answering reads on every node until the network heals.
+D. It uses a masterless ring where any node coordinates writes, so no node is special during a network partition.
+
+**Answer: A**
+**Explanation:** Replica set: one primary for writes; during a partition the minority side cannot accept writes, so by default MongoDB behaves as CP.
+**Source:** DB9_MongoDB.pdf, PDF page(s) 33.
 
 ---
 
 ## Quality checks
 
-- 62 unique IDs; four options and one correct answer per question.
-- All answers grounded in the lecture, including worked lab results.
+- 74 unique IDs; four options and one correct answer per question.
+- Theory only: hands-on (lab) commands are not used for new questions.
 - Page citations use physical PDF numbering; slide footer numbers differ.
-- Mongo Playground constraints apply to that teaching environment, not necessarily to mongosh.
+- 9 questions come from Quiz_6_NoSQL.pdf (text and option order kept): db-s9-q063 = Q9; db-s9-q064 = Q1; db-s9-q065 = Q3; db-s9-q067 = Q6; db-s9-q068 = Q16; db-s9-q069 = Q17; db-s9-q070 = Q20; db-s9-q071 = Q30; db-s9-q076 = Q21.
+- The 10 hands-on lab questions (db-s9-q053 to db-s9-q062) were retired: NoSQL is examined on theory only. Their IDs are not reused.
 - JSON is a neutral import format; map its keys to the existing `session-9.ts` interface before integration.
