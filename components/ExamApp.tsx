@@ -12,6 +12,7 @@ import { EXAM_KEY, changeExamAnswer, createExam, examPool, incorrectExamRefs, mo
 import { getActiveIdentity } from "@/lib/active-identity";
 import { matchesStorageEvent } from "@/lib/identity";
 import { MISTAKES_KEY, mistakeId, parseMistakes, recordAttempt } from "@/lib/mistakes";
+import { isLinkSource } from "@/lib/question-source";
 import { localStudyStorage } from "@/lib/storage";
 
 type Section = { id: string; title: string; chapters: { id: string; title: string }[] };
@@ -302,7 +303,7 @@ export default function ExamApp({ catalog, sections, initialView }: {
                             {record.status === "submitted" && <div className={consoleStyles.feedback}>
                                 <strong>{record.answers[mistakeId(current)] ? `Đã chọn: ${record.answers[mistakeId(current)].toUpperCase()}` : "Bạn bỏ trống câu này."} Đáp án đúng: {current.question.correctOptionId.toUpperCase()}.</strong>
                                 {current.question.explanation && <p><MathText text={current.question.explanation} /></p>}
-                                {current.question.source && <p>Nguồn: {/^https?:\/\/|^\//.test(current.question.source) ? <a href={current.question.source} target="_blank" rel="noopener noreferrer">Mở tài liệu ↗</a> : current.question.source}</p>}
+                                {current.question.source && <p>Nguồn: {isLinkSource(current.question.source) ? <a href={current.question.source} target="_blank" rel="noopener noreferrer">Mở tài liệu ↗</a> : current.question.source}</p>}
                                 {current.question.sources?.map((source, index) => <p key={index}>Nguồn {index + 1}: {source.kind === "lecture" ? `${source.file}, trang PDF ${source.pdfPage}, slide ${source.slideNumber}: ${source.slideTitle}` : <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}, {source.section} ↗</a>}</p>)}
                             </div>}
                             <div className={styles.questionActions}>

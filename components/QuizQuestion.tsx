@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import styles from "@/components/QuizConsole.module.css";
 import MathText from "@/components/MathText";
+import { isLinkSource } from "@/lib/question-source";
 import type { Question } from "@/types/quiz";
 
 type QuizQuestionProps = {
@@ -48,7 +49,9 @@ export default function QuizQuestion({ question, selectedOptionId, isSubmitted, 
                             : `Chưa đúng. Đáp án đúng: ${question.correctOptionId.toUpperCase()}.`}
                     </strong>
                     {question.explanation && <MathText text={question.explanation} />}
-                    {question.source && <a href={question.source} target="_blank" rel="noopener noreferrer" aria-label="Đọc nguồn tham khảo (mở tab mới)">Nguồn tham khảo ↗</a>}
+                    {question.source && (isLinkSource(question.source)
+                        ? <a href={question.source} target="_blank" rel="noopener noreferrer" aria-label="Đọc nguồn tham khảo (mở tab mới)">Nguồn tham khảo ↗</a>
+                        : <p>Nguồn tham khảo: {question.source}</p>)}
                 </div>
             )}
             <div className={styles.actions}>
