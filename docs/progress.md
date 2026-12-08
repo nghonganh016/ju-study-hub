@@ -1020,3 +1020,8 @@
 - Slide không ra câu: 1 đến 6 và 27 (bìa, mục tiêu, lịch, seminar, ôn lại, giải lao), 43 đến 46 (bài về nhà, buổi sau, tài liệu). Slide chỉ có hình 10 (bản đồ pháp lý) và 32 (sơ đồ quyết định) không có câu riêng, nội dung đã hỏi qua slide 9 và 33; slide hình 21 (Travel Rule) có câu.
 - Không có công thức KaTeX, không có `$` chưa escape. `npm test` 207/207, TypeScript, ESLint, `git diff --check` đạt; trang quiz và hai PDF trả 200, xem trên browser mà không trả lời câu nào.
 
+## 09/12/2026: Thanh tiến độ chapter chia đúng và sai
+
+- `lib/quiz-progress.ts`: `summarizeProgress` trả thêm `correct` và `wrong` khi câu có `correctOptionId`; không đổi khóa hay schema lưu tiến độ.
+- `components/LevelProgress.tsx` và `LevelSelect.module.css`: thanh tiến độ có phần đúng (màu accent cũ) và phần sai (đỏ `#e0566f`); dòng trạng thái thêm "x đúng · y sai", `aria-valuetext` cũng có số đúng và sai. Trang `/subjects/[subjectId]` truyền thêm `correctOptionId` cho mỗi câu.
+- Thêm test chia đúng và sai trong `tests/quiz-progress.test.mjs`. `npm test` 208/208, TypeScript, ESLint, `git diff --check` đạt; xem trên browser với tiến độ có sẵn ở `/subjects/blockchain`.
