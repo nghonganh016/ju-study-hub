@@ -897,3 +897,126 @@
 - Đã cân độ dài đáp án ở các câu mới tự viết (124 câu): đáp án đúng là câu dài nhất ở 31% số câu, vị trí A đến D chia đều; một số đáp án sai được thêm cụm trung tính để dài hơn. Câu của Quiz 6 và 52 câu cũ không đổi.
 - Thêm `docs/session-{10,11}-*.md|json`, cập nhật `docs/session-9-*`, PDF slide `database-session-{10,11}-slides.pdf`, `tests/session-{10,11}-reviewed.test.mjs`, cập nhật baseline trong `tests/quiz-data.test.mjs` và danh sách chapter trong `tests/subjects.test.mjs`. Tổng toàn app 1202 lên 1346 câu.
 - Kiểm tra: `npm test` 192/192, TypeScript, ESLint và `next build --webpack` đạt. Chưa kiểm tra trên browser. Chưa kiểm chứng: câu hỏi Neo4j mục "Graph algorithms" chỉ ở mức tên (slide ghi không bắt buộc).
+
+## 07/12/2026: Tách quiz Blockchain "Chapter 1 + 2" thành Session 1 và Session 2 theo slide
+
+- Theo yêu cầu của Ju: thay chapter `chapter-1` (25 câu, không bám slide) bằng hai chapter mới bám `Session01-slides.pdf` (41 trang) và `Session02-slides.pdf` (48 trang, đọc trên Drive của thầy). `session-1` có 39 câu (`bc-s1-q01` đến `q39`), `session-2` có 61 câu (`bc-s2-q01` đến `q61`), revision 0, `source` dạng "Session N, slide M" như Session 5 đến 8. Tổng toàn app 1346 lên 1421 câu.
+- Cover: S1 có câu cho 22 slide (p6 đến p39), S2 cho 33 slide (p6 đến p45). Chưa có câu riêng: S1 p4 (lộ trình môn), p20 (cài wallet, app giả), p33 đến p35 (các bước lab); S2 p4 (ôn lại buổi 1), p39 (lộ trình), p46 (bài về nhà); các slide chỉ có sơ đồ (S1 p7, p22; S2 p14, p22) được hỏi qua nội dung chữ liên quan. Thuật ngữ giữ tiếng Anh; 25 công thức `$...$` đã render thử bằng KaTeX, 0 lỗi.
+- Cân đáp án: vị trí đúng chia đều a đến d (S1 10/10/10/9, S2 16/14/16/15); viết lại distractor ở 46 câu để đáp án đúng không dài hơn hẳn. Không dùng "tất cả các ý trên".
+- File: thêm `data/blockchain/session-1.ts`, `session-2.ts`; sửa `data/blockchain/index.ts` (bỏ `chapter1`), `app/dev/quiz-console/page.tsx` (preview dùng `session1`), baseline trong `tests/quiz-data.test.mjs`. `data/blockchain/chapter-1.ts` không còn được import, giữ lại để Ju quyết định xóa.
+- Tác động dữ liệu cũ: tiến độ, câu sai và bookmark của `chapter-1` (`bc-ch1-2-q*`) không còn câu tương ứng; key storage không đổi.
+- Kiểm tra: `npm test` 192/192, TypeScript, ESLint các file đã sửa, `git diff --check` đạt. Chưa kiểm tra trên browser và chưa chạy production build. Không commit, push hoặc deploy.
+
+## 08/12/2026: Sửa link "Nguồn tham khảo" 404 ở Blockchain Session 1 và 2
+
+- Nguyên nhân: `source` của Session 1, 2 (và Session 5 đến 8) là trích dẫn chữ như "Session 1, slide 6", nhưng `QuizQuestion` luôn đặt `source` vào `href`. Trình duyệt hiểu đó là đường dẫn tương đối `/quiz/blockchain/Session%201,%20slide%206` nên trả 404. `ExamApp` đã có kiểm tra riêng nên Thi thử không bị.
+- Sửa: thêm `lib/question-source.ts` (`isLinkSource`: chỉ URL http(s) hoặc đường dẫn bắt đầu bằng một `/`); `QuizQuestion` chỉ render link khi là link thật, còn lại hiện chữ "Nguồn tham khảo: Session 1, slide 6"; `ExamApp` dùng chung hàm này. Không đổi data, ID, revision hay storage.
+- Test: `tests/question-source.test.mjs` kiểm tra hàm, việc cả hai component dùng hàm, mọi link `/references/...` trong ngân hàng trỏ tới file có thật trong `public/`, và 100 câu Session 1, 2 đều là trích dẫn chữ.
+- Kiểm tra: `npm test` 196/196, TypeScript, ESLint các file đã sửa, `git diff --check` đạt. Browser trên dev server cổng 3000: chấm câu `bc-s1-q01` hiện "Nguồn tham khảo: Session 1, slide 6" không còn link; `/references/session-4-slides.pdf` trả 200. Chưa chạy production build.
+- Chưa làm: chưa có file `Session01-slides.pdf`, `Session02-slides.pdf` trong repo nên chưa thể có link mở đúng trang slide; khi Ju có file, chép vào `public/references/` rồi đổi `source` sang `/references/...#page=N`.
+- Bổ sung cùng ngày: chép nguyên vẹn `Session01-slides.pdf` của Ju (41 trang, SHA-256 `fcb93dc34c26320b3ec86cea6634c1f0f74be2772488e74a611067d0846d1443`) thành `public/references/blockchain-session-1-slides.pdf`; đổi 39 `source` của Session 1 từ "Session 1, slide N" sang `/references/blockchain-session-1-slides.pdf#page=N` (số slide trùng số trang PDF). Không đổi ID, nội dung câu, revision. Test kiểm tra mọi trang nằm trong 1 đến 41; Session 2 vẫn là nguồn dạng chữ vì chưa có PDF. `npm test` 197/197, TypeScript, ESLint đạt; browser: câu `bc-s1-q01` có link `#page=6`, file PDF trả 200 `application/pdf`.
+- Bổ sung Session 2 (theo yêu cầu của Ju): `Session02-slides.pdf` trên Drive bị chặn tải, nên chụp 48 trang từ trình xem Drive (1397x784 mỗi trang, đã đối chiếu số trang in trên slide 1 đến 48) và ghép thành `public/references/blockchain-session-2-slides.pdf` (48 trang, khoảng 5,6 MB, ảnh không chọn được chữ). Đổi 61 `source` sang `/references/blockchain-session-2-slides.pdf#page=N`. Ghi chú trong `session-2.ts`: file là bản sao slide bị chặn tải, chỉ dùng local, không deploy công khai. Test gộp thành một test cho cả Session 1 (41 trang) và Session 2 (48 trang). `npm test` 197/197, TypeScript, ESLint đạt; browser: câu `bc-s2-q01` có link `#page=6`, PDF trả 200.
+
+## Viết lại Session 3 Blockchain bám slide (09/12/2026)
+
+- Chép `Session03-slides.pdf` của Ju (48 trang) thành `public/references/blockchain-session-3-slides.pdf`.
+- `data/blockchain/session-3.ts` viết lại: 75 câu theo thứ tự slide, ID mới `bc-s3-q01` đến `bc-s3-q75`, `revision: 3`, mỗi `source` là `/references/blockchain-session-3-slides.pdf#page=N`. Đáp án đúng chia a 19, b 19, c 19, d 18; LaTeX cho công thức (108 công thức, KaTeX render 0 lỗi); thuật ngữ chuyên ngành giữ tiếng Anh. Slide 12, 15, 25, 33 chỉ có hình nên chưa trích.
+- Bản cũ 151 câu (revision 2, ID `bc-session3-q001`...) giữ nguyên trong `data/blockchain/session-3-legacy.ts` (export `session3Legacy`), không được import; khôi phục bằng cách đổi import trong `data/blockchain/index.ts`.
+- Tác động dữ liệu đã lưu: tiến độ, câu sai, bookmark theo ID `bc-session3-*` thành ref mồ côi (không bị xóa, khôi phục lại nếu quay về bản cũ); key storage không đổi.
+- Test: baseline `tests/quiz-data.test.mjs` cập nhật (75 câu, revision 3, hash mới, tổng 1345 ID); `tests/question-source.test.mjs` thêm Session 3 (75 câu, trang 1 đến 48). `npm test` 198/198, TypeScript, ESLint, `git diff --check` đạt. Browser: câu `bc-s3-q41` sau khi chấm có link `#page=27`, PDF trả 200. Chưa chạy production build.
+- Tài liệu lệch: `docs/session-3-sources.md` vẫn mô tả bộ cũ; `CLAUDE.md` vẫn ghi quy ước ID `bc-session3-q001`.
+- Bổ sung cùng ngày (Ju duyệt sau khi so sánh với bộ cũ): thêm 10 câu `bc-s3-q76` đến `bc-s3-q85` cho các ý slide còn mỏng (slide 19 state trie, 22 điểm G và chi phí discrete log, 24 BLS12-381, 26 yêu cầu với nonce k, 34 entropy 256 bit và 2048 từ, 39 tiền tố 3…, 40 clipboard hijack, 41 "coin nằm trong app ví", 46 bài về nhà iancoleman offline). Chèn theo thứ tự slide, ID cũ giữ nguyên nên tiến độ 75 câu đầu không đổi. Session 3 còn 85 câu, `revision: 4`, đáp án đúng a 21, b 21, c 21, d 22. Baseline test cập nhật (85 câu, hash mới, tổng 1355 ID). `npm test` 198/198, TypeScript, ESLint, `git diff --check` đạt, KaTeX 122 công thức 0 lỗi; browser: câu `bc-s3-q78` hiện công thức, chấm đúng và có link `#page=22`.
+
+## Rút gọn Session 4 Blockchain (09/12/2026)
+
+- Theo yêu cầu của Ju: giảm 181 câu (A1–G30) xuống 97 câu mà vẫn phủ mọi slide có nội dung (5 đến 36) và cả ba trang worksheet. Bản đủ 181 câu giữ trong `data/blockchain/session-4-legacy.ts` (export `session4Legacy`), không được import.
+- Câu giữ lại giữ nguyên ID `bc-session4-qNNN` và thứ tự gốc, nên tiến độ, câu sai, bookmark của các câu này còn nguyên; 84 câu bị bỏ thành ref mồ côi (không xóa). `revision` lên 2.
+- Bỏ: câu trùng ý (ví dụ 3 câu cùng hỏi giao dịch 6,73 BTC, 2 câu coinbase maturity 100 block, câu lab lặp lại câu slide), câu chỉ đổi số liệu, câu định nghĩa quá dễ (viết tắt P2PKH, mô hình stack machine).
+- Sửa: câu 123 (coinbase vượt "subsidy cộng phí" thay cho chỉ "subsidy"); câu 78 bỏ cách viết "B là đáp án"; 9 câu trích nguồn ngoài (BIP, whitepaper) đổi về trang slide hoặc worksheet có ý đó. Viết lại phương án nhiễu quá dễ đoán ở 77 câu, giữ nguyên chữ của đáp án đúng (5 câu rút gọn chữ đáp án đúng, cùng ý).
+- Đáp án đúng a 24, b 25, c 24, d 24; 6 câu (012, 029, 033, 064, 077, 140) đổi vị trí đáp án đúng để cân, đáp án đã lưu của 6 câu này có thể bị chấm khác.
+- Baseline `tests/quiz-data.test.mjs` cập nhật (97 câu, revision 2, hash mới, tổng 1271 ID). `npm test` 198/198, TypeScript, ESLint, `git diff --check` đạt. Browser: câu `bc-session4-q123` hiện "Câu 70 / 97", chấm xong có link `#page=30`.
+- Tài liệu lệch: `docs/session-4-sources.md` vẫn mô tả bộ 181 câu và đánh số câu theo bản cũ.
+
+## Tạo câu hỏi Session 9 Blockchain (09/12/2026)
+
+- Chép `Session09-slides.pdf` (45 trang) và worksheet Lab 9 (7 trang) của Ju vào `public/references/blockchain-session-9-slides.pdf` và `blockchain-session-9-worksheet.pdf`.
+- `data/blockchain/session-9.ts` mới: 64 câu `bc-s9-q01` đến `bc-s9-q64`, `revision: 1`, đăng ký sau Session 8 trong `data/blockchain/index.ts`. Phủ slide 4, 5, 7, 8, 10 đến 15, 18, 19, 21 đến 27, 30, 32 đến 34, 36, 37, 39 đến 41 và câu hỏi Q2, Q4 đến Q7 của worksheet; mỗi `source` mở đúng trang. Slide 9, 20, 31, 35 chỉ có hình nên chưa ra câu. Đáp án đúng a, b, c, d mỗi loại 16; công thức LaTeX 7, KaTeX 0 lỗi.
+- Test: baseline `tests/quiz-data.test.mjs` thêm Session 9 (64 câu, revision 1, tổng 1335 ID); `tests/question-source.test.mjs` thêm test link Session 9 (slide 45 trang, worksheet 7 trang). `npm test` 199/199, TypeScript, ESLint, `git diff --check` đạt. Browser: Session 9 hiện trong danh sách chapter, câu 2 hiển thị công thức, câu 26 có link worksheet `#page=6`, hai PDF trả 200.
+- Bổ sung cùng ngày: đối chiếu với `Bo50CauHoiOnTap_Buoi9_SV.docx` của giảng viên (50 câu hỏi, bản sinh viên chỉ có đề, không có phương án và đáp án). 43 câu đã có câu tương ứng; thêm 7 câu `bc-s9-q65` đến `bc-s9-q71` cho các ý còn thiếu (hàm readContract, wallet_switchEthereumChain, vai trò nonce trong SIWE, tên thư viện wagmi, hook đọc, hook chờ receipt, Subsquid), chèn theo thứ tự slide, ID cũ giữ nguyên. Session 9 còn 71 câu, `revision: 2`, đáp án đúng a 18, b 18, c 18, d 17. Baseline cập nhật (tổng 1342 ID). `npm test` 199/199, TypeScript, ESLint, `git diff --check` đạt. Chưa kiểm tra browser vì dev server cổng 3000 đã dừng.
+
+## Đối chiếu Session 1 Blockchain với Bo50 Buổi 1 (09/12/2026)
+
+- `Bo50CauHoiOnTap_Buoi1_SV.docx` thực tế có 40 câu (chỉ đề, không có đáp án). 33 câu đã có câu tương ứng trong 39 câu hiện tại; thêm 7 câu `bc-s1-q40` đến `bc-s1-q46` cho ý còn thiếu: website đòi seed để nhận airdrop (slide 12), định nghĩa smart contract (15), ERC-20 fungible khác NFT (17), ứng dụng NFT (17), chọn đúng mạng khi rút từ CEX (25, nối với cảnh báo Chain ID ở slide 13), cách approve an toàn (27), coin testnet không có giá trị (30). Chèn theo thứ tự slide, ID cũ giữ nguyên.
+- Session 1 còn 46 câu, `revision` 0 lên 1, đáp án đúng a 11, b 12, c 11, d 12. Baseline cập nhật (tổng 1349 ID). `npm test` 199/199, TypeScript, ESLint, `git diff --check` đạt. Browser: câu `bc-s1-q44` hiện "Câu 32 / 46", chấm xong có link `#page=25`; Session 9 (câu `bc-s9-q67`) hiện "Câu 24 / 71".
+
+## Đối chiếu Session 3 Blockchain với Bo50 Buổi 3 (09/12/2026)
+
+- `Bo50CauHoiOnTap_Buoi3-SV.docx` có đủ 50 câu (chỉ đề, không có đáp án). 47 câu đã có câu tương ứng trong 85 câu hiện tại; thêm 3 câu `bc-s3-q86` đến `bc-s3-q88`: tính tất định của hàm băm (slide 6, trước đây chỉ xuất hiện như phương án nhiễu), chữ ký trong giao dịch chứng minh điều gì (slide 31), địa chỉ bc1q (slide 39). Mọi ý thầy hỏi đều nằm trong slide. Chèn theo thứ tự slide, ID cũ giữ nguyên.
+- Session 3 còn 88 câu, `revision` 4 lên 5, đáp án đúng 22 mỗi chữ a đến d. Baseline cập nhật (tổng 1352 ID). `npm test` 199/199, TypeScript, ESLint, `git diff --check` đạt. Browser: câu `bc-s3-q87` hiện "Câu 56 / 88".
+
+## Đối chiếu Session 4 Blockchain với Bo50 Buổi 4 (09/12/2026)
+
+- `Bo50CauHoiOnTap_Buoi4_SV.docx` có 50 câu (chỉ đề). 46 câu đã có câu tương ứng trong 97 câu hiện tại (câu 35 của thầy, block đào chậm hơn thì độ khó giảm, là chiều ngược của `bc-session4-q088` nên tính là đã phủ). Thêm 4 câu `bc-session4-q182` đến `q185` (đánh số sau ID lớn nhất của bản legacy để không trùng): Script kết thúc TRUE là hợp lệ (slide 10), P2SH khóa vào H(redeem script) (slide 12), Lightning cập nhật off-chain, chỉ mở và đóng kênh lên chain (slide 36), trình tự kiểm PoW ở Task 4.1 (worksheet trang 1). Chèn theo thứ tự slide, ID cũ giữ nguyên.
+- Session 4 còn 101 câu, `revision` 2 lên 3, đáp án đúng a 26, b 25, c 25, d 25. Baseline cập nhật (tổng 1356 ID). `npm test` 199/199, TypeScript, ESLint, `git diff --check` đạt. Browser: câu `bc-session4-q184` hiện "Câu 89 / 101".
+
+## Rút gọn Session 4 Blockchain còn 73 câu (09/12/2026)
+
+- Theo yêu cầu của Ju (hơn 100 câu là nhiều): bỏ 28 câu trùng ý hoặc dễ, giữ câu phủ các ý Bo50 Buổi 4 hỏi và câu tính toán. Bỏ: 003, 009, 019, 029, 033, 037, 039, 048, 058, 065, 068, 081, 082, 089, 095, 097, 102, 108, 110, 120, 128, 130, 144, 146, 147, 159, 169, 176 (tiền tố `bc-session4-q`). Ý giải quyết natural fork của q110 được gộp vào giải thích q109. Q183 đổi vị trí phương án b và c để cân đáp án (a 18, b 18, c 19, d 18).
+- Mọi trang slide và worksheet có câu trước đó vẫn còn ít nhất một câu. Bản 101 câu lưu ở `data/blockchain/session-4-101-legacy.ts` (không import); bản 181 câu vẫn ở `session-4-legacy.ts`. `revision` 3 lên 4, baseline cập nhật (tổng 1328 ID). `npm test` 199/199, TypeScript, ESLint, `git diff --check` đạt. Browser: câu q109 hiện "Câu 46 / 73".
+
+## Đối chiếu Session 5 Blockchain với Bo50 Buổi 5 và gắn link slide (09/12/2026)
+
+- `Bo50CauHoiOnTap_Buoi5_SV.docx` có 45 câu (chỉ đề), phần lớn hỏi về lab. 33 câu đã có câu tương ứng trong 65 câu; 3 câu thuần ghi nhớ thao tác (lệnh `pip install web3`, hai ảnh chụp phải nộp, số byte extraData tách riêng) không thêm câu riêng. Thêm 7 câu `bc-s5-q66` đến `bc-s5-q72` gom 9 câu còn lại của thầy theo từng phần lab: Lab 5.1 cùng address nhờ BIP44 (thầy câu 1, 2, 4, 5), lời gọi web3.py (7, 8), ExtraDataToPOAMiddleware (9, 10), tham số fee_history (19, 20), trường receipt (24, 33, 34, 35), vì sao dùng Sepolia Etherscan (41), tab Logs và Decode Input Data (37, 42, 43, 45). Đặt cuối chapter theo thứ tự worksheet.
+- Nguồn: chép `Slides/Session05.pdf` (46 trang, bản ảnh, số trang trùng số slide; đã OCR bằng Windows OCR để đối chiếu) và worksheet Lab 05 (6 trang) vào `public/references/blockchain-session-5-{slides,worksheet}.pdf`. Mọi `source` của Session 5 đổi từ chữ ("Session 5, slide N", "Lab 5, Qn") sang link trang; nguồn ghép hai slide lấy trang chứa ý chính (q21 trang 17, q32 trang 20, q54 trang 33), câu Lab Qn trỏ tới trang worksheet có câu hỏi đó. Test link Session 9 gộp thành vòng lặp kiểm cả Session 5.
+- Session 5 có 72 câu, `revision` 2 lên 3, đáp án đúng 18 mỗi chữ. Baseline cập nhật (tổng 1335 ID). `npm test` 200/200, TypeScript, ESLint, `git diff --check` đạt. Browser: `bc-s5-q17` hiện "Câu 17 / 72", link `#page=15`; hai PDF trả 200.
+
+## Đối chiếu Session 6 Blockchain với Bo50 Buổi 6 và gắn link slide (09/12/2026)
+
+- `Bo50CauHoiOnTap_Buoi6_SV.docx` có 50 câu (chỉ đề), gần như toàn bộ về Lab 6. 41 câu đã có câu tương ứng trong 83 câu; 3 câu thuần ghi nhớ thao tác không thêm (lệnh `npm init -y`, chọn "JavaScript project", phiên bản solidity trong config, đã gần với `bc-s6-q06`). Thêm 4 câu cho 6 câu còn lại: thao tác swap-and-pop (thầy câu 35, worksheet trang 2), lệnh deploy và lưu address (8, 18, slide 36), đọc contract bạn học khi không có explorer (9, 39, slide 37), bài nộp và điều kiện đạt (40, 48, 50, worksheet trang 3). ID `bc-s6-q84` đến `q87`, chèn theo thứ tự slide.
+- Nguồn: chép `Slides/Session06-slides.pdf` (48 trang, có text, số trang trùng số slide) và worksheet Lab 06 (3 trang) vào `public/references/blockchain-session-6-{slides,worksheet}.pdf`. Mọi `source` đổi từ chữ sang link; nguồn ghép lấy slide đầu (q35 lấy trang 17), câu chỉ ghi "Lab 6.1" trỏ worksheet trang 1 hoặc 2. Test link mở rộng sang Session 6.
+- Session 6 có 87 câu, `revision` 0 lên 1, đáp án đúng a 22, b 22, c 22, d 21. Baseline cập nhật (tổng 1339 ID). `npm test` 201/201, TypeScript, ESLint, `git diff --check` đạt. Browser: `bc-s6-q84` hiện "Câu 75 / 87"; hai PDF trả 200.
+
+## Đối chiếu Session 7 Blockchain với Bo50 Buổi 7 và gắn link slide (09/12/2026)
+
+- `Bo50CauHoiOnTap_Buoi7_SV.docx` có 50 câu (chỉ đề). 47 câu đã có câu tương ứng trong 68 câu; thêm 3 câu `bc-s7-q69` đến `q71`: quy đổi token 6 decimals (thầy câu 12, slide 8, có LaTeX), `ownerOf(tokenId)` của ERC-721 (câu 16, slide 23), tiền tố `data:application/json;base64,` của tokenURI (câu 37, slide 28). Chèn theo thứ tự slide.
+- Nguồn: chép `Slides/Session07-slides.pdf` (43 trang, có text, giống hệt bản trong thư mục Slides And Labs) và worksheet Lab 07 (4 trang) vào `public/references/blockchain-session-7-{slides,worksheet}.pdf`. Mọi `source` đổi sang link: nguồn bắt đầu bằng slide lấy slide đầu, nguồn chỉ có "Lab 7, page N" trỏ worksheet trang N. Test link mở rộng sang Session 7.
+- Session 7 có 71 câu, `revision` 0 lên 1, đáp án đúng a 18, b 18, c 18, d 17. Baseline cập nhật (tổng 1342 ID). `npm test` 202/202, TypeScript, ESLint, `git diff --check` đạt. Browser: `bc-s7-q69` hiện "Câu 8 / 71", 7 công thức KaTeX, 0 lỗi.
+
+## Đối chiếu Session 8 Blockchain với Bo50 Buổi 8 và gắn link slide (09/12/2026)
+
+- `Bo50CauHoiOnTap_Buoi8_SV.docx` có 50 câu (chỉ đề). Cả 50 câu đã có câu tương ứng trong 80 câu hiện tại, nên không thêm câu nào.
+- Nguồn: hai bản `Session08-slides.pdf` trong máy khác byte nhưng cùng nội dung chữ (42 trang); chép bản trong thư mục Slides And Labs (mới hơn) và worksheet Lab 08 (4 trang) vào `public/references/blockchain-session-8-{slides,worksheet}.pdf`. Mọi `source` đổi sang link: nguồn ghép lấy slide chứa ý chính (q01 trang 5), câu Lab trỏ trang worksheet có phần đó (Lab 08.1 và Q1 đến Q3 trang 2, Q4 đến Q6, 08.3, 08.4 trang 3, pass condition trang 1). Test link mở rộng sang Session 8.
+- `revision` 0 lên 1 (chỉ đổi nguồn), số câu và ID giữ nguyên. `npm test` 203/203, TypeScript, ESLint, `git diff --check` đạt; hai PDF trả 200.
+
+## Tạo bộ câu Blockchain Session 10: DeFi (09/12/2026)
+
+- Chapter mới `data/blockchain/session-10.ts` (`session-10`, revision 1), 74 câu `bc-s10-q01` đến `bc-s10-q74`, đăng ký sau `session9` trong `data/blockchain/index.ts`. Đáp án đúng a19 b19 c18 d18; đáp án đúng dài nhất chỉ ở 13/74 câu.
+- Nguồn: `Session10-slides.pdf` (47 trang) và `Session10-DeFi_lab_lab10_worksheet.pdf` (5 trang), chép vào `public/references/blockchain-session-10-{slides,worksheet}.pdf` (chỉ dùng local). Mỗi `source` mở đúng trang. Không có Bo50 cho Buổi 10; đã đối chiếu 60 câu ôn tập trong `TổngHợpLýThuyết_BộCâuHỏiÔnTập_Slide10.docx` và thêm các ý tài liệu này nhấn mạnh (ví dụ HF 1,600/1,000/75%, supply rate 7.2%, chia nhỏ lệnh không xoá price impact).
+- Slide không ra câu: 1 đến 4, 8, 22, 21, 38 (bìa, mục tiêu, lịch, ôn lại, tiêu đề phần, giải lao), 45 đến 47 (buổi sau, tài liệu), 42 (code Lab 10.1 và 10.2, đã hỏi qua trang worksheet). Slide chỉ có hình 11, 16, 25 không có câu riêng; nội dung của chúng được hỏi qua slide 10, 17, 24.
+- Ký tự `$` chỉ tiền đã escape thành `\$`; 102 công thức KaTeX đều parse được. Baseline `tests/quiz-data.test.mjs` (74 câu, `seenIds` 1416) và vòng lặp `tests/question-source.test.mjs` cập nhật. `npm test` 204/204, TypeScript, ESLint, `git diff --check` đạt; trang quiz, trang môn và hai PDF trả 200, kiểm tra hiển thị bằng browser mà không trả lời câu nào.
+
+## Chú thích nghĩa cho câu 2 Session 2 Blockchain (09/12/2026)
+
+- `bc-s2-q02`: đáp án đúng đổi thành "chống tampering (sửa trái phép) và revision (sửa lại lịch sử)", giải thích ghi "tampering (bị sửa đổi trái phép) và revision (bị chỉnh sửa lại, đổi lịch sử)". Ý câu và ID giữ nguyên; chú thích trong đáp án được giữ ngắn để đáp án đúng không dài hơn hẳn các đáp án sai. `revision` của chapter tăng từ 0 lên 1, baseline cập nhật.
+
+## Tạo bộ câu Blockchain Session 11: Layer-2 và Zero-Knowledge (09/12/2026)
+
+- Chapter mới `data/blockchain/session-11.ts` (`session-11`, revision 1), 70 câu `bc-s11-q01` đến `bc-s11-q70`, đăng ký sau `session10`. Đáp án đúng a18 b18 c17 d17; đáp án đúng dài nhất ở 17/70 câu.
+- Nguồn: `Session11-slides.pdf` (47 trang) và `Session11-L2-ZK_lab_lab11_worksheet.pdf` (6 trang), chép vào `public/references/blockchain-session-11-{slides,worksheet}.pdf` (chỉ dùng local). Đã đối chiếu 60 câu ôn tập trong `TongHopLyThuyet_Slide11_Kem60CauOnTap.docx`; mọi ý trong đó đều có câu tương ứng.
+- Slide không ra câu: 1 đến 5, 22, 23, 36, 37 (bìa, mục tiêu, lịch, ôn lại, tiêu đề phần, giải lao), 44 đến 47 (bài về nhà, buổi sau, tài liệu; ý bài về nhà đã hỏi qua worksheet). Slide chỉ có hình 12, 16, 19, 26 không có câu riêng; nội dung được hỏi qua slide 11, 13, 17, 20, 24, 25.
+- 87 công thức KaTeX parse được, `$` chỉ tiền đã escape. `npm test` 205/205, TypeScript, ESLint, `git diff --check` đạt; trang quiz và hai PDF trả 200, xem trên browser mà không trả lời câu nào.
+
+## Tạo bộ câu Blockchain Session 12: Ứng dụng và kinh tế token (09/12/2026)
+
+- Chapter mới `data/blockchain/session-12.ts` (`session-12`, revision 1), 72 câu `bc-s12-q01` đến `bc-s12-q72`, đăng ký sau `session11`. Đáp án đúng 18 mỗi chữ; đáp án đúng dài nhất ở 10/72 câu. Thuật ngữ khó (Sybil, allowlist, SPV, faucet, sink, cliff, FDV...) được chú thích nghĩa tiếng Việt trong phần giải thích.
+- Nguồn: `Session12-slides.pdf` (46 trang) và `Session12-Applications-Tokenomics_lab_lab12_worksheet.pdf` (5 trang), chép vào `public/references/blockchain-session-12-{slides,worksheet}.pdf` (chỉ dùng local). Đã đối chiếu `TổngHợpLýThuyết_Slide12.docx` (bộ câu ôn tập kèm theo) và thêm các ví dụ tính trong đó (token giá 2 USD, APY 40% so với lạm phát 60%, phí so với phát thải).
+- Slide không ra câu: 1 đến 4, 28 (bìa, mục tiêu, lịch, ôn lại, giải lao), 37 và 40 (bảng LEARN và bài tập, đã hỏi qua slide 38, 41 và worksheet), 43 đến 46 (bài về nhà, buổi sau, tài liệu). Slide chỉ có hình 12 (ngăn xếp RWA) không có câu riêng; slide hình 20 (vòng đời DAO) và 33 (sink và faucet) có câu dựa trên tài liệu tổng hợp.
+- 38 công thức KaTeX parse được, không có `$` chỉ tiền chưa escape. `npm test` 206/206, TypeScript, ESLint, `git diff --check` đạt; trang quiz và hai PDF trả 200, xem trên browser mà không trả lời câu nào.
+
+## 09/12/2026: Blockchain Session 13
+
+- Thêm `data/blockchain/session-13.ts` (64 câu, revision 1, "Session 13: Pháp lý, doanh nghiệp và đổi mới có trách nhiệm"), đăng ký trong `data/blockchain/index.ts`, cập nhật baseline trong `tests/quiz-data.test.mjs` (1622 ID) và `tests/question-source.test.mjs`. Đáp án đúng chia đều 16 câu mỗi chữ a đến d; đáp án đúng dài nhất ở 6/64 câu.
+- Nguồn: `Session13-slides.pdf` (46 trang) và worksheet Lab 13 (6 trang), chép vào `public/references/blockchain-session-13-{slides,worksheet}.pdf` (chỉ dùng local). Không có tài liệu ôn tập riêng của giảng viên cho Buổi 13. Nội dung pháp lý ghi theo slide (đầu 2026).
+- Slide không ra câu: 1 đến 6 và 27 (bìa, mục tiêu, lịch, seminar, ôn lại, giải lao), 43 đến 46 (bài về nhà, buổi sau, tài liệu). Slide chỉ có hình 10 (bản đồ pháp lý) và 32 (sơ đồ quyết định) không có câu riêng, nội dung đã hỏi qua slide 9 và 33; slide hình 21 (Travel Rule) có câu.
+- Không có công thức KaTeX, không có `$` chưa escape. `npm test` 207/207, TypeScript, ESLint, `git diff --check` đạt; trang quiz và hai PDF trả 200, xem trên browser mà không trả lời câu nào.
+

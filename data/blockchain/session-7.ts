@@ -12,7 +12,7 @@ export const session7: Chapter = {
   id: "session-7",
   title: "Session 7 — Token Standards",
   description: "68 câu ôn tập về ERC-20, allowance, OpenZeppelin, EIP-2612 permit, ERC-721/1155, on-chain metadata, upgradeability, ERC-4626 và Lab 7. Distractor được cân bằng về độ dài và mức độ kỹ thuật để hạn chế đoán đáp án.",
-  revision: 0,
+  revision: 1,
   questions: [
     {
       id: "bc-s7-q01",
@@ -37,7 +37,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Token standard` là một chuẩn giao diện: nó quy định tên function, kiểu tham số, giá trị trả về và event mà ứng dụng có thể trông đợi. `Interface` không quyết định consensus hay giá token; nó quyết định cách phần mềm khác gọi contract. Lợi ích lớn là `composability`, tức nhiều ứng dụng có thể ghép nối với token mà không cần viết adapter riêng cho từng dự án.",
-      source: "Session 7, slide 6",
+      source: "/references/blockchain-session-7-slides.pdf#page=6",
     },
     {
       id: "bc-s7-q02",
@@ -62,7 +62,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`EIP` là Ethereum Improvement Proposal, tức đề xuất cải tiến cho hệ sinh thái Ethereum. `ERC` là Ethereum Request for Comments, thường dùng cho các application-level standard như token interface. Vì vậy EIP-20 và ERC-20 nói về cùng chuẩn token fungible, không phải hai chuẩn khác nhau.",
-      source: "Session 7, slide 6",
+      source: "/references/blockchain-session-7-slides.pdf#page=6",
     },
     {
       id: "bc-s7-q03",
@@ -87,7 +87,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Fungible` nghĩa là các đơn vị cùng loại tương đương nhau về mặt định danh, ví dụ 1 CTK không cần phân biệt với một CTK khác. ERC-20 thường duy trì một `ledger`, tức sổ cái logic gồm balance của từng address và allowance giữa owner với spender. Native coin như ETH khác ở chỗ nó được protocol xử lý trực tiếp chứ không phải một ERC-20 contract.",
-      source: "Session 7, slides 6–7",
+      source: "/references/blockchain-session-7-slides.pdf#page=6",
     },
     {
       id: "bc-s7-q04",
@@ -112,7 +112,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Sáu function này chia thành ba nhóm: đọc supply/balance, chuyển token trực tiếp, và quản lý allowance cho spender. `ownerOf`/`tokenURI` thuộc ERC-721; `deposit`/`redeem` gắn với ERC-4626; `balanceOfBatch`/`uri` gắn với ERC-1155. Nhận diện đúng interface giúp phân biệt các token standard trong câu hỏi trắc nghiệm.",
-      source: "Session 7, slide 7",
+      source: "/references/blockchain-session-7-slides.pdf#page=7",
     },
     {
       id: "bc-s7-q05",
@@ -137,7 +137,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Event` là log được ghi vào transaction receipt để phần mềm off-chain theo dõi hành động của contract. ERC-20 chuẩn hóa `Transfer` và `Approval`; mint/burn thường cũng biểu hiện thông qua `Transfer` với zero address thay vì cần hai event bắt buộc riêng. `ApprovalForAll` là khái niệm quen thuộc hơn ở NFT.",
-      source: "Session 7, slide 7",
+      source: "/references/blockchain-session-7-slides.pdf#page=7",
     },
     {
       id: "bc-s7-q06",
@@ -162,7 +162,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Base unit` là đơn vị nguyên nhỏ nhất được contract lưu on-chain. Với `decimals = 18`, UI tính số token theo công thức `$\\text{display}=\\frac{\\text{raw balance}}{10^{18}}$`. `decimals` chỉ là metadata phục vụ cách hiển thị; EVM vẫn thao tác với integer và không lưu số thập phân theo kiểu 1.5 token.",
-      source: "Session 7, slide 8; Lab 7, Q2",
+      source: "/references/blockchain-session-7-slides.pdf#page=8",
     },
     {
       id: "bc-s7-q07",
@@ -187,7 +187,32 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Slide nêu USDC/USDT như ví dụ dùng 6 decimals. Nếu code giả định 18, phép quy đổi giữa raw amount và số token hiển thị có thể sai tới nhiều bậc độ lớn. `Metadata` ở đây là dữ liệu mô tả cách con người diễn giải token, chứ không biến balance on-chain thành floating-point.",
-      source: "Session 7, slide 8",
+      source: "/references/blockchain-session-7-slides.pdf#page=8",
+    },
+    {
+      id: "bc-s7-q69",
+      prompt: "Một token dùng 6 decimals (như USDC). Raw balance on-chain là `$2{,}500{,}000$` base units thì UI nên hiển thị bao nhiêu token?",
+      options: [
+        {
+          id: "a",
+          text: "`$2{,}500{,}000$` token, vì decimals chỉ là metadata hiển thị",
+        },
+        {
+          id: "b",
+          text: "`$0.0000000000025$` token, vì mọi ERC-20 đều chia cho `$10^{18}$`",
+        },
+        {
+          id: "c",
+          text: "`$2.5$` token, vì `$2{,}500{,}000 / 10^{6} = 2.5$`",
+        },
+        {
+          id: "d",
+          text: "`$25$` token, vì 6 decimals nghĩa là bỏ đi 5 chữ số cuối",
+        },
+      ],
+      correctOptionId: "c",
+      explanation: "Slide 8: on-chain, balance là số nguyên base units; decimals() chỉ cho UI biết đặt dấu phẩy ở đâu. Với 6 decimals: $2{,}500{,}000 / 10^{6} = 2.5$ token. Mặc định 18 cho mọi token (phương án b) là lỗi kinh điển với USDC/USDT.",
+      source: "/references/blockchain-session-7-slides.pdf#page=8",
     },
     {
       id: "bc-s7-q08",
@@ -212,7 +237,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Push` nghĩa là owner chủ động gửi token của mình. `Pull` nghĩa là spender đã được cấp quyền chủ động lấy token từ owner, tối đa bằng allowance. Mô hình pull rất quan trọng với DEX vì DEX cần lấy token của user bên trong transaction thực hiện swap, thay vì mong một transfer trước đó tự kích hoạt logic swap.",
-      source: "Session 7, slides 9–11; Lab 7, Q3",
+      source: "/references/blockchain-session-7-slides.pdf#page=9",
     },
     {
       id: "bc-s7-q09",
@@ -237,7 +262,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Một ERC-20 transfer tới contract không giống `safeTransferFrom` của ERC-721: chuẩn ERC-20 không bắt buộc callback ở phía nhận. `Allowance` là hạn mức chi tiêu mà owner giao cho spender. DEX dùng allowance để thực hiện token pull đúng thời điểm swap, trong cùng execution flow với logic trao đổi.",
-      source: "Session 7, slide 9; Lab 7, Q3",
+      source: "/references/blockchain-session-7-slides.pdf#page=9",
     },
     {
       id: "bc-s7-q10",
@@ -262,7 +287,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Allowance` là một ledger quyền chi tiêu tách khỏi ledger balance. Khi `transferFrom` thành công, implementation thông thường kiểm tra allowance rồi giảm phần đã tiêu, sau đó mới di chuyển balance. Có thể hiểu `approve` giống việc owner ký một hạn mức chi tiêu cho contract spender.",
-      source: "Session 7, slide 11",
+      source: "/references/blockchain-session-7-slides.pdf#page=11",
     },
     {
       id: "bc-s7-q11",
@@ -287,7 +312,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Infinite approval` là cách đặt allowance gần giá trị uint256 tối đa để khỏi approve lại nhiều lần. `Compromise` nghĩa là spender contract hoặc quyền điều khiển nó bị chiếm; khi đó attacker có thể tận dụng allowance còn hiệu lực. Biện pháp thực tế là approve đúng lượng cần dùng và revoke quyền cũ khi không còn sử dụng.",
-      source: "Session 7, slide 12; Lab 7, Q3",
+      source: "/references/blockchain-session-7-slides.pdf#page=12",
     },
     {
       id: "bc-s7-q12",
@@ -312,7 +337,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Front-running` là việc một actor quan sát transaction đang chờ và đưa transaction của mình lên trước. Với approve race, spender có thể tiêu allowance cũ trước khi transaction đổi hạn mức được mined, rồi sau đó lại có allowance mới. Vì vậy slide khuyến nghị reset về 0 trước khi đặt hạn mức mới, hoặc dùng permit phù hợp.",
-      source: "Session 7, slide 13",
+      source: "/references/blockchain-session-7-slides.pdf#page=13",
     },
     {
       id: "bc-s7-q13",
@@ -337,7 +362,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Reset-to-zero tách việc hủy quyền cũ và cấp quyền mới thành hai trạng thái rõ ràng. Session 7 cũng nhắc OpenZeppelin v5 đã bỏ `increaseAllowance/decreaseAllowance` khỏi core ERC20 để không khuyến khích pattern có thể gây hiểu nhầm. `Permit` chuyển bước cấp quyền sang chữ ký off-chain có nonce và deadline.",
-      source: "Session 7, slide 13",
+      source: "/references/blockchain-session-7-slides.pdf#page=13",
     },
     {
       id: "bc-s7-q14",
@@ -362,7 +387,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Mint` là phát hành thêm token mới; `burn` là hủy token đang tồn tại. Vì vậy `totalSupply` theo dõi tổng lượng đã mint trừ lượng đã burn. Nhiều implementation biểu diễn mint/burn bằng event `Transfer` có zero address ở một đầu để giữ cách theo dõi thống nhất.",
-      source: "Session 7, slide 14",
+      source: "/references/blockchain-session-7-slides.pdf#page=14",
     },
     {
       id: "bc-s7-q15",
@@ -387,7 +412,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Cap` là trần tổng cung. Nếu ClassToken có cap một triệu token và mint toàn bộ cap lúc deploy, contract không thể mint thêm vượt trần đó. Cap khác với `allowance`: cap giới hạn supply toàn hệ thống, còn allowance giới hạn quyền chi tiêu của một spender đối với một owner.",
-      source: "Session 7, slide 14",
+      source: "/references/blockchain-session-7-slides.pdf#page=14",
     },
     {
       id: "bc-s7-q16",
@@ -412,7 +437,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Một số token cũ hoặc lệch chuẩn không trả `bool` đúng như ERC-20 mong đợi. `SafeERC20` cung cấp wrapper như `safeTransfer`, `safeTransferFrom` và `forceApprove` để xử lý các hành vi đó thống nhất hơn. `Wrapper` là lớp gọi trung gian giúp chuẩn hóa cách contract tương tác với nhiều implementation khác nhau.",
-      source: "Session 7, slide 15",
+      source: "/references/blockchain-session-7-slides.pdf#page=15",
     },
     {
       id: "bc-s7-q17",
@@ -437,7 +462,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Audit` là quá trình rà soát code để tìm lỗi và rủi ro bảo mật; nó không phải lời bảo đảm tuyệt đối không có bug. `Attack surface` là tổng số điểm mà attacker có thể khai thác. Kế thừa implementation đã được battle-tested thường an toàn hơn việc tự tái hiện toàn bộ ERC-20 logic.",
-      source: "Session 7, slide 16; Lab 7, Q1",
+      source: "/references/blockchain-session-7-slides.pdf#page=16",
     },
     {
       id: "bc-s7-q18",
@@ -462,7 +487,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Các extension là module bổ sung hành vi lên ERC-20 cơ bản. `Pausable` hữu ích cho emergency stop, `Burnable` cho phép hủy token, `Capped` giới hạn supply, còn `Permit` triển khai EIP-2612. Slide nhấn mạnh chỉ compose những gì thực sự cần vì mỗi extension làm tăng code và logic phải tin cậy.",
-      source: "Session 7, slide 17",
+      source: "/references/blockchain-session-7-slides.pdf#page=17",
     },
     {
       id: "bc-s7-q19",
@@ -487,7 +512,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Ownable` dùng một owner duy nhất và modifier `onlyOwner`, phù hợp mô hình quản trị đơn giản. `AccessControl` dùng role có tên, cho phép nhiều holder và tách nhiệm vụ. `Least privilege` là nguyên tắc chỉ cấp đúng quyền cần thiết; AccessControl hỗ trợ nguyên tắc này tốt hơn khi hệ thống có nhiều trách nhiệm.",
-      source: "Session 7, slide 18",
+      source: "/references/blockchain-session-7-slides.pdf#page=18",
     },
     {
       id: "bc-s7-q20",
@@ -512,7 +537,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Single point of failure` là một thành phần duy nhất có thể làm cả hệ thống gặp sự cố nếu nó hỏng hoặc bị chiếm. Với owner duy nhất, quyền mint/pause/upgrade có thể tập trung vào một key. Vì vậy slide nhấn mạnh phải cân nhắc ai giữ key và khi nào nên chia quyền bằng role hoặc governance.",
-      source: "Session 7, slide 18",
+      source: "/references/blockchain-session-7-slides.pdf#page=18",
     },
     {
       id: "bc-s7-q21",
@@ -537,7 +562,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Friction` ở đây là thêm một transaction, thêm gas và thêm một bước tương tác trước khi swap. `Off-chain signature` là chữ ký được tạo ngoài blockchain nên việc ký tự nó không tốn gas. Sau đó một relayer hoặc spender có thể gửi `permit` on-chain để contract thiết lập allowance.",
-      source: "Session 7, slide 19",
+      source: "/references/blockchain-session-7-slides.pdf#page=19",
     },
     {
       id: "bc-s7-q22",
@@ -562,7 +587,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Relayer` là bên gửi transaction thay người ký và có thể trả gas. `EIP-712 typed data` là định dạng chữ ký có cấu trúc, giúp người dùng và contract cùng hiểu rõ domain và fields đang được ký. Contract không biết private key; nó chỉ recover địa chỉ signer từ chữ ký rồi so sánh với owner.",
-      source: "Session 7, slide 19",
+      source: "/references/blockchain-session-7-slides.pdf#page=19",
     },
     {
       id: "bc-s7-q23",
@@ -587,7 +612,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Nonce` là bộ đếm chống replay. Một signature được tạo cho nonce hiện tại; sau khi permit thành công, nonce tăng nên chữ ký cũ không còn khớp state mới. `Replay attack` là việc lấy lại một chữ ký hoặc message hợp lệ rồi phát lại để thực hiện hành động thêm lần nữa.",
-      source: "Session 7, slide 20; Lab 7, Q7",
+      source: "/references/blockchain-session-7-slides.pdf#page=20",
     },
     {
       id: "bc-s7-q24",
@@ -612,7 +637,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Deadline` là thời điểm hết hiệu lực của signature. Nó không thay thế nonce: nonce chống dùng lại, còn deadline giới hạn cửa sổ thời gian mà chữ ký có thể được chấp nhận. Trong Lab 7, expired permit phải revert với `ERC2612ExpiredSignature`.",
-      source: "Session 7, slide 20; Lab 7, page 4",
+      source: "/references/blockchain-session-7-slides.pdf#page=20",
     },
     {
       id: "bc-s7-q25",
@@ -637,7 +662,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Domain separation` là kỹ thuật gắn chữ ký với một ngữ cảnh cụ thể. Ở đây `chainId` phân biệt blockchain, còn `verifyingContract` phân biệt contract xác minh chữ ký. Nonce vẫn cần để chống replay lần hai trên chính chain và contract đó; domain không thay thế nonce.",
-      source: "Session 7, slide 20; Lab 7, Q7",
+      source: "/references/blockchain-session-7-slides.pdf#page=20",
     },
     {
       id: "bc-s7-q26",
@@ -662,7 +687,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Fungible` token quan tâm đến quantity, còn `non-fungible` token quan tâm identity. ERC-721 dùng `tokenId` để nhận diện từng NFT và `ownerOf(tokenId)` để biết chủ sở hữu. Hai chuẩn vẫn cùng chạy dưới dạng smart contract trên EVM.",
-      source: "Session 7, slide 23",
+      source: "/references/blockchain-session-7-slides.pdf#page=23",
     },
     {
       id: "bc-s7-q27",
@@ -687,7 +712,32 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`balanceOf` ở ERC-721 là count, còn ownership của một NFT cụ thể được hỏi bằng `ownerOf(tokenId)`. Chuẩn cơ bản không bắt buộc `balanceOf` trả danh sách tokenId; muốn enumerate cần extension hoặc indexing off-chain. Đây là điểm dễ nhầm với ERC-20, nơi balance là lượng fungible units.",
-      source: "Session 7, slide 23",
+      source: "/references/blockchain-session-7-slides.pdf#page=23",
+    },
+    {
+      id: "bc-s7-q70",
+      prompt: "Trong ERC-721, `ownerOf(tokenId)` trả về gì?",
+      options: [
+        {
+          id: "a",
+          text: "Address đang sở hữu NFT có `tokenId` đó",
+        },
+        {
+          id: "b",
+          text: "Số NFT mà address của người gọi đang nắm giữ",
+        },
+        {
+          id: "c",
+          text: "Address đã mint NFT đó lần đầu tiên, không đổi về sau",
+        },
+        {
+          id: "d",
+          text: "Address operator được `setApprovalForAll` cho NFT đó",
+        },
+      ],
+      correctOptionId: "a",
+      explanation: "Slide 23: mỗi token có tokenId riêng; ownership is ownerOf(tokenId). Số NFT đang giữ là balanceOf(owner); người được ủy quyền là approve hoặc setApprovalForAll, không phải owner.",
+      source: "/references/blockchain-session-7-slides.pdf#page=23",
     },
     {
       id: "bc-s7-q28",
@@ -712,7 +762,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`approve` gắn quyền với một `tokenId`; `setApprovalForAll` gắn quyền operator trên collection của owner. `Operator` là address được phép thực hiện transfer NFT thay owner trong phạm vi được cấp. Đây là mô hình khác allowance theo amount của ERC-20.",
-      source: "Session 7, slide 23",
+      source: "/references/blockchain-session-7-slides.pdf#page=23",
     },
     {
       id: "bc-s7-q29",
@@ -737,7 +787,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Handshake` là bước bên gửi gọi một callback chuẩn ở bên nhận để xác nhận contract hiểu ERC-721. Điều này tránh NFT bị mắc kẹt trong contract không có logic nhận/chuyển NFT. Tuy nhiên đây chỉ là compatibility check, không chứng minh contract nhận là an toàn hoặc có ý định tốt.",
-      source: "Session 7, slide 24; Lab 7, Q5",
+      source: "/references/blockchain-session-7-slides.pdf#page=24",
     },
     {
       id: "bc-s7-q30",
@@ -762,7 +812,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Compatibility` khác `security`. `onERC721Received` chỉ cho biết recipient hiểu protocol nhận NFT và trả đúng selector. Một contract vẫn có thể malicious hoặc có bug dù callback hợp lệ, nên 'safe' ở đây là tránh accidental lock, không phải chứng nhận an toàn.",
-      source: "Session 7, slide 24",
+      source: "/references/blockchain-session-7-slides.pdf#page=24",
     },
     {
       id: "bc-s7-q31",
@@ -787,7 +837,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Interface detection` là cơ chế phát hiện capability của contract bằng một interface ID. ERC-165 không tải source code và cũng không thay đổi contract; nó chỉ cung cấp một câu trả lời chuẩn hóa về interface được hỗ trợ. Điều này giúp wallet và contract khác tương tác có điều kiện.",
-      source: "Session 7, slide 24",
+      source: "/references/blockchain-session-7-slides.pdf#page=24",
     },
     {
       id: "bc-s7-q32",
@@ -812,7 +862,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Metadata` là dữ liệu mô tả NFT, thường gồm `name`, `description`, `image`, `attributes`. `tokenURI` trả một URI chứ không bắt buộc vị trí lưu metadata: URI có thể trỏ IPFS, HTTP hoặc dùng `data:` URI encode dữ liệu ngay trong chuỗi trả về.",
-      source: "Session 7, slide 25",
+      source: "/references/blockchain-session-7-slides.pdf#page=25",
     },
     {
       id: "bc-s7-q33",
@@ -837,7 +887,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Attributes` là danh sách trait dùng để mô tả đặc điểm của NFT; mỗi phần tử thường có `trait_type` và `value`. Trong ClassBadge, trait `Student` lưu tên sinh viên. `image` có thể là một data URI của SVG đã Base64-encode.",
-      source: "Session 7, slide 25; Lab 7, page 2",
+      source: "/references/blockchain-session-7-slides.pdf#page=25",
     },
     {
       id: "bc-s7-q34",
@@ -862,7 +912,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Pinning` là việc duy trì dữ liệu IPFS trên node để nội dung tiếp tục khả dụng. `Content addressing` nghĩa là CID phụ thuộc nội dung, nhưng nếu không có node giữ dữ liệu thì client có thể không lấy được file. On-chain data URI tự chứa trong code/storage nên bền hơn về availability nhưng tốn gas khi dữ liệu lớn.",
-      source: "Session 7, slide 27; Lab 7, Q4",
+      source: "/references/blockchain-session-7-slides.pdf#page=27",
     },
     {
       id: "bc-s7-q35",
@@ -887,7 +937,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Gateway` là dịch vụ HTTP giúp client truy cập nội dung IPFS. Lab muốn không phụ thuộc explorer hay IPFS gateway, nên `tokenURI` trả dữ liệu Base64 tự chứa. Base64 không phải nén dữ liệu; nó là encoding, thường còn làm chuỗi dài hơn, nên lựa chọn này đổi chi phí gas lấy tính tự chứa.",
-      source: "Session 7, slides 27–28; Lab 7, Q4",
+      source: "/references/blockchain-session-7-slides.pdf#page=27",
     },
     {
       id: "bc-s7-q36",
@@ -912,7 +962,32 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Encoding` là biến dữ liệu sang một biểu diễn khác để truyền hoặc nhúng thuận tiện; nó không phải encryption. `data:application/json;base64,...` cho phép client decode JSON ngay từ chuỗi URI. SVG cũng có thể được Base64-encode rồi đặt vào field `image` dưới dạng data URI lồng bên trong.",
-      source: "Session 7, slide 28; Lab 7, page 2",
+      source: "/references/blockchain-session-7-slides.pdf#page=28",
+    },
+    {
+      id: "bc-s7-q71",
+      prompt: "Trong ClassBadge, `tokenURI` trả về metadata JSON on-chain bắt đầu bằng tiền tố nào?",
+      options: [
+        {
+          id: "a",
+          text: "`ipfs://` theo sau là CID của file JSON metadata",
+        },
+        {
+          id: "b",
+          text: "`data:application/json;base64,` theo sau là JSON đã Base64-encode",
+        },
+        {
+          id: "c",
+          text: "`data:image/svg+xml;base64,` theo sau là JSON đã Base64-encode",
+        },
+        {
+          id: "d",
+          text: "`https://l1testnet.trustkeys.network/` theo sau là tokenId",
+        },
+      ],
+      correctOptionId: "b",
+      explanation: "Slide 28: return string(abi.encodePacked(\"data:application/json;base64,\", Base64.encode(json))). Tiền tố data:image/svg+xml;base64, chỉ dùng cho field image bên trong JSON. Ví hoặc test giải mã cục bộ, không cần máy chủ hay IPFS.",
+      source: "/references/blockchain-session-7-slides.pdf#page=28",
     },
     {
       id: "bc-s7-q37",
@@ -937,7 +1012,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Royalty` là khoản phí dành cho creator khi NFT được bán lại. EIP-2981 chuẩn hóa cách hỏi 'trả cho ai, bao nhiêu', nhưng được slide gọi là `advisory`: chuẩn không cưỡng chế marketplace phải thanh toán. Vì vậy metadata/contract có thể nêu royalty nhưng execution phụ thuộc marketplace.",
-      source: "Session 7, slide 29",
+      source: "/references/blockchain-session-7-slides.pdf#page=29",
     },
     {
       id: "bc-s7-q38",
@@ -962,7 +1037,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Soulbound` là cách gọi NFT không thể chuyển nhượng sau khi được gắn với một account. EIP-5192 cung cấp một interface tối giản để biểu diễn trạng thái `locked`. Use case phù hợp là chứng chỉ hoặc huy hiệu gắn với danh tính/thành tích, nơi transfer sẽ làm mất ý nghĩa.",
-      source: "Session 7, slide 29",
+      source: "/references/blockchain-session-7-slides.pdf#page=29",
     },
     {
       id: "bc-s7-q39",
@@ -987,7 +1062,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Multi-token` nghĩa là một contract quản lý cả catalogue tài sản thay vì mỗi collection theo mô hình ERC-721 truyền thống. Một ID có thể đại diện 1,000 gold coins còn ID khác đại diện một item hiếm. Điều này đặc biệt hợp game và edition có nhiều loại asset.",
-      source: "Session 7, slide 30",
+      source: "/references/blockchain-session-7-slides.pdf#page=30",
     },
     {
       id: "bc-s7-q40",
@@ -1012,7 +1087,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Batch` nghĩa là xử lý nhiều mục trong một lần gọi. Khi game cần chuyển nhiều vật phẩm, một batch transaction thường rẻ hơn nhiều transaction độc lập vì giảm overhead cố định. `safeBatchTransferFrom` vẫn kiểm tra quyền và balance; batch không có nghĩa bỏ qua validation.",
-      source: "Session 7, slide 30",
+      source: "/references/blockchain-session-7-slides.pdf#page=30",
     },
     {
       id: "bc-s7-q41",
@@ -1037,7 +1112,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`URI template` là chuỗi có placeholder được thay bằng ID cụ thể khi client lấy metadata. Cách này phù hợp collection lớn vì contract không cần lưu một URI độc lập cho từng ID. Chuẩn không bắt buộc metadata phải on-chain; vị trí lưu vẫn là quyết định thiết kế.",
-      source: "Session 7, slide 30",
+      source: "/references/blockchain-session-7-slides.pdf#page=30",
     },
     {
       id: "bc-s7-q42",
@@ -1062,7 +1137,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Rule nhớ nhanh của slide là: `how much` → ERC-20, `which one` → ERC-721, `a catalogue` → ERC-1155. Đây không phải luật tuyệt đối nhưng giúp map use case với data model tự nhiên nhất. Credential không chuyển nhượng có thể dùng ERC-721 kết hợp EIP-5192.",
-      source: "Session 7, slide 31",
+      source: "/references/blockchain-session-7-slides.pdf#page=31",
     },
     {
       id: "bc-s7-q43",
@@ -1087,7 +1162,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Immutable` nghĩa là code đã deploy không thể đơn giản sửa tại chỗ như server app. Proxy tạo một lớp indirection để cùng địa chỉ/state có thể chạy logic implementation khác. Tuy nhiên upgradeability là lựa chọn thiết kế chứ không bắt buộc; có dự án chọn contract bất biến rồi migrate khi cần.",
-      source: "Session 7, slide 32",
+      source: "/references/blockchain-session-7-slides.pdf#page=32",
     },
     {
       id: "bc-s7-q44",
@@ -1112,7 +1187,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Centralization risk` xuất hiện khi một nhóm nhỏ có quyền viết lại rules sau deploy. `Attack risk` tăng vì upgrade key, admin process và implementation mới đều trở thành bề mặt tấn công. Các biện pháp giảm rủi ro gồm timelock, DAO governance hoặc giữ immutable rồi migrate.",
-      source: "Session 7, slide 32",
+      source: "/references/blockchain-session-7-slides.pdf#page=32",
     },
     {
       id: "bc-s7-q45",
@@ -1137,7 +1212,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`delegatecall` giữ `address(this)` và storage context của caller trong khi mượn code từ target. Vì vậy proxy có thể giữ state ổn định còn implementation chỉ chứa logic. Đây cũng là lý do storage layout giữa các version phải tương thích.",
-      source: "Session 7, slide 34",
+      source: "/references/blockchain-session-7-slides.pdf#page=34",
     },
     {
       id: "bc-s7-q46",
@@ -1162,7 +1237,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Implementation pointer` là địa chỉ logic contract hiện tại mà proxy chuyển call tới. `State` phải nằm ở proxy vì user tương tác với địa chỉ proxy qua nhiều version. Implementation có thể thay đổi, nhưng cùng storage của proxy được diễn giải bởi code mới.",
-      source: "Session 7, slide 34",
+      source: "/references/blockchain-session-7-slides.pdf#page=34",
     },
     {
       id: "bc-s7-q47",
@@ -1187,7 +1262,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Indirection` cho phép đổi logic mà không đổi địa chỉ người dùng tương tác. Đây là giá trị chính của proxy: same address, same state, new logic. Nhưng việc giữ state cũng tạo yêu cầu chặt chẽ về storage layout.",
-      source: "Session 7, slide 34",
+      source: "/references/blockchain-session-7-slides.pdf#page=34",
     },
     {
       id: "bc-s7-q48",
@@ -1212,7 +1287,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`UUPS` là pattern đưa logic upgrade vào implementation, thường làm proxy gọn hơn. `Transparent proxy` giữ cơ chế upgrade ở proxy và phân biệt admin call với user call. Cả hai vẫn dựa trên delegatecall để logic thao tác lên state của proxy.",
-      source: "Session 7, slide 34",
+      source: "/references/blockchain-session-7-slides.pdf#page=34",
     },
     {
       id: "bc-s7-q49",
@@ -1237,7 +1312,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Authorization` là kiểm tra ai được làm một hành động đặc quyền. Với UUPS, `_authorizeUpgrade` thường được override để gắn `onlyOwner` hoặc role phù hợp. Nếu cơ chế upgrade bị cấu hình sai, contract có thể bị khóa đường nâng cấp hoặc tệ hơn là bị người không được phép nâng cấp.",
-      source: "Session 7, slide 34",
+      source: "/references/blockchain-session-7-slides.pdf#page=34",
     },
     {
       id: "bc-s7-q50",
@@ -1262,7 +1337,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Initializer` là function khởi tạo được gọi sau khi proxy được deploy và phải được bảo vệ để chỉ chạy một lần. Vì delegatecall làm logic chạy trên storage proxy, `initialize()` có thể thiết lập owner hoặc state đúng nơi. `initializer modifier` ngăn việc gọi lại và chiếm quyền sau này.",
-      source: "Session 7, slide 35",
+      source: "/references/blockchain-session-7-slides.pdf#page=35",
     },
     {
       id: "bc-s7-q51",
@@ -1287,7 +1362,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Storage layout` là thứ tự state variables được ánh xạ vào slot. Vì state nằm ở proxy, V2 phải tôn trọng layout mà V1 đã dùng. `Silent corruption` nghĩa là state bị hiểu sai nhưng transaction vẫn có thể thành công, khiến lỗi khó phát hiện hơn một revert rõ ràng.",
-      source: "Session 7, slide 35",
+      source: "/references/blockchain-session-7-slides.pdf#page=35",
     },
     {
       id: "bc-s7-q52",
@@ -1312,7 +1387,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Append-only` nghĩa là không reorder hoặc tái sử dụng tùy tiện các slot đã có state. `Storage gap` là vùng slot dự phòng để implementation tương lai có chỗ mở rộng trong một số pattern. OpenZeppelin Upgrades có thể kiểm tra compatibility, nhưng developer vẫn phải hiểu nguyên tắc layout.",
-      source: "Session 7, slide 35",
+      source: "/references/blockchain-session-7-slides.pdf#page=35",
     },
     {
       id: "bc-s7-q53",
@@ -1337,7 +1412,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Vault` là contract giữ tài sản và quản lý quyền rút/đổi tài sản đó. `Share` là token đại diện tỷ lệ sở hữu của user trong tài sản của vault. ERC-4626 chuẩn hóa cách deposit asset, mint share và quy đổi giữa hai đơn vị.",
-      source: "Session 7, slide 36",
+      source: "/references/blockchain-session-7-slides.pdf#page=36",
     },
     {
       id: "bc-s7-q54",
@@ -1362,7 +1437,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Deposit` thường vào theo lượng asset; `mint` thường nhắm tới lượng share. `Withdraw` thường rút một lượng asset; `redeem` thường đổi một lượng share. Chuẩn hóa các phép này giúp nhiều DeFi protocol tích hợp vault mà không cần API riêng cho từng dự án.",
-      source: "Session 7, slide 36",
+      source: "/references/blockchain-session-7-slides.pdf#page=36",
     },
     {
       id: "bc-s7-q55",
@@ -1387,7 +1462,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Green tests` nghĩa là toàn bộ automated test đều pass. Lab không dừng ở compile: nó yêu cầu deploy, tương tác và đọc metadata thật trên TrustKeys. Đây là end-to-end workflow từ code → test → deploy → verify state.",
-      source: "Lab 7, page 1",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=1",
     },
     {
       id: "bc-s7-q56",
@@ -1412,7 +1487,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`RPC endpoint` là điểm kết nối để wallet hoặc script đọc/gửi dữ liệu tới blockchain. `ChainId` giúp phân biệt network và chống một số dạng cross-chain replay. `Dedicated test account` là account riêng cho thực hành, không chứa tài sản thật.",
-      source: "Lab 7, page 1",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=1",
     },
     {
       id: "bc-s7-q57",
@@ -1437,7 +1512,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Mnemonic` là chuỗi từ khôi phục wallet; ai có mnemonic thường có thể suy ra private key. `.env` cũng không nên commit nếu chứa secret. Lab yêu cầu cô lập rủi ro bằng account thử nghiệm riêng, vì sai thao tác trong code hoặc repo không được phép đe dọa tài sản thật.",
-      source: "Lab 7, page 1",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=1",
     },
     {
       id: "bc-s7-q58",
@@ -1462,7 +1537,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Opcode` là instruction cấp thấp mà EVM thực thi. Nếu bytecode chứa opcode mà network client chưa hỗ trợ, contract có thể deploy hoặc execute thất bại. Vì vậy pin dependency và EVM target là vấn đề compatibility, không phải vì ERC-20 biến mất ở bản mới. Worksheet đồng thời cấu hình Solidity `0.8.24`, optimizer bật với `runs: 200`. `Optimizer` là bước compiler tối ưu bytecode; `runs` định hướng mức tối ưu theo tần suất code dự kiến được gọi.",
-      source: "Session 7, slide 39; Lab 7, page 1",
+      source: "/references/blockchain-session-7-slides.pdf#page=39",
     },
     {
       id: "bc-s7-q59",
@@ -1487,7 +1562,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`ERC20Capped` thêm hard cap cho supply; `ERC20Permit` thêm EIP-2612 permit. Lab dùng đúng ba parent này cho ClassToken. `Name` và `symbol` là metadata giúp wallet hiển thị token, còn logic balance vẫn đến từ ERC-20. ClassToken có cap `$1{,}000{,}000 \\times 10^{18}$` base units và constructor mint toàn bộ cap cho `initialHolder`. Vì vậy ngay sau deploy, `cap()`, `totalSupply()` và balance của `initialHolder` phải bằng nhau.",
-      source: "Lab 7, page 2",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=2",
     },
     {
       id: "bc-s7-q60",
@@ -1512,7 +1587,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Multiple inheritance` là khi một contract kế thừa từ nhiều parent. Nếu nhiều parent cùng cung cấp function cùng signature, Solidity cần child chỉ rõ override để compiler biết linearization và logic nào được gọi. Ở đây `_update` cũng là điểm ERC20Capped enforce cap.",
-      source: "Session 7, slide 39; Lab 7, page 2",
+      source: "/references/blockchain-session-7-slides.pdf#page=39",
     },
     {
       id: "bc-s7-q61",
@@ -1537,7 +1612,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Revert` nghĩa là execution thất bại và các state change trong transaction được hoàn tác. ERC-20 balance dùng unsigned integer nên không có khái niệm balance âm hợp lệ. OpenZeppelin dùng custom error `ERC20InsufficientBalance` để biểu diễn trường hợp sender không đủ token.",
-      source: "Lab 7, page 2",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=2",
     },
     {
       id: "bc-s7-q62",
@@ -1562,7 +1637,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Running sum` là tổng cộng dồn các amount đã chuyển trong loop test. `Invariant` ở đây là conservation of supply: transfer chỉ đổi phân bố token giữa account chứ không tạo/hủy token. Allowance là quota tiêu dùng nên giảm khi spender sử dụng `transferFrom`.",
-      source: "Lab 7, page 2",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=2",
     },
     {
       id: "bc-s7-q63",
@@ -1587,7 +1662,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`onlyOwner` là modifier chặn caller không phải owner. `_safeMint` mint NFT rồi kiểm tra callback nếu recipient là contract, giúp tránh NFT bị kẹt. Function còn trả tokenId mới để caller hoặc test biết NFT vừa tạo có ID nào.",
-      source: "Lab 7, page 2",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=2",
     },
     {
       id: "bc-s7-q64",
@@ -1612,7 +1687,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Custom error` như `EmptyName` biểu diễn điều kiện input không hợp lệ bằng dữ liệu ngắn gọn hơn string dài. `_requireOwned` của OpenZeppelin kiểm tra tokenId đã tồn tại và dẫn tới `ERC721NonexistentToken` khi không có owner. Metadata của lab tự chứa JSON và SVG nên không cần IPFS.",
-      source: "Lab 7, pages 2–3",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=2",
     },
     {
       id: "bc-s7-q65",
@@ -1637,7 +1712,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Decode` là chuyển Base64 trở lại bytes/text gốc; nó không phải decrypt. Sau khi decode, `JSON.parse` biến chuỗi JSON thành object JavaScript để test kiểm tra `name`, `attributes` hoặc `image`. Lab dùng cách này để chứng minh metadata có thể được đọc hoàn toàn từ dữ liệu mà contract trả về.",
-      source: "Session 7, slide 39; Lab 7, page 2",
+      source: "/references/blockchain-session-7-slides.pdf#page=39",
     },
     {
       id: "bc-s7-q66",
@@ -1662,7 +1737,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`RPC` là giao diện để client đọc state hoặc gửi transaction trực tiếp tới node. Explorer chỉ là một frontend/indexer tiện lợi, không phải điều kiện để blockchain có thể được kiểm chứng. `balanceOf` là view call nên ethers có thể đọc số dư CTK trực tiếp; event log hoặc MetaMask cung cấp thêm bằng chứng quan sát.",
-      source: "Lab 7, page 3; Lab 7, Q6",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=3",
     },
     {
       id: "bc-s7-q67",
@@ -1687,7 +1762,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Permit` chỉ thiết lập allowance, không tự chuyển token. Sau khi chữ ký được consume, per-owner `nonce` tăng để cùng signature không thể replay. `Deadline` là mốc hết hiệu lực; Lab 7 yêu cầu expired signature revert với `ERC2612ExpiredSignature`.",
-      source: "Lab 7, pages 3–4",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=3",
     },
     {
       id: "bc-s7-q68",
@@ -1712,7 +1787,7 @@ export const session7: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`signTypedData` là API ethers v6 cho EIP-712 structured-data signature. Worksheet lưu ý ethers v5 từng dùng `_signTypedData`, nên copy code giữa hai version có thể gây lỗi API. `Domain` và `types` phải khớp dữ liệu mà contract dùng để recover signer.",
-      source: "Lab 7, page 4",
+      source: "/references/blockchain-session-7-worksheet.pdf#page=4",
     },
   ],
 };
