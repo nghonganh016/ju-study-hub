@@ -4,7 +4,7 @@ export const session8: Chapter = {
   id: "session-8",
   title: "Session 8 — Smart Contract Security",
   description: "Smart contract security: vulnerability classes, reentrancy, access control, oracle manipulation, secure-development lifecycle, Slither, bridge incidents, and Lab 8.",
-  revision: 0,
+  revision: 1,
   questions: [
     {
       id: "bc-s8-q01",
@@ -29,7 +29,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án đúng nhấn mạnh hai đặc điểm của smart contract: code có thể trực tiếp kiểm soát tài sản và tính bất biến tương đối sau khi deploy. 'On-chain' nghĩa là trạng thái và tài sản được quản lý trên blockchain. Vì contract công khai và có thể được gọi bởi người lạ hoặc contract khác, một lỗi logic có thể chuyển thành mất tiền chứ không chỉ là crash. Blockchain xác thực việc thực thi theo code, nhưng không tự biết code đó có đúng ý định kinh doanh hay không.",
-      source: "Session 8, slides 4–5",
+      source: "/references/blockchain-session-8-slides.pdf#page=5",
     },
     {
       id: "bc-s8-q02",
@@ -54,7 +54,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Security review theo hướng đối kháng tập trung vào quyền truy cập, reentrancy, input biên, trust assumptions và khả năng gây denial of service. 'Trust assumption' là giả định rằng một thành phần bên ngoài, như oracle hay contract khác, sẽ hành xử đúng. 'DoS' là denial of service, tức làm một chức năng không còn dùng được cho người khác. Những tiêu chí như style hay IDE có thể hữu ích cho phát triển nhưng không thay thế threat-oriented review.",
-      source: "Session 8, slide 7",
+      source: "/references/blockchain-session-8-slides.pdf#page=7",
     },
     {
       id: "bc-s8-q03",
@@ -79,7 +79,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Trong adversarial reading, external address nên được xem là có thể độc hại. 'Hostile' nghĩa là đối tượng có thể cố tình revert, re-enter, trả dữ liệu bất thường hoặc khai thác timing/state của caller. Việc một địa chỉ là contract, tồn tại lâu hay chỉ nhận ít ETH không chứng minh nó an toàn. Đây là lý do external calls luôn cần được xem như một trust boundary.",
-      source: "Session 8, slide 7",
+      source: "/references/blockchain-session-8-slides.pdf#page=7",
     },
     {
       id: "bc-s8-q04",
@@ -104,7 +104,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Flash loan là khoản vay phải được hoàn trả trong cùng transaction; nếu không, toàn bộ transaction revert. Điều nguy hiểm là attacker có thể dùng nguồn vốn lớn để làm lệch giá trong một pool, kích hoạt logic vay/thanh lý sai rồi hoàn trả khoản vay atomically. 'Atomic' nghĩa là toàn bộ chuỗi hành động cùng thành công hoặc cùng bị revert. Flash loan không tự phá private key hay bỏ qua mọi rule của protocol; nó khuếch đại sức mạnh kinh tế của attacker.",
-      source: "Session 8, slides 5 and 18",
+      source: "/references/blockchain-session-8-slides.pdf#page=5",
     },
     {
       id: "bc-s8-q05",
@@ -129,7 +129,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Public nghĩa là giao diện on-chain có thể được gọi trực tiếp, không phụ thuộc frontend chính thức. Composability nghĩa là các contract có thể kết hợp và gọi lẫn nhau trong cùng transaction. Chính khả năng gọi chéo này tạo ra nhiều interaction phức tạp, bao gồm reentrancy. Nó không có nghĩa là contract dùng chung storage hay có thể sửa bytecode của nhau.",
-      source: "Session 8, slide 5",
+      source: "/references/blockchain-session-8-slides.pdf#page=5",
     },
     {
       id: "bc-s8-q06",
@@ -154,7 +154,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đây là lỗi ordering: interaction với bên ngoài xảy ra trước effect, tức trước khi balance được đặt về 0. 'Effect' trong CEI là cập nhật state nội bộ của contract; 'interaction' là lời gọi ra ngoài. Khi external contract nhận quyền thực thi trước state update, nó có thể gọi ngược lại và quan sát state cũ. Biến local `bal` không phải nguyên nhân cốt lõi.",
-      source: "Session 8, slide 9",
+      source: "/references/blockchain-session-8-slides.pdf#page=9",
     },
     {
       id: "bc-s8-q07",
@@ -179,7 +179,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Khi gửi ETH bằng low-level `call`, code của recipient có thể được thực thi qua `receive()` hoặc `fallback()`. Nếu recipient là attacker contract, callback đó có thể gọi lại victim trước khi victim hoàn thành lần gọi ban đầu. 'Reentrancy' là việc một execution flow tái nhập vào contract đang chưa hoàn tất. `call` không tự động gọi `withdraw()` và cũng không cho recipient sửa storage của caller trực tiếp.",
-      source: "Session 8, slides 8–9",
+      source: "/references/blockchain-session-8-slides.pdf#page=8",
     },
     {
       id: "bc-s8-q08",
@@ -204,7 +204,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Trong lần gọi đầu, bank đọc balance nhưng chưa đặt mapping về 0 trước khi trao quyền thực thi cho attacker. Vì vậy nested call đọc lại cùng state cũ và check tiếp tục pass. Mapping là cấu trúc lưu state theo key; ở đây key là địa chỉ attacker. EVM không bỏ qua `require` trong nested call, và `msg.sender` vẫn là attacker contract khi nó gọi lại bank.",
-      source: "Session 8, slide 9",
+      source: "/references/blockchain-session-8-slides.pdf#page=9",
     },
     {
       id: "bc-s8-q09",
@@ -229,7 +229,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Reentrancy diễn ra trong cùng call stack của một transaction. Sau external interaction, attacker callback gọi ngược lại trước khi victim cập nhật state, nên check dựa trên stale state vẫn thành công. 'Stale state' là trạng thái cũ chưa phản ánh effect đáng lẽ phải xảy ra. Đây không phải nhiều transaction độc lập và attacker không được quyền sửa storage victim trực tiếp.",
-      source: "Session 8, slides 8–9",
+      source: "/references/blockchain-session-8-slides.pdf#page=8",
     },
     {
       id: "bc-s8-q10",
@@ -254,7 +254,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "The DAO bị khai thác qua reentrancy trong luồng rút tiền `splitDAO`. Attacker khiến contract gửi ETH trước khi cập nhật accounting cần thiết rồi tái nhập nhiều lần. 'splitDAO' là đường logic cho phép tách phần vốn ra khỏi DAO. Các lựa chọn còn lại là những vulnerability class có thật nhưng không phải nguyên nhân của sự cố này.",
-      source: "Session 8, slide 10",
+      source: "/references/blockchain-session-8-slides.pdf#page=10",
     },
     {
       id: "bc-s8-q11",
@@ -279,7 +279,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Slide nêu The DAO huy động khoảng 12,7 triệu ETH và attacker rút khoảng 3,6 triệu ETH trước khi bị chặn bởi cấu trúc của quỹ. Phản ứng sau đó là một hard fork gây tranh luận lớn trong cộng đồng. Con số khoảng 514 nghìn ETH và shared library thuộc case Parity, không phải The DAO. Đây là lý do nên phân biệt các incident thay vì chỉ nhớ tên exploit.",
-      source: "Session 8, slide 10",
+      source: "/references/blockchain-session-8-slides.pdf#page=10",
     },
     {
       id: "bc-s8-q12",
@@ -304,7 +304,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Hard fork tạo ra hai lịch sử khác nhau. Nhánh chấp nhận đảo ngược hậu quả vụ The DAO trở thành Ethereum hiện nay, còn nhánh giữ nguyên lịch sử tiếp tục dưới tên Ethereum Classic, viết tắt ETC. 'Hard fork' là thay đổi protocol không tương thích ngược làm các node có thể đi theo các rule khác nhau. Đây là một sự kiện kỹ thuật lẫn quản trị quan trọng.",
-      source: "Session 8, slide 10",
+      source: "/references/blockchain-session-8-slides.pdf#page=10",
     },
     {
       id: "bc-s8-q13",
@@ -329,7 +329,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Cross-function reentrancy không nhất thiết gọi lại đúng hàm ban đầu. Vấn đề xuất hiện khi hai hàm chia sẻ state, ví dụ một hàm đang ở giữa quá trình cập nhật balance còn hàm khác đọc hoặc sửa balance đó. Đây là lý do chỉ sửa một hàm theo CEI chưa chắc đủ cho toàn contract. 'Shared state' là state variable hoặc accounting logic được nhiều hàm cùng sử dụng.",
-      source: "Session 8, slide 11",
+      source: "/references/blockchain-session-8-slides.pdf#page=11",
     },
     {
       id: "bc-s8-q14",
@@ -354,7 +354,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Read-only reentrancy không cần sửa state trực tiếp trong hàm `view`. Nguy cơ là một reader quan sát trạng thái trung gian, còn gọi là stale hoặc inconsistent state, trong lúc một operation chưa hoàn tất. Reader có thể dùng giá trị sai này để định giá, tính collateral hoặc quyết định khác. `view` bị compiler ngăn ghi state trực tiếp trong cách dùng thông thường.",
-      source: "Session 8, slide 11",
+      source: "/references/blockchain-session-8-slides.pdf#page=11",
     },
     {
       id: "bc-s8-q15",
@@ -379,7 +379,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "CEI là viết tắt của Checks-Effects-Interactions. 'Checks' xác nhận preconditions như balance > 0; 'Effects' cập nhật state nội bộ; 'Interactions' mới thực hiện external calls. Đặt effect trước interaction giúp nested call nhìn thấy state đã cập nhật. Đây là defense cơ bản chống reentrancy.",
-      source: "Session 8, slide 12",
+      source: "/references/blockchain-session-8-slides.pdf#page=12",
     },
     {
       id: "bc-s8-q16",
@@ -404,7 +404,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án đúng tuân thủ đúng thứ tự check, effect, interaction. Đặt balance về 0 trước external call làm nested `withdraw()` nhìn thấy số dư đã được tiêu thụ. Cách này vẫn an toàn nếu external call sau đó revert, vì revert sẽ rollback state update trong cùng transaction. 'Rollback' nghĩa là toàn bộ state change của transaction bị hoàn tác khi transaction revert.",
-      source: "Session 8, slides 12–13",
+      source: "/references/blockchain-session-8-slides.pdf#page=12",
     },
     {
       id: "bc-s8-q17",
@@ -429,7 +429,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`ReentrancyGuard` duy trì một status flag, có thể hiểu như mutex đơn giản. Khi hàm `nonReentrant` đang chạy, nested call vào một hàm được bảo vệ tương tự sẽ revert. 'Mutex' là cơ chế khóa để ngăn hai luồng logic chồng lên cùng vùng critical section. Guard không dựa vào 2300 gas và không thay đổi `msg.sender`.",
-      source: "Session 8, slide 13",
+      source: "/references/blockchain-session-8-slides.pdf#page=13",
     },
     {
       id: "bc-s8-q18",
@@ -454,7 +454,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Pull-over-push nghĩa là ưu tiên mô hình người nhận chủ động 'pull' tiền thay vì contract 'push' hàng loạt. Cách này giới hạn external interaction vào từng user transaction riêng, nên một recipient revert không chặn cả danh sách. Nó cũng giảm bề mặt reentrancy trong payout loop. Đây là mẫu thiết kế, không bắt buộc phải dùng chữ ký EIP-712.",
-      source: "Session 8, slide 13",
+      source: "/references/blockchain-session-8-slides.pdf#page=13",
     },
     {
       id: "bc-s8-q19",
@@ -479,7 +479,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "'Defense in depth' là chiến lược nhiều lớp phòng thủ. CEI sửa ordering của state, guard chặn nested entry, còn pull-over-push giảm external-call coupling trong payout. Một lớp có thể bị dùng sai hoặc không bao phủ một biến thể như cross-function reentrancy, nên các lớp bổ trợ nhau. Validator không tự sửa logic sai của contract.",
-      source: "Session 8, slide 13",
+      source: "/references/blockchain-session-8-slides.pdf#page=13",
     },
     {
       id: "bc-s8-q20",
@@ -504,7 +504,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Hàm `setOwner` không có modifier bảo vệ nên bất kỳ caller nào cũng có thể thay đổi owner. 'Access control' là cơ chế giới hạn ai được phép thực hiện hành động nhạy cảm. `onlyOwner` là một guard phổ biến để chỉ owner được gọi. Một getter `view` không phải lỗi chỉ vì nó công khai dữ liệu owner.",
-      source: "Session 8, slide 14",
+      source: "/references/blockchain-session-8-slides.pdf#page=14",
     },
     {
       id: "bc-s8-q21",
@@ -529,7 +529,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Trong proxy pattern, logic contract thường không dùng constructor theo cách thông thường mà dùng initializer. Nếu initializer không có guard kiểu `initializer` hoặc không được gọi đúng lúc, attacker có thể gọi trước và tự đặt mình làm owner. 'Ownership takeover' là việc chiếm quyền quản trị contract. Đây là một lỗi access control kinh điển.",
-      source: "Session 8, slide 14",
+      source: "/references/blockchain-session-8-slides.pdf#page=14",
     },
     {
       id: "bc-s8-q22",
@@ -554,7 +554,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "'Least privilege' nghĩa là mỗi actor chỉ có đúng quyền tối thiểu cần thiết. Event trên privileged action tạo audit trail cho hệ thống giám sát. Two-step ownership transfer thường yêu cầu owner mới chủ động accept để giảm lỗi gửi nhầm quyền. Frontend không phải security boundary và `tx.origin` không an toàn để phân quyền.",
-      source: "Session 8, slide 14",
+      source: "/references/blockchain-session-8-slides.pdf#page=14",
     },
     {
       id: "bc-s8-q23",
@@ -579,7 +579,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`tx.origin` giữ địa chỉ EOA ở đầu chuỗi gọi, còn `msg.sender` thay đổi theo từng hop. Nếu Owner gọi Evil rồi Evil gọi Victim, trong Victim ta có `tx.origin = Owner` nhưng `msg.sender = Evil`. Vì vậy authorization nên dựa vào immediate caller phù hợp, thường là `msg.sender`. 'EOA' là externally owned account, tức tài khoản điều khiển bằng private key.",
-      source: "Session 8, slide 15",
+      source: "/references/blockchain-session-8-slides.pdf#page=15",
     },
     {
       id: "bc-s8-q24",
@@ -604,7 +604,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Owner là EOA khởi tạo transaction nên vẫn là `tx.origin`. Evil là contract gọi trực tiếp Victim nên là `msg.sender`. Đây là cơ sở của phishing attack khi Victim dùng `require(tx.origin == owner)`. Kẻ xấu chỉ cần dụ owner gọi contract trung gian của nó.",
-      source: "Session 8, slide 15",
+      source: "/references/blockchain-session-8-slides.pdf#page=15",
     },
     {
       id: "bc-s8-q25",
@@ -629,7 +629,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Parity wallet dùng shared library qua `delegatecall`. Hàm `initWallet` của library không được bảo vệ, một user trở thành owner rồi gọi `selfdestruct`, làm library biến mất và các wallet phụ thuộc bị đóng băng. `delegatecall` chạy code đích trong storage context của caller. Case này minh họa nhiều lỗi kết hợp thay vì một bug đơn lẻ.",
-      source: "Session 8, slide 16",
+      source: "/references/blockchain-session-8-slides.pdf#page=16",
     },
     {
       id: "bc-s8-q26",
@@ -654,7 +654,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Slide nhấn mạnh tiền bị 'frozen', tức mắc kẹt và không thể chi tiêu, chứ không phải bị đánh cắp. Library chung bị `selfdestruct`, khiến logic cần thiết để các wallet hoạt động không còn. `selfdestruct` trong bối cảnh lịch sử của incident này làm code library biến mất. Đây là khác biệt quan trọng giữa loss do theft và loss do permanent lock.",
-      source: "Session 8, slide 16",
+      source: "/references/blockchain-session-8-slides.pdf#page=16",
     },
     {
       id: "bc-s8-q27",
@@ -679,7 +679,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`uint8` chỉ biểu diễn từ 0 đến 255. Trước Solidity 0.8, overflow có thể wrap theo modulo, nên 255 + 1 trở về 0. 'Overflow' là vượt giới hạn trên của kiểu số; 'underflow' là vượt giới hạn dưới. SafeMath từng được dùng để thêm các kiểm tra này.",
-      source: "Session 8, slide 17",
+      source: "/references/blockchain-session-8-slides.pdf#page=17",
     },
     {
       id: "bc-s8-q28",
@@ -704,7 +704,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Từ Solidity 0.8, checked arithmetic là mặc định: overflow/underflow làm transaction revert. Vì vậy SafeMath không còn bắt buộc cho phép toán cơ bản. 'Revert' hoàn tác state changes của transaction đang thực thi. Tuy nhiên developer vẫn có thể chủ động tắt check trong `unchecked {}`.",
-      source: "Session 8, slide 17",
+      source: "/references/blockchain-session-8-slides.pdf#page=17",
     },
     {
       id: "bc-s8-q29",
@@ -729,7 +729,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`unchecked` cho phép arithmetic wrap thay vì revert, thường nhằm tiết kiệm một phần gas khi developer chứng minh được phép tính an toàn. 'Footgun' là tính năng dễ tự gây lỗi nếu dùng bất cẩn. Nó không tắt type system hay modifier; phạm vi chính là arithmetic checks. Vì thế cần invariant rõ ràng trước khi dùng.",
-      source: "Session 8, slide 17",
+      source: "/references/blockchain-session-8-slides.pdf#page=17",
     },
     {
       id: "bc-s8-q30",
@@ -754,7 +754,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "EVM không dùng floating point cho kiểu integer Solidity thông thường. Integer division truncate phần lẻ, ví dụ `$5 / 2 = 2$` chứ không phải 2.5. Vì thế slide khuyến nghị multiply trước rồi divide để giảm precision loss khi hợp lý. 'Precision loss' là mất độ chính xác do làm tròn hoặc cắt phần lẻ.",
-      source: "Session 8, slide 17",
+      source: "/references/blockchain-session-8-slides.pdf#page=17",
     },
     {
       id: "bc-s8-q31",
@@ -779,7 +779,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Nhiều token dùng 18 decimals nhưng không phải tất cả; ví dụ các token phổ biến có thể dùng 6. 'Scaling' là việc quy đổi giữa đơn vị cơ sở integer on-chain và đơn vị hiển thị cho người dùng. Nếu code hard-code 18, phép tính giá hoặc amount có thể sai nhiều bậc độ lớn. Session 8 nối điểm này với precision/rounding.",
-      source: "Session 8, slide 17",
+      source: "/references/blockchain-session-8-slides.pdf#page=17",
     },
     {
       id: "bc-s8-q32",
@@ -804,7 +804,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Spot price phản ánh trạng thái pool tại một thời điểm rất ngắn và có thể bị skew bởi giao dịch lớn, đặc biệt khi liquidity mỏng. Nếu protocol lấy giá đó làm collateral price ngay lập tức, attacker có thể tạo giá giả trong một transaction. 'Oracle' là nguồn dữ liệu đưa thông tin bên ngoài hoặc giá thị trường vào logic on-chain. Vấn đề nằm ở manipulability, không phải ở decimals.",
-      source: "Session 8, slide 18",
+      source: "/references/blockchain-session-8-slides.pdf#page=18",
     },
     {
       id: "bc-s8-q33",
@@ -829,7 +829,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Flash loan cung cấp vốn tức thời để attacker thao túng price source. Vì toàn bộ chuỗi diễn ra trong một transaction, attacker không cần chịu rủi ro giữ khoản vay qua thời gian dài. 'Atomicity' đảm bảo nếu không trả được khoản vay, toàn bộ transaction revert. Đây là lý do economic security phải tính tới capital có thể huy động trong một block.",
-      source: "Session 8, slide 18",
+      source: "/references/blockchain-session-8-slides.pdf#page=18",
     },
     {
       id: "bc-s8-q34",
@@ -854,7 +854,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "TWAP là time-weighted average price, tức giá trung bình có trọng số theo thời gian, khó bị bẻ cong trong một khoảnh khắc hơn spot price. Decentralized oracle như Chainlink tổng hợp dữ liệu từ nhiều nguồn/nodes. 'Sanity bounds' là biên hợp lý để từ chối giá quá lệch. Kết hợp nhiều nguồn làm giảm single point of failure.",
-      source: "Session 8, slide 18",
+      source: "/references/blockchain-session-8-slides.pdf#page=18",
     },
     {
       id: "bc-s8-q35",
@@ -879,7 +879,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "MEV là maximal extractable value, giá trị có thể trích xuất bằng cách sắp xếp, chèn hoặc loại transaction trong block. Public mempool làm ý định giao dịch bị lộ trước khi inclusion. 'Searcher' là tác nhân tự động tìm cơ hội MEV. Thứ tự mempool không phải cam kết bắt buộc cho thứ tự cuối trong block.",
-      source: "Session 8, slide 19",
+      source: "/references/blockchain-session-8-slides.pdf#page=19",
     },
     {
       id: "bc-s8-q36",
@@ -904,7 +904,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Sandwich attack gồm front-run và back-run kẹp quanh giao dịch victim. Front-run di chuyển giá theo hướng có lợi cho attacker; victim chịu slippage; back-run đóng vị thế để kiếm lợi. 'Slippage' là chênh lệch giữa giá kỳ vọng và giá thực thi. Đây là một dạng MEV chứ không phải signature replay.",
-      source: "Session 8, slide 19",
+      source: "/references/blockchain-session-8-slides.pdf#page=19",
     },
     {
       id: "bc-s8-q37",
@@ -929,7 +929,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`tx.origin` không liên quan tới việc bảo vệ thứ tự transaction và còn là anti-pattern cho authorization. Slippage limit giảm thiệt hại giá, commit-reveal che nội dung trong giai đoạn đầu, private relay giảm lộ transaction, còn deadline giới hạn thời gian transaction có hiệu lực. Đây là các defense ở lớp execution/ordering.",
-      source: "Session 8, slide 19",
+      source: "/references/blockchain-session-8-slides.pdf#page=19",
     },
     {
       id: "bc-s8-q38",
@@ -954,7 +954,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Low-level call thường trả về success flag thay vì tự động propagate failure theo cách high-level call làm. Nếu bỏ qua flag, internal accounting có thể diverge khỏi thực tế, ví dụ đánh dấu đã trả tiền dù transfer thất bại. 'State divergence' là sự lệch giữa state nội bộ và kết quả thật của interaction. Vì vậy mọi external-call return quan trọng phải được kiểm tra.",
-      source: "Session 8, slide 20",
+      source: "/references/blockchain-session-8-slides.pdf#page=20",
     },
     {
       id: "bc-s8-q39",
@@ -979,7 +979,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`delegatecall` thực thi code của target nhưng dùng storage, balance và execution context của caller. Vì vậy code lạ có thể ghi vào những slot quan trọng như owner hoặc implementation pointer. Đây là nền tảng của proxy nhưng cũng là attack surface lớn. Session 8 mô tả nguyên tắc: trust target absolutely or not at all.",
-      source: "Session 8, slide 20",
+      source: "/references/blockchain-session-8-slides.pdf#page=20",
     },
     {
       id: "bc-s8-q40",
@@ -1004,7 +1004,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Signature replay là việc tái sử dụng một chữ ký từng hợp lệ để kích hoạt lại hành động mà signer không còn chủ đích cho phép. Defense thường gồm nonce, `chainId` và domain separation như EIP-712. 'Nonce' là giá trị dùng một lần hoặc counter để mỗi authorization chỉ được tiêu thụ một lần. Reentrancy và gas griefing là các lớp lỗi khác.",
-      source: "Session 8, slide 20",
+      source: "/references/blockchain-session-8-slides.pdf#page=20",
     },
     {
       id: "bc-s8-q41",
@@ -1029,7 +1029,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`nonce` ngăn dùng lại cùng authorization; `chainId` ràng buộc với một blockchain cụ thể; `domain` thường ràng buộc với contract và loại thông điệp. EIP-712 dùng domain separation để giảm replay giữa các context khác nhau. Các trường này không thay private key và cũng không dựa vào mempool.",
-      source: "Session 8, slide 20",
+      source: "/references/blockchain-session-8-slides.pdf#page=20",
     },
     {
       id: "bc-s8-q42",
@@ -1054,7 +1054,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Unbounded loop là vòng lặp không có giới hạn tăng trưởng thực tế theo dữ liệu on-chain. Khi số phần tử đủ lớn, gas cần thiết có thể vượt block gas limit và hàm trở nên không thể thực thi. Đây là denial of service vì chức năng bị khóa bởi chi phí tính toán. Giải pháp thường là pagination, pull pattern hoặc cấu trúc dữ liệu khác.",
-      source: "Session 8, slide 21",
+      source: "/references/blockchain-session-8-slides.pdf#page=21",
     },
     {
       id: "bc-s8-q43",
@@ -1079,7 +1079,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Nếu payout dùng mô hình push và mỗi external transfer là bắt buộc thành công, một recipient cố ý revert có thể làm cả transaction revert. Đây là DoS qua external dependency, thường được gọi gas griefing trong ngữ cảnh slide. Pull-over-push tách payout thành giao dịch riêng cho từng user. Như vậy một user lỗi không khóa tất cả.",
-      source: "Session 8, slide 21",
+      source: "/references/blockchain-session-8-slides.pdf#page=21",
     },
     {
       id: "bc-s8-q44",
@@ -1104,7 +1104,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`block.timestamp` và một số block-derived values có thể bị proposer ảnh hưởng hoặc dự đoán trong phạm vi nhất định. Vì vậy chúng không nên là nguồn randomness duy nhất cho trò chơi có giá trị kinh tế. VRF là verifiable random function, cung cấp output kèm proof để contract xác minh. Commit-reveal cũng giảm khả năng một bên đơn lẻ chọn kết quả sau khi thấy người khác.",
-      source: "Session 8, slide 21",
+      source: "/references/blockchain-session-8-slides.pdf#page=21",
     },
     {
       id: "bc-s8-q45",
@@ -1129,7 +1129,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Session 8 cảnh báo ETH có thể bị ép vào contract trong một số cơ chế, nên raw balance không phải lúc nào cũng phản ánh accounting nội bộ. 'Force-feed' nghĩa là contract nhận ETH mà không đi qua logic deposit dự kiến. Vì vậy invariant nên dựa trên state/accounting được thiết kế rõ ràng, không giả định chỉ có một đường nhận ETH.",
-      source: "Session 8, slide 21",
+      source: "/references/blockchain-session-8-slides.pdf#page=21",
     },
     {
       id: "bc-s8-q46",
@@ -1154,7 +1154,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "SWC Registry là Smart Contract Weakness Classification Registry, dùng để chuẩn hóa cách gọi các loại weakness. SCSVS là Smart Contract Security Verification Standard, hỗ trợ kiểm tra các yêu cầu bảo mật có hệ thống. Chúng giúp team dùng chung vocabulary và checklist. Chúng không phải token standard hay consensus protocol.",
-      source: "Session 8, slide 21",
+      source: "/references/blockchain-session-8-slides.pdf#page=21",
     },
     {
       id: "bc-s8-q47",
@@ -1179,7 +1179,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Lifecycle bắt đầu từ threat modeling, sau đó là các lớp kiểm tra tự động và động, tiếp đến human audit, bug bounty và monitoring sau deploy. Điểm quan trọng là không có một giai đoạn nào là silver bullet. 'Silver bullet' ở đây nghĩa là một giải pháp duy nhất giải quyết toàn bộ rủi ro. Security là một vòng lặp, không phải checklist làm một lần.",
-      source: "Session 8, slides 23–24",
+      source: "/references/blockchain-session-8-slides.pdf#page=23",
     },
     {
       id: "bc-s8-q48",
@@ -1204,7 +1204,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "'Assets' là thứ đáng bảo vệ; 'actors' là các chủ thể có thể hành động; 'trust assumptions' là điều hệ thống giả định thành phần nào đó sẽ làm đúng; 'invariants' là điều phải luôn đúng. Bốn nhóm này giúp biến security từ cảm tính thành mô hình rõ ràng. Các thông tin triển khai khác có thể quan trọng nhưng không thay thế threat model.",
-      source: "Session 8, slide 25",
+      source: "/references/blockchain-session-8-slides.pdf#page=25",
     },
     {
       id: "bc-s8-q49",
@@ -1229,7 +1229,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Invariant là property phải luôn đúng qua mọi state hợp lệ. Công thức `$\\sum_i balances[i] = totalSupply$` nói rằng tổng số dư của mọi holder phải bằng tổng cung, nếu mô hình token không có cơ chế đặc biệt khác. Invariant có thể trở thành test oracle và monitoring rule. 'Test oracle' là tiêu chí giúp test quyết định kết quả đúng hay sai.",
-      source: "Session 8, slide 25",
+      source: "/references/blockchain-session-8-slides.pdf#page=25",
     },
     {
       id: "bc-s8-q50",
@@ -1254,7 +1254,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Invariant là cầu nối giữa design, testing và operations. Khi đã xác định điều phải luôn đúng, team có thể fuzz/invariant test để cố phá property đó và monitor on-chain để cảnh báo khi property gần hoặc đã bị vi phạm. Invariant không thay thế audit hay access control. Nó là một lớp specification.",
-      source: "Session 8, slide 25",
+      source: "/references/blockchain-session-8-slides.pdf#page=25",
     },
     {
       id: "bc-s8-q51",
@@ -1279,7 +1279,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Static analysis kiểm tra source/IR mà không cần chạy từng transaction thực tế. Slither của Trail of Bits phân tích các pattern như reentrancy, unchecked calls và `tx.origin`. Nó rất nhanh nên phù hợp đưa vào CI. Static analysis không đồng nghĩa formal proof và findings vẫn cần triage.",
-      source: "Session 8, slide 26",
+      source: "/references/blockchain-session-8-slides.pdf#page=26",
     },
     {
       id: "bc-s8-q52",
@@ -1304,7 +1304,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Session 8 nêu lệnh `slither .` cho Hardhat project. Slither phân tích source/project locally, nên không cần deploy mainnet. Nó có thể chạy độc lập với coverage của test suite. Đây là lý do static analysis là một lớp kiểm tra sớm và rẻ.",
-      source: "Session 8, slide 26",
+      source: "/references/blockchain-session-8-slides.pdf#page=26",
     },
     {
       id: "bc-s8-q53",
@@ -1329,7 +1329,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "CI là continuous integration, nơi các kiểm tra tự động chạy khi code thay đổi. Slither nhanh và rẻ nên rất phù hợp làm security gate sớm. Tuy nhiên static analyzer không sửa code và không thay thế testing/human review. Defense in depth vẫn cần nhiều lớp.",
-      source: "Session 8, slide 26",
+      source: "/references/blockchain-session-8-slides.pdf#page=26",
     },
     {
       id: "bc-s8-q54",
@@ -1354,7 +1354,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Property test mô tả một tính chất tổng quát, ví dụ 'không ai rút nhiều hơn số dư'. Framework thử nhiều input để tìm counterexample. Example-based test thì kiểm tra các case cụ thể do developer chọn. Property testing mạnh hơn về breadth nhưng vẫn không phải formal proof.",
-      source: "Session 8, slide 27",
+      source: "/references/blockchain-session-8-slides.pdf#page=27",
     },
     {
       id: "bc-s8-q55",
@@ -1379,7 +1379,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Fuzzing ném nhiều input vào contract để tìm edge case mà developer không nghĩ tới. Khi assertion hoặc invariant vỡ, framework trả về counterexample để debug. Fuzzing không chứng minh absence of bugs trên mọi path. Nó là dynamic testing vì thực sự thực thi code với nhiều dữ liệu.",
-      source: "Session 8, slide 27",
+      source: "/references/blockchain-session-8-slides.pdf#page=27",
     },
     {
       id: "bc-s8-q56",
@@ -1404,7 +1404,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Invariant testing đặc biệt hữu ích cho stateful systems. Framework có thể tạo sequence như deposit, withdraw, transfer rồi kiểm tra một property sau mỗi bước. Điều này giúp tìm bug chỉ xuất hiện sau nhiều operation kết hợp. Đây là khác biệt quan trọng so với fuzz một function stateless.",
-      source: "Session 8, slide 27",
+      source: "/references/blockchain-session-8-slides.pdf#page=27",
     },
     {
       id: "bc-s8-q57",
@@ -1429,7 +1429,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Invariant mẫu trong slide liên hệ tổng accounting balances với ETH thực tế contract nắm giữ. Công thức `$\\sum_i balances[i]$` là tổng số dư nội bộ của các user. Nếu bank không có nguồn ETH khác, giá trị này nên khớp `address(this).balance`. Hai lựa chọn còn lại không phải invariant hợp lệ vì gas và block time không cố định như vậy.",
-      source: "Session 8, slide 27",
+      source: "/references/blockchain-session-8-slides.pdf#page=27",
     },
     {
       id: "bc-s8-q58",
@@ -1454,7 +1454,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Symbolic execution coi input như biến ký hiệu thay vì một giá trị cụ thể. Công cụ xây constraints theo từng nhánh và dùng solver để tìm input thỏa điều kiện dẫn tới lỗi. 'Constraint solver' là bộ giải các ràng buộc logic/toán học. Phương pháp này có thể khám phá sâu hơn fuzzing ở một số path nhưng vẫn không tự động tương đương formal verification toàn diện.",
-      source: "Session 8, slide 28",
+      source: "/references/blockchain-session-8-slides.pdf#page=28",
     },
     {
       id: "bc-s8-q59",
@@ -1479,7 +1479,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Formal verification sử dụng mathematical reasoning để chứng minh các property đã viết trong specification. 'Specification' là mô tả chính xác contract phải thỏa điều gì. Kết quả mạnh hơn testing trong scope được mô hình hóa, nhưng chi phí viết spec và proof cao hơn. Certora được slide nêu như ví dụ cho hướng tiếp cận này.",
-      source: "Session 8, slide 28",
+      source: "/references/blockchain-session-8-slides.pdf#page=28",
     },
     {
       id: "bc-s8-q60",
@@ -1504,7 +1504,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Testing cho evidence dựa trên executions cụ thể, còn formal proof nhắm tới guarantee rộng hơn trong phạm vi specification và assumptions. Câu 'tests show presence of bugs; proofs show absence within scope' nhấn mạnh khác biệt về mức đảm bảo. Tuy nhiên proof chỉ mạnh bằng model/spec của nó; phạm vi sai vẫn có thể bỏ sót rủi ro thực tế.",
-      source: "Session 8, slide 28",
+      source: "/references/blockchain-session-8-slides.pdf#page=28",
     },
     {
       id: "bc-s8-q61",
@@ -1529,7 +1529,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Audit là expert review nhưng bị giới hạn bởi phạm vi và thời gian. Một report thường áp dụng cho một commit cụ thể và một set assumptions cụ thể. Sau audit, code change, dependency change hoặc market dynamics có thể làm threat model khác đi. Vì vậy audit giảm risk chứ không loại bỏ risk.",
-      source: "Session 8, slide 29",
+      source: "/references/blockchain-session-8-slides.pdf#page=29",
     },
     {
       id: "bc-s8-q62",
@@ -1554,7 +1554,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Bug bounty là chương trình thưởng cho researcher báo lỗi theo quy trình responsible disclosure. 'White-hat' là người kiểm thử có phép và báo cáo để sửa; 'black-hat' khai thác vì lợi ích riêng. Bounty là một lớp bổ sung sau các bước engineering khác, không phải replacement. Slide nhắc Immunefi là một nền tảng lớn cho mô hình này.",
-      source: "Session 8, slide 30",
+      source: "/references/blockchain-session-8-slides.pdf#page=30",
     },
     {
       id: "bc-s8-q63",
@@ -1579,7 +1579,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Monitoring là lớp bảo vệ sau deploy. Team có thể theo dõi privileged events, lượng rút bất thường hoặc invariant bị phá. 'Incident runbook' là quy trình chuẩn bị sẵn cho tình huống khẩn cấp; 'pause switch' cho phép tạm dừng một số chức năng nếu thiết kế hỗ trợ. On-chain attacker không cần dùng frontend nên frontend logs không đủ.",
-      source: "Session 8, slide 30",
+      source: "/references/blockchain-session-8-slides.pdf#page=30",
     },
     {
       id: "bc-s8-q64",
@@ -1604,7 +1604,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Slide dùng hai bridge incident để cho thấy loss lớn thường không chỉ đến từ Solidity trick. Ronin liên quan compromise validator keys, còn Wormhole liên quan lỗi kiểm tra chữ ký cho phép mint token không có backing. 'Unbacked token' là token được tạo ra mà không có tài sản tương ứng khóa ở phía nguồn. Đây là lỗi trust/verification rất nghiêm trọng.",
-      source: "Session 8, slide 31",
+      source: "/references/blockchain-session-8-slides.pdf#page=31",
     },
     {
       id: "bc-s8-q65",
@@ -1629,7 +1629,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Cross-chain bridge giữ tài sản lớn và phụ thuộc nhiều trust assumptions. Key management, multisig threshold, signature verification và upgrade authority đều có thể trở thành single point of failure. 'Operational security' là an toàn trong cách vận hành hệ thống, con người và khóa, không chỉ source code. Vì vậy threat model phải bao quát cả kỹ thuật lẫn vận hành.",
-      source: "Session 8, slide 31",
+      source: "/references/blockchain-session-8-slides.pdf#page=31",
     },
     {
       id: "bc-s8-q66",
@@ -1654,7 +1654,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "'Battle-tested' nghĩa là thư viện đã được sử dụng rộng rãi và trải qua review thực tế, ví dụ OpenZeppelin. Input validation gồm zero address, zero amount, array lengths và các precondition khác. External-call results phải được kiểm tra vì failure có thể không tự propagate ở low-level calls. Checklist là defense in depth, không phải một mẹo đơn lẻ.",
-      source: "Session 8, slide 32",
+      source: "/references/blockchain-session-8-slides.pdf#page=32",
     },
     {
       id: "bc-s8-q67",
@@ -1679,7 +1679,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Kỹ thuật exploit trong khóa học phục vụ defensive security và authorized testing. 'Responsible disclosure' là báo lỗi qua kênh phù hợp để bên vận hành có cơ hội sửa, thay vì tự khai thác. Public source code không đồng nghĩa permission tấn công. Lab cũng yêu cầu dùng test account riêng và không dán mnemonic/private key giữ tiền thật.",
-      source: "Session 8, slide 33 and Lab 8 page 1",
+      source: "/references/blockchain-session-8-slides.pdf#page=33",
     },
     {
       id: "bc-s8-q68",
@@ -1704,7 +1704,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Ba user đóng góp `$3 \\times 10 = 30$` ETH. Eve gửi thêm 1 ETH làm unit stake, nên bank có `$30 + 1 = 31$` ETH trước lần withdraw đầu tiên. Stake của Eve không phải lợi nhuận; đó là vốn ban đầu được đưa vào để thiết lập balance hợp lệ trong bank. Lab sau đó tính net profit sau khi trừ phần stake của chính Eve.",
-      source: "Lab 8, target and Lab 08.1",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=2",
     },
     {
       id: "bc-s8-q69",
@@ -1729,7 +1729,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Bank có 31 ETH sau khi Eve deposit 1 ETH. Với unit `$u = 1$` ETH và tổng balance `$B = 31$` ETH, số lần rút là `$N = B/u = 31$`. Eve nhận tổng 31 ETH nhưng 1 ETH là stake của chính mình, nên net profit là 30 ETH trước khi tính gas theo cách test quy ước. Vòng lặp dừng khi bank balance nhỏ hơn `unit`.",
-      source: "Lab 8, Q1",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=2",
     },
     {
       id: "bc-s8-q70",
@@ -1754,7 +1754,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Attacker được viết để tiếp tục re-enter khi bank còn đủ ít nhất một `unit`. Khi balance bank xuống dưới unit, điều kiện vòng lặp không còn đúng và callback dừng. EVM không có rule '30 lần' cố định cho một function. Trong vulnerable version, `balances[eve]` vẫn giữ giá trị cũ cho tới quá muộn.",
-      source: "Lab 8, Q1",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=2",
     },
     {
       id: "bc-s8-q71",
@@ -1779,7 +1779,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`transfer()` historically chỉ forward 2300 gas, có thể khiến callback phức tạp không đủ gas. Tuy nhiên gas schedule của EVM có thể thay đổi và security không nên dựa vào giả định recipient 'không đủ gas để tấn công'. Bản vá thật là CEI, guard và thiết kế pull payment khi phù hợp. Đây là lý do slide/lab nói 'just use transfer' không phải real fix.",
-      source: "Lab 8, Q2",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=2",
     },
     {
       id: "bc-s8-q72",
@@ -1804,7 +1804,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "CEI xử lý trực tiếp ordering của một flow cụ thể: nested `withdraw()` thấy balance đã bằng 0. Tuy nhiên contract có thể có hàm khác đọc hoặc sửa cùng state, tạo cross-function reentrancy. `nonReentrant` thêm một lock ở cấp execution để chặn nested entry trong vùng được bảo vệ. Đây là defense in depth, không phải requirement của compiler.",
-      source: "Lab 8, Q3",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=2",
     },
     {
       id: "bc-s8-q73",
@@ -1829,7 +1829,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Low-level `call` không nhất thiết propagate nguyên revert reason theo cách high-level call. Khi callback re-enter và bị guard chặn, call bên ngoài nhận failure flag `ok = false`. Sau đó `require(ok, \"transfer failed\")` revert với message của chính nó. Đây là ý của việc inner revert bị 'swallowed' ở boundary của low-level call.",
-      source: "Lab 8, Q4",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=3",
     },
     {
       id: "bc-s8-q74",
@@ -1854,7 +1854,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Finding `reentrancy-eth` của Slither nhắm tới pattern external call xảy ra trước state write có liên quan. Đây chính là vulnerability trong EtherBank: balance bị zero quá muộn. Sau khi patch đúng CEI, finding này phải biến mất ở secure version. Static finding vẫn cần được đọc trong context, nhưng ở vulnerable version nó trúng nguyên nhân chính.",
-      source: "Lab 8, Lab 08.3",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=3",
     },
     {
       id: "bc-s8-q75",
@@ -1879,7 +1879,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Static analyzer thường báo pattern cần chú ý, không phải mọi finding đều là exploitable bug. Low-level call có nhiều rủi ro: return flag, reentrancy, unexpected recipient behavior. Nếu contract kiểm tra `ok`, tuân thủ CEI và có guard phù hợp, call có thể là thiết kế hợp lệ. 'Triage' là quá trình phân loại finding thành true positive, false positive hoặc informational.",
-      source: "Lab 8, Q5",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=3",
     },
     {
       id: "bc-s8-q76",
@@ -1904,7 +1904,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Property cần chứng minh là 'caller bất kỳ có thể trở thành owner', nên test phải sweep nhiều signer khác nhau. Đây là property-style testing: kiểm tra một rule trên nhiều actor thay vì một example đơn lẻ. Sau patch, property mong muốn đảo lại: mọi non-owner phải bị từ chối. Lab còn gợi ý zero-address check và `OwnerChanged` event.",
-      source: "Lab 8, Lab 08.4",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=3",
     },
     {
       id: "bc-s8-q77",
@@ -1929,7 +1929,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Phishing này lợi dụng việc `tx.origin` không đổi qua chuỗi internal/external calls trong cùng transaction. Owner tưởng mình đang gọi một dApp khác, nhưng malicious contract gọi victim ở phía sau. Victim kiểm tra `tx.origin == owner` nên cho qua dù immediate caller là attacker contract. Vì vậy authorization nên dùng `msg.sender` theo đúng trust model.",
-      source: "Lab 8, Q6",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=3",
     },
     {
       id: "bc-s8-q78",
@@ -1954,7 +1954,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Lab được thiết kế theo phương pháp exploit-then-patch: trước hết chứng minh bug bằng một exploit test thực sự drain bank, sau đó giữ nguyên attack và chứng minh secure version chặn nó. Đây là cách test bản vá mạnh hơn chỉ kiểm tra code bằng mắt. Expected post-patch balance là 30 ETH vì attack transaction revert, bao gồm phần deposit tấn công của Eve.",
-      source: "Lab 8, pass condition and Lab 08.2",
+      source: "/references/blockchain-session-8-worksheet.pdf#page=1",
     },
     {
       id: "bc-s8-q79",
@@ -1979,7 +1979,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đây là bài tổng hợp threat modeling. Spot price nhỏ dễ manipulation; `tx.origin` dễ phishing; unbounded/push payout có thể DoS; audit là snapshot chứ không phải guarantee vĩnh viễn. Mỗi rủi ro cần defense tương ứng. Một modifier `nonReentrant` không giải quyết oracle, authorization hay unbounded computation.",
-      source: "Session 8, synthesis of slides 14–30",
+      source: "/references/blockchain-session-8-slides.pdf#page=14",
     },
     {
       id: "bc-s8-q80",
@@ -2004,7 +2004,7 @@ export const session8: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Session 8 coi security là lifecycle nhiều lớp. Threat model định nghĩa assets/actors/invariants; secure coding giảm bug từ đầu; testing và static analysis tìm lỗi tự động; audit bổ sung human review; bounty và monitoring tiếp tục sau deploy. 'Battle-tested library' như OpenZeppelin giảm rủi ro tự viết lại primitive quen thuộc. Không có một bước nào là silver bullet.",
-      source: "Session 8, slides 24–32",
+      source: "/references/blockchain-session-8-slides.pdf#page=24",
     },
   ],
 };

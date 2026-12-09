@@ -53,7 +53,8 @@ export default async function SubjectPage({ params }: SubjectPageProps) {
                                     <span className={styles.levelTitle}>{chapter.title}</span>
                                     <LevelProgress subjectId={subjectId} chapterId={chapter.id} chapterTitle={chapter.title}
                                         questions={chapter.questions.map(question => ({
-                                            id: question.id, options: question.options.map(option => ({ id: option.id })),
+                                            id: question.id, correctOptionId: question.correctOptionId,
+                                            options: question.options.map(option => ({ id: option.id })),
                                         }))} />
                                 </span>
                                 <span className={styles.levelArrow} aria-hidden="true">→</span>

@@ -190,18 +190,34 @@
 }
 
 .progressTrack {
-  display: block;
+  display: flex;
   height: 5px;
   overflow: hidden;
   border-radius: 99px;
   background: #eee9f2;
 }
 
-.progressFill {
+.progressFill,
+.progressWrong {
   display: block;
+  flex: none;
   height: 100%;
-  border-radius: inherit;
+}
+
+.progressFill {
   background: var(--accent-border);
+}
+
+.progressWrong {
+  background: #e0566f;
+}
+
+.tallyCorrect {
+  color: #2f6f78;
+}
+
+.tallyWrong {
+  color: #b02e4c;
 }
 
 .levelArrow {

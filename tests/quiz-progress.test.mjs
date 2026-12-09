@@ -15,15 +15,28 @@ const saved = answers => JSON.stringify({ version: 1, currentQuestionId: 'q3', a
 
 test('level summary counts only valid submitted answers and keeps drafts distinct', () => {
     const summary = raw => plain(progress.summarizeProgress(raw, questions));
-    assert.deepEqual(summary(null), { submitted: 0, hasAnswers: false, total: 3 });
+    assert.deepEqual(summary(null), { submitted: 0, correct: 0, wrong: 0, hasAnswers: false, total: 3 });
     assert.deepEqual(summary(saved({ q1: { optionId: 'a', isSubmitted: false } })),
-        { submitted: 0, hasAnswers: true, total: 3 });
+        { submitted: 0, correct: 0, wrong: 0, hasAnswers: true, total: 3 });
     assert.deepEqual(summary(saved({ q1: { optionId: 'a', isSubmitted: true },
         q2: { optionId: 'b', isSubmitted: true }, q3: { optionId: 'a', isSubmitted: false } })),
-        { submitted: 2, hasAnswers: true, total: 3 });
+        { submitted: 2, correct: 0, wrong: 0, hasAnswers: true, total: 3 });
     assert.equal(summary(saved(Object.fromEntries(questions.map(q => [q.id, { optionId: 'a', isSubmitted: true }])))).submitted, 3);
     assert.deepEqual(plain(progress.summarizeProgress(saved({}), [])),
-        { submitted: 0, hasAnswers: false, total: 0 });
+        { submitted: 0, correct: 0, wrong: 0, hasAnswers: false, total: 0 });
+});
+
+test('level summary splits submitted answers into correct and wrong when the key is known', () => {
+    const keyed = questions.map((q, i) => ({ ...q, correctOptionId: i === 2 ? 'b' : 'a' }));
+    const raw = saved({ q1: { optionId: 'a', isSubmitted: true },
+        q2: { optionId: 'b', isSubmitted: true }, q3: { optionId: 'b', isSubmitted: false } });
+    assert.deepEqual(plain(progress.summarizeProgress(raw, keyed)),
+        { submitted: 2, correct: 1, wrong: 1, hasAnswers: true, total: 3 });
+    const all = saved({ q1: { optionId: 'a', isSubmitted: true },
+        q2: { optionId: 'a', isSubmitted: true }, q3: { optionId: 'a', isSubmitted: true } });
+    const full = plain(progress.summarizeProgress(all, keyed));
+    assert.equal(full.correct + full.wrong, full.submitted);
+    assert.deepEqual([full.correct, full.wrong], [2, 1]);
 });
 
 test('level summary uses restoration rules for malformed data and removed IDs', () => {
@@ -32,7 +45,7 @@ test('level summary uses restoration rules for malformed data and removed IDs', 
         removed: { optionId: 'a', isSubmitted: true },
         q3: { optionId: 'b', isSubmitted: 'true' } });
     assert.deepEqual(plain(progress.summarizeProgress(raw, questions)),
-        { submitted: 1, hasAnswers: true, total: 3 });
+        { submitted: 1, correct: 0, wrong: 0, hasAnswers: true, total: 3 });
     assert.equal(progress.summarizeProgress('{', questions).submitted, 0);
     assert.equal(progress.summarizeProgress(JSON.stringify({ version: 2, answers: {} }), questions).submitted, 0);
 });

@@ -31,13 +31,19 @@ function load(file) {
 
 const { subjects } = load('data/subjects.ts');
 const expected = {
-    'blockchain/chapter-1': [25, 2, 'b60c492e42603956c03350a5d96b17de3383d6454cf1f8d1284c673a61feb1b6'],
-    'blockchain/session-3': [151, 2, '104c53b81957b936c4bfc36ef3b3b0afac52df34c7560dc61f277cae356bdf8b'],
-    'blockchain/session-4': [181, 1, '50577e4a6ff89899c6ea417efa58b2ebba5c63287e914d0547f8a20fb72e98ff'],
-    'blockchain/session-5': [65, 2, 'd5bf93eed8372a570b84570fd328252177e5c98b7a4ceccd60db961975f4e561'],
-    'blockchain/session-6': [83, 0, 'b9a2d868792f4656c24342127fd19cb9110e9bfe7f2953c5cf726d6a2d5c004e'],
-    'blockchain/session-7': [68, 0, '0e5938da49c28d449d72c89a3f555c25573721dd9789b5fba983fe90de3efeee'],
-    'blockchain/session-8': [80, 0, '3f50ea53ab91916024f5d1d6af8057899f128fb070f7c0fd7eb39139301a9e9e'],
+    'blockchain/session-1': [46, 1, 'b49a0ca736ff593806482b605162c73887bdef5dcb6de34c47caa9aed03f0ff0'],
+    'blockchain/session-2': [61, 1, 'bfba8fdbab283017f6610eac588cf57ade11babcae75e9adf825bbd3bb939f46'],
+    'blockchain/session-3': [88, 5, 'aa1a5d7dc525cabff01066891d5bf2e2b0e6030a9dbe6947040410a62c1d3520'],
+    'blockchain/session-4': [73, 4, '0794767c5eb3728ee372824fb6a61af2a49e843552a0b3a05db22586ccf9a31f'],
+    'blockchain/session-5': [72, 3, '90118ff0e1dad4fe08f277573cc6e5848f3e935b20fa888f54d9984318948564'],
+    'blockchain/session-6': [87, 1, 'de7f534c90e70e24f279730a5a514416606389246918feff27f14878026a8004'],
+    'blockchain/session-7': [71, 1, '1f19dba2085d2867d514ef5274aaeea16ae2739c6327f081fa4108b53fb0ac43'],
+    'blockchain/session-8': [80, 1, '3f50ea53ab91916024f5d1d6af8057899f128fb070f7c0fd7eb39139301a9e9e'],
+    'blockchain/session-9': [71, 2, '1596dfbfa764bece1160e631fb2b87b79be97488f550f8442296694c94be03d6'],
+    'blockchain/session-10': [74, 1, '68f05f3216719955023ae05d6a02095dbfd3aaf0c1e1f748070e9e2e510c1ba8'],
+    'blockchain/session-11': [70, 1, 'f0dc71f27da7966442ad78f6c7c8455a9b97749bdc2a64415d4fbcbd96fdfd50'],
+    'blockchain/session-12': [72, 1, '767258134445b8890be4d09997b4d0fb73aa538561e860d66c90f784fc9e2b9e'],
+    'blockchain/session-13': [64, 1, '732407a4a4479af6b31fdf6cf9fdbfdc001466892ad163a29878efc6f28c8151'],
     'database/session-1': [58, 3, 'bac08f7803ee87b92eb9a4305e0ad5dc9f7d56c2509ecacf6eeebfac2fd4d845'],
     'database/session-2': [57, 2, '9f5465bd5190fc5883fa32696dbdd9bb009cca669875d2db68b1cfd4f2db1090'],
     'database/session-3': [58, 1, 'b40aa51c29ba47c58bae3d66952614951cd3b552559e4368570c2de33218e1a1'],
@@ -108,7 +114,7 @@ test('every rendered question has the supported schema and valid answer IDs', ()
             }
         }
     }
-    assert.equal(seenIds.size, 1346);
+    assert.equal(seenIds.size, 1622);
 });
 
 test('sample midterm has all 40 MCQs, validated answers and available lecture sources', () => {

@@ -3,8 +3,8 @@ import type { Chapter } from "@/types/quiz";
 export const session5: Chapter = {
   id: "session-5",
   title: "Session 5 - Ethereum & the EVM",
-  description: "Accounts, world state, transactions, gas & EIP-1559, EVM, Proof of Stake, upgrade roadmap, MEV và các câu hỏi trọng tâm từ Lab 5.",
-  revision: 2,
+  description: "Accounts, world state, transactions, gas & EIP-1559, EVM, Proof of Stake, upgrade roadmap, MEV và các câu hỏi trọng tâm từ Lab 5 (72 câu).",
+  revision: 3,
   questions: [
     {
       id: "bc-s5-q01",
@@ -29,7 +29,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. “World computer” là cách hình dung Ethereum như một máy tính dùng chung: các node giữ bản sao của blockchain state và full node tái thực thi transaction để cùng đi đến một kết quả. “State” là trạng thái hiện tại của hệ thống, ví dụ balance, nonce và storage của contract. “Smart contract” là chương trình được triển khai trên blockchain và được EVM thực thi. Điểm cốt lõi không phải có một máy chủ trung tâm, mà là cùng một computation được kiểm chứng bởi nhiều node.",
-      source: "Session 5, slide 5",
+      source: "/references/blockchain-session-5-slides.pdf#page=5",
     },
     {
       id: "bc-s5-q02",
@@ -54,7 +54,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. EOA, viết tắt của Externally Owned Account, là tài khoản do người dùng kiểm soát bằng private key. Contract account là tài khoản gắn với EVM bytecode và storage, nên hành vi của nó do code quyết định. “Khởi tạo transaction” nghĩa là tạo giao dịch gốc được ký và đưa lên mạng; theo slide, mọi hành động trên Ethereum bắt đầu từ một EOA ký transaction, còn contract chỉ chạy khi execution flow gọi tới nó.",
-      source: "Session 5, slide 6",
+      source: "/references/blockchain-session-5-slides.pdf#page=6",
     },
     {
       id: "bc-s5-q03",
@@ -79,7 +79,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. Transaction gốc cần chữ ký của EOA, nhưng sau khi EVM bắt đầu thực thi, một contract có thể tạo các internal call tới contract khác. “Internal call” không phải một transaction độc lập do private key ký; nó là một bước trong cùng execution context của transaction gốc. Vì vậy contract có thể kích hoạt code khác nhưng không tự phát sinh một giao dịch gốc như EOA.",
-      source: "Session 5, slide 6",
+      source: "/references/blockchain-session-5-slides.pdf#page=6",
     },
     {
       id: "bc-s5-q04",
@@ -104,7 +104,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. `nonce` là bộ đếm liên quan đến transaction hoặc contract creation; `balance` là số wei account đang giữ; `codeHash` là hash của bytecode đối với contract; `storageRoot` là root của storage trie riêng của contract. “Root” ở đây là một hash đại diện cho toàn bộ cấu trúc dữ liệu bên dưới, cho phép cam kết và kiểm chứng dữ liệu mà không phải nhét toàn bộ storage vào account record.",
-      source: "Session 5, slide 7",
+      source: "/references/blockchain-session-5-slides.pdf#page=7",
     },
     {
       id: "bc-s5-q05",
@@ -129,7 +129,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. Với EOA, nonce tăng khi account gửi transaction và giúp chống việc phát lại cùng transaction theo thứ tự cũ. Với contract account, slide mô tả nonce là số contract mà account đó đã tạo. “Anti-replay” là cơ chế ngăn một giao dịch hợp lệ bị dùng lại như thể là giao dịch mới; nonce khiến mỗi transaction của một EOA có vị trí riêng trong chuỗi transaction của account đó.",
-      source: "Session 5, slide 7",
+      source: "/references/blockchain-session-5-slides.pdf#page=7",
     },
     {
       id: "bc-s5-q06",
@@ -154,7 +154,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. `balance` được đo bằng wei và cả EOA lẫn contract đều có thể giữ ETH. `codeHash` là hash của bytecode, tức mã máy EVM đã biên dịch; EOA không có contract bytecode nên dùng hash của empty code. `storageRoot` là gốc của trie lưu persistent state của contract. “Persistent” nghĩa là dữ liệu vẫn còn qua nhiều transaction, khác với memory chỉ tồn tại trong một lần gọi.",
-      source: "Session 5, slide 7",
+      source: "/references/blockchain-session-5-slides.pdf#page=7",
     },
     {
       id: "bc-s5-q07",
@@ -179,7 +179,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. Merkle-Patricia trie là cấu trúc cây dùng để ánh xạ account address tới account state và tạo một root hash đại diện cho toàn bộ world state. `stateRoot` trong block header là commitment 32 byte cho trạng thái đó. “Commitment” là một giá trị ngắn gọn ràng buộc với dữ liệu gốc: nếu dữ liệu thay đổi thì root cũng đổi, nhờ vậy node và light client có thể kiểm chứng state bằng proof.",
-      source: "Session 5, slides 8-9",
+      source: "/references/blockchain-session-5-slides.pdf#page=8",
     },
     {
       id: "bc-s5-q08",
@@ -204,7 +204,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. Light client không duy trì toàn bộ state nên cần một proof chứng minh rằng account state cụ thể nằm dưới `stateRoot` đã biết. “Merkle-Patricia proof” là tập các node cần thiết trên đường từ leaf tới root; vì cây phân nhánh, lượng dữ liệu proof tăng gần theo O(log n) thay vì theo tổng số account. Đây là cùng ý tưởng Merkle của Session 3 nhưng áp dụng cho Ethereum state.",
-      source: "Session 5, slide 9",
+      source: "/references/blockchain-session-5-slides.pdf#page=9",
     },
     {
       id: "bc-s5-q09",
@@ -229,7 +229,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. Khi `to` là EOA, transaction có thể là simple transfer. Khi `to` là contract address, EVM có thể thực thi bytecode của contract, thường dựa trên `data`. Khi `to` để trống, transaction là contract-creation transaction. “Deployment” là quá trình tạo một contract account mới và đưa bytecode của nó lên chain.",
-      source: "Session 5, slide 10",
+      source: "/references/blockchain-session-5-slides.pdf#page=10",
     },
     {
       id: "bc-s5-q10",
@@ -254,7 +254,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. EIP-155 đưa `chainId` vào dữ liệu ký để tạo domain separation giữa các chain. “Replay attack” là việc lấy một chữ ký hoặc transaction hợp lệ ở ngữ cảnh này rồi dùng lại ở ngữ cảnh khác. Khi `chainId` khác nhau, signed payload khác nhau nên chữ ký của chain A không còn xác minh cho transaction tương ứng trên chain B. Việc thêm network trong MetaMask chỉ đổi RPC endpoint và chainId; private key vẫn ở thiết bị.",
-      source: "Lab 5, Q1; Session 5, slide 10",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=2",
     },
     {
       id: "bc-s5-q11",
@@ -279,7 +279,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. `data` là calldata của transaction và khi gọi contract, phần đầu thường chứa function selector, phần sau chứa arguments được ABI-encode. ABI, Application Binary Interface, là quy ước biến lời gọi hàm ở mức ngôn ngữ thành bytes. `(v,r,s)` là các thành phần chữ ký ECDSA; từ chữ ký và message hash, Ethereum có thể recover public key/address của người ký thay vì lưu public key trong transaction.",
-      source: "Session 5, slides 10 and 22",
+      source: "/references/blockchain-session-5-slides.pdf#page=10",
     },
     {
       id: "bc-s5-q12",
@@ -304,7 +304,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. Type 0 là định dạng legacy với một `gasPrice`. Type 1 thêm access list theo EIP-2930. Type 2 là định dạng EIP-1559 với `maxFeePerGas` và `maxPriorityFeePerGas`, được slide gọi là mặc định hiện nay. Type 3 theo EIP-4844 bổ sung blob data phục vụ rollup. “Blob” là vùng dữ liệu tạm thời rẻ hơn cho Layer 2, không phải storage thường của EVM.",
-      source: "Session 5, slide 11",
+      source: "/references/blockchain-session-5-slides.pdf#page=11",
     },
     {
       id: "bc-s5-q13",
@@ -329,7 +329,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. EVM có thể chạy chương trình tùy ý nên tồn tại halting problem: không có thuật toán tổng quát biết trước một chương trình bất kỳ có dừng hay không. Gas giải quyết theo hướng thực dụng bằng cách buộc mỗi opcode tiêu một phần ngân sách hữu hạn. Khi hết gas, execution dừng. Gas cũng định giá state growth, đặc biệt việc ghi storage, vì dữ liệu đó tạo gánh nặng lâu dài cho các node.",
-      source: "Session 5, slide 12",
+      source: "/references/blockchain-session-5-slides.pdf#page=12",
     },
     {
       id: "bc-s5-q14",
@@ -354,7 +354,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. `21,000 gas` là intrinsic gas floor của một simple ETH transfer, không phải giá gas. “Gas” đo lượng công việc; “gas price” đo số wei trả cho mỗi gas. Khi transaction thất bại, state có thể rollback nhưng computation trước khi lỗi vẫn đã được các node thực hiện, nên gas đã tiêu không được hoàn lại. Điều này ngăn người dùng spam các execution thất bại miễn phí.",
-      source: "Session 5, slide 13; Lab 5, Q5",
+      source: "/references/blockchain-session-5-slides.pdf#page=13",
     },
     {
       id: "bc-s5-q15",
@@ -379,7 +379,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. `gasLimit` là trần gas cho một transaction, giống ngân sách computation. `gasUsed` là số gas EVM thực sự tiêu sau execution. Nếu transaction dùng ít hơn limit, phần chưa dùng không bị tính vào chi phí. Nếu execution cần vượt quá limit thì xảy ra out-of-gas: state changes rollback nhưng gas đã cung cấp cho execution bị tiêu.",
-      source: "Session 5, slide 13",
+      source: "/references/blockchain-session-5-slides.pdf#page=13",
     },
     {
       id: "bc-s5-q16",
@@ -404,7 +404,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. Các phép tính CPU đơn giản như ADD/PUSH rẻ, còn thao tác state như SLOAD và đặc biệt SSTORE đắt hơn nhiều. `SLOAD` đọc storage; `SSTORE` ghi persistent storage. “Cold” access là lần đầu chạm tới một slot/account trong transaction nên đắt hơn “warm” access đã được truy cập trước đó. Việc ghi storage đắt vì state phải được duy trì lâu dài bởi mạng.",
-      source: "Session 5, slide 14",
+      source: "/references/blockchain-session-5-slides.pdf#page=14",
     },
     {
       id: "bc-s5-q17",
@@ -429,7 +429,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. EIP-1559 tách phần phí protocol-controlled là `baseFee` khỏi tip. Block có target 15M gas và cap 30M gas theo slide. Nếu block dùng nhiều hơn target, base fee của block sau tăng; nếu dùng ít hơn target, base fee giảm; biên thay đổi mỗi block khoảng 12.5%. “Protocol-controlled” nghĩa là giá này được tính theo quy tắc của Ethereum chứ không do proposer tùy ý chọn.",
-      source: "Session 5, slide 15",
+      source: "/references/blockchain-session-5-slides.pdf#page=15",
     },
     {
       id: "bc-s5-q18",
@@ -454,7 +454,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. Target là điểm cân bằng của cơ chế điều chỉnh base fee. Khi gas used bằng target, protocol không có lý do tăng hoặc giảm mức base fee kế tiếp. Nếu gas used cao hơn target, base fee tăng để làm demand đắt hơn; nếu thấp hơn target, base fee giảm. Đây là feedback mechanism, tức cơ chế phản hồi tự động dựa trên mức sử dụng block space.",
-      source: "Session 5, slide 15",
+      source: "/references/blockchain-session-5-slides.pdf#page=15",
     },
     {
       id: "bc-s5-q19",
@@ -479,7 +479,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. Nếu nhiều block liên tiếp vượt target, mỗi block làm base fee tiếp theo tăng theo tỷ lệ trên giá trị hiện tại. Việc nhân lặp qua nhiều block tạo quỹ đạo gần exponential, hay tăng trưởng lũy thừa. Cơ chế này tiếp tục cho tới khi phí đủ cao để một phần demand rút lui, kéo gas used về quanh target.",
-      source: "Session 5, slide 15",
+      source: "/references/blockchain-session-5-slides.pdf#page=15",
     },
     {
       id: "bc-s5-q20",
@@ -504,7 +504,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. `maxFeePerGas` là mức trần tổng giá người dùng sẵn sàng trả cho mỗi gas; `maxPriorityFeePerGas` là mức tip tối đa mong muốn. Sau khi block có base fee cụ thể, effective price bằng base fee cộng phần tip thực tế, nhưng tổng không được vượt max fee. Vì vậy phần tip thực tế là `min(maxPriorityFee, maxFee - baseFee)`.",
-      source: "Session 5, slide 17",
+      source: "/references/blockchain-session-5-slides.pdf#page=17",
     },
     {
       id: "bc-s5-q21",
@@ -529,7 +529,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. `paid` là tổng phí thực tế. Phần `burned` tương ứng base fee bị đốt, tức bị loại khỏi circulating supply. Phần `tip` hay priority fee thực tế đi tới block proposer. Vì `effectiveGasPrice = baseFee + effective tip`, luôn có invariant `paid = burned + tip` khi nhân cả hai phía với `gasUsed`. “Invariant” là một đẳng thức phải luôn đúng trong mô hình này.",
-      source: "Session 5, slides 16-17; Lab 5.3",
+      source: "/references/blockchain-session-5-slides.pdf#page=17",
     },
     {
       id: "bc-s5-q22",
@@ -554,7 +554,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. Vì `maxFee - baseFee = 70 gwei`, cap không bó phần tip 2 gwei, nên effective price = 30 + 2 = 32 gwei. Tổng phí là `21,000 × 32 gwei = 672,000 gwei = 0.000672 ETH`. Trong đó `21,000 × 30 gwei` là base fee bị burn và `21,000 × 2 gwei` là tip cho proposer. `gwei = 10^9 wei`, còn `1 ETH = 10^18 wei`.",
-      source: "Session 5, slides 16-17",
+      source: "/references/blockchain-session-5-slides.pdf#page=16",
     },
     {
       id: "bc-s5-q23",
@@ -579,7 +579,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. `baseFee` bị burn, nghĩa là số ETH tương ứng bị loại khỏi lưu thông. Tip, hay priority fee, là phần incentive trực tiếp cho proposer để đưa transaction vào block. “Proposer” trong PoS là validator được chọn để đề xuất block ở một slot. Việc burn base fee tách doanh thu của proposer khỏi phần giá protocol dùng để điều tiết block-space demand.",
-      source: "Session 5, slides 16-17",
+      source: "/references/blockchain-session-5-slides.pdf#page=16",
     },
     {
       id: "bc-s5-q24",
@@ -604,7 +604,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. Burn làm giảm lượng ETH lưu hành vì phần base fee không được chuyển cho bất kỳ account nào. “Deflationary pressure” là áp lực làm nguồn cung ròng giảm hoặc tăng chậm hơn; nó không có nghĩa ETH chắc chắn luôn giảm cung, vì còn phải so với lượng ETH mới được phát hành cho validator. Slide nhấn mạnh hàng triệu ETH đã bị burn kể từ London vào tháng 8/2021.",
-      source: "Session 5, slide 17",
+      source: "/references/blockchain-session-5-slides.pdf#page=17",
     },
     {
       id: "bc-s5-q25",
@@ -629,7 +629,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. Với N block lịch sử, có N gas-used ratios nhưng N+1 base fees vì phần tử cuối là base fee đã được protocol dự phóng cho block kế tiếp. Wallet có thể nhìn recent base fees, projected next base fee và tip percentiles để ước lượng fee cap. `maxFeePerGas` là trần tổng giá trên mỗi gas, nên thường cần đủ khoảng đệm nếu base fee tiếp tục tăng trước khi transaction được đưa vào block.",
-      source: "Lab 5, Q3; Session 5, slide 17",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=3",
     },
     {
       id: "bc-s5-q26",
@@ -654,7 +654,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. EIP-1559 là cơ chế feedback: gas used thấp hơn target làm base fee của block tiếp theo giảm. Nếu chain duy trì mức sử dụng rất thấp trong nhiều block, base fee giảm lặp lại và có thể nằm ở mức vài wei. `gasUsedRatio` biểu diễn phần gas limit của block đã được sử dụng; khoảng 2% cho thấy chain rất rảnh so với target 15M/cap 30M được dùng trong bài lab.",
-      source: "Lab 5, Q2; Session 5, slide 15",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=3",
     },
     {
       id: "bc-s5-q27",
@@ -679,7 +679,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. Công thức là `baseFee + min(priorityFee, maxFee - baseFee)`. Ban đầu `maxFee - baseFee = 80`, lớn hơn priority fee 2, nên effective tip = 2 và effective price = 22. Nâng maxFee lên 200 chỉ nới “cap”, tức trần cho phép, chứ không buộc người dùng trả sát trần. MaxFee chỉ làm effective price thay đổi khi cap hiện tại đang bó phần tip hoặc không đủ chứa base fee.",
-      source: "Lab 5, Q4; Session 5, slide 17",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=4",
     },
     {
       id: "bc-s5-q28",
@@ -704,7 +704,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. EVM là stack machine với word size 256 bit, phù hợp với Keccak-256 và toán học elliptic-curve được nhắc lại từ Session 3. “Stack machine” là máy ảo mà phần lớn opcode lấy toán hạng từ stack và đẩy kết quả trở lại stack. Tính “deterministic” nghĩa là cùng bytecode + cùng pre-state + cùng input phải cho cùng post-state trên mọi node, nếu không consensus sẽ vỡ.",
-      source: "Session 5, slide 18",
+      source: "/references/blockchain-session-5-slides.pdf#page=18",
     },
     {
       id: "bc-s5-q29",
@@ -729,7 +729,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. Sandbox của EVM loại bỏ các nguồn dữ liệu tùy ý từ môi trường máy chạy, như HTTP request, local disk, system clock hoặc OS randomness. Nếu mỗi node đọc dữ liệu ngoài khác nhau, cùng transaction có thể cho kết quả khác nhau và phá determinism. Contract vẫn có thể gọi contract khác, nhưng tất cả lời gọi đó diễn ra trong mô hình execution mà các node có thể tái hiện giống nhau.",
-      source: "Session 5, slide 18",
+      source: "/references/blockchain-session-5-slides.pdf#page=18",
     },
     {
       id: "bc-s5-q30",
@@ -754,7 +754,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. Full node không tin proposer về kết quả computation; nó thực thi lại transaction và tự tính post-state. “State transition” là phép biến đổi từ trạng thái trước transaction sang trạng thái sau transaction. Nếu transaction hoặc block hợp lệ, các node tuân cùng quy tắc sẽ tính cùng kết quả và cùng root. Đây là một lý do Ethereum computation đắt: cùng công việc logic được lặp lại trên nhiều node để có verification phi tập trung.",
-      source: "Session 5, slide 18",
+      source: "/references/blockchain-session-5-slides.pdf#page=18",
     },
     {
       id: "bc-s5-q31",
@@ -779,7 +779,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. `stack` chứa operands cho opcode và sống theo execution; `memory` là vùng byte tạm của một call và mất sau call; `storage` là persistent contract state nên đắt; `calldata` là input read-only chứa function selector và arguments. “Data location” chỉ nơi dữ liệu sống và thời gian tồn tại của nó. Đây là nền tảng để Session 6 phân biệt `storage`, `memory` và `calldata` trong Solidity.",
-      source: "Session 5, slide 20",
+      source: "/references/blockchain-session-5-slides.pdf#page=20",
     },
     {
       id: "bc-s5-q32",
@@ -804,7 +804,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. EVM dùng word 256 bit và stack depth tối đa 1,024 phần tử. Word size 256 bit thuận tiện cho Keccak-256 và các phép toán mật mã được Ethereum sử dụng. “Stack” là cấu trúc LIFO, Last In First Out: dữ liệu được push lên đỉnh và opcode thường pop toán hạng từ đỉnh để tính toán rồi push kết quả trở lại.",
-      source: "Session 5, slides 18 and 20",
+      source: "/references/blockchain-session-5-slides.pdf#page=20",
     },
     {
       id: "bc-s5-q33",
@@ -829,7 +829,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. `PUSH1` đưa một hằng số lên stack. `SLOAD` và `SSTORE` đọc/ghi persistent storage. `CALL` chuyển execution sang contract khác với context riêng của contract đó. `REVERT` kết thúc execution thất bại, rollback state changes và giữ lại phần gas chưa dùng. “Storage slot” là ô 256 bit trong contract storage, còn “rollback” là quay trạng thái về trước transaction/call bị lỗi.",
-      source: "Session 5, slide 21",
+      source: "/references/blockchain-session-5-slides.pdf#page=21",
     },
     {
       id: "bc-s5-q34",
@@ -854,7 +854,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. `DELEGATECALL` lấy code từ một target nhưng thực thi code đó trong storage context của caller. Đây là nền tảng của proxy upgradeability: proxy giữ state, implementation cung cấp logic. Tuy nhiên nó cũng là nguồn exploit nghiêm trọng vì code bên ngoài có thể sửa storage của caller. “Proxy” là contract đứng trước, giữ địa chỉ/state ổn định trong khi logic có thể được ủy quyền sang implementation khác.",
-      source: "Session 5, slide 21",
+      source: "/references/blockchain-session-5-slides.pdf#page=21",
     },
     {
       id: "bc-s5-q35",
@@ -879,7 +879,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. ABI, Application Binary Interface, mô tả tên hàm, kiểu tham số, kiểu trả về và cách encode/decode bytes. Khi frontend gọi `transfer(address,uint256)`, ABI giúp tạo selector và arguments đúng định dạng. Etherscan cũng cần ABI để biến raw input data trở lại tên hàm và giá trị dễ đọc. ABI không phải bytecode và cũng không phải consensus rule; nó là hợp đồng giao tiếp giữa code và caller.",
-      source: "Session 5, slide 22",
+      source: "/references/blockchain-session-5-slides.pdf#page=22",
     },
     {
       id: "bc-s5-q36",
@@ -904,7 +904,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. Function selector là 4 byte đầu của Keccak-256 hash trên canonical function signature, tức tên hàm và kiểu tham số không có tên biến. Với `transfer(address,uint256)`, selector quen thuộc là `0xa9059cbb`. “Keccak-256” là họ hàm băm Ethereum sử dụng; 4 byte selector không chứa toàn bộ chữ ký hàm mà chỉ là một định danh ngắn để dispatcher so khớp.",
-      source: "Session 5, slide 22; Lab 5, Q6",
+      source: "/references/blockchain-session-5-slides.pdf#page=22",
     },
     {
       id: "bc-s5-q37",
@@ -929,7 +929,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. Solidity compiler tạo một “dispatcher” ở đầu runtime bytecode để đọc selector từ calldata và nhảy tới logic của hàm tương ứng. EVM thực chất chỉ chạy bytecode này, không tự hiểu tên hàm. Etherscan muốn hiển thị `transfer(to, amount)` phải có ABI để biết sau 4 byte selector, mỗi chunk byte đại diện cho kiểu nào như `address` hay `uint256`. “Decode” là chuyển bytes về giá trị có cấu trúc.",
-      source: "Lab 5, Q6; Session 5, slide 22",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=4",
     },
     {
       id: "bc-s5-q38",
@@ -954,7 +954,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. Cả hai đều làm execution thất bại và rollback state changes. Điểm khác trong slide là `REVERT` là failure có chủ đích, có thể trả error data và giữ phần gas chưa dùng; `INVALID` hoặc out-of-gas khiến phần gas còn lại bị tiêu. `REVERT` thường được tạo từ `require`/`revert` trong Solidity, trong khi invalid opcode hoặc cạn gas là lỗi execution nặng hơn.",
-      source: "Session 5, slide 23",
+      source: "/references/blockchain-session-5-slides.pdf#page=23",
     },
     {
       id: "bc-s5-q39",
@@ -979,7 +979,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. Một transaction thật được đưa vào block vẫn chiếm computation và có receipt dù status là failed, nên người gửi trả gas đã dùng. `eth_call` là RPC method mô phỏng execution trên state hiện tại mà không broadcast transaction và không commit state. Vì không trở thành transaction on-chain nên nó không phải trả gas thật, dù client vẫn mô phỏng gas rules để tính execution.",
-      source: "Session 5, slide 23",
+      source: "/references/blockchain-session-5-slides.pdf#page=23",
     },
     {
       id: "bc-s5-q40",
@@ -1004,7 +1004,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. The Merge thay consensus engine từ Proof of Work sang Proof of Stake mà không reset application state. “PoW” bảo vệ chain bằng computational work và điện năng; “PoS” dùng staked capital làm tài sản đảm bảo kinh tế. Slide nhấn mạnh quá trình chuyển diễn ra in flight, không downtime, state intact, và mức sử dụng năng lượng giảm khoảng 99.95%.",
-      source: "Session 5, slide 25",
+      source: "/references/blockchain-session-5-slides.pdf#page=25",
     },
     {
       id: "bc-s5-q41",
@@ -1029,7 +1029,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. Slide ghi rõ “The Merge did not cut fees”. Merge đổi cơ chế consensus, không trực tiếp mở rộng execution capacity đủ để làm phí giảm mạnh. “Scaling” là tăng khả năng xử lý/khả dụng dữ liệu để phục vụ nhiều giao dịch hơn; roadmap hiện tại đặt phần lớn scaling cho rollup/L2, với EIP-4844 và PeerDAS tăng data availability cho L2.",
-      source: "Session 5, slide 25",
+      source: "/references/blockchain-session-5-slides.pdf#page=25",
     },
     {
       id: "bc-s5-q42",
@@ -1054,7 +1054,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. Slide dùng mốc 32 ETH để chạy một validator. Validator có thể được chọn làm proposer và thường xuyên gửi `attestation`, tức phiếu xác nhận về chain/head/checkpoint. “Liveness reward/penalty” khuyến khích online đúng lúc; “slashing” là hình phạt nặng cho hành vi có bằng chứng mâu thuẫn hoặc gian lận, có thể dẫn đến mất stake và forced exit.",
-      source: "Session 5, slide 26",
+      source: "/references/blockchain-session-5-slides.pdf#page=26",
     },
     {
       id: "bc-s5-q43",
@@ -1079,7 +1079,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. BLS signature có tính chất aggregation: nhiều chữ ký từ nhiều validator có thể được gộp để giảm overhead khi truyền và kiểm tra. “Aggregation” không có nghĩa các validator dùng chung private key; mỗi validator vẫn có key riêng. Nó chỉ giúp biểu diễn nhiều attestations hiệu quả hơn, điều rất quan trọng khi mạng có lượng validator rất lớn.",
-      source: "Session 5, slide 26",
+      source: "/references/blockchain-session-5-slides.pdf#page=26",
     },
     {
       id: "bc-s5-q44",
@@ -1104,7 +1104,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. `slot` là đơn vị thời gian 12 giây, trong đó có tối đa một block được đề xuất. `epoch` gồm 32 slot, nên kéo dài khoảng 384 giây, tức 6.4 phút. Ethereum PoS vận hành theo clock, khác với PoW nơi block xuất hiện khi ai đó tình cờ tìm được proof hợp lệ. Một slot có thể bị bỏ trống nếu proposer không tạo block đúng lúc.",
-      source: "Session 5, slide 27",
+      source: "/references/blockchain-session-5-slides.pdf#page=27",
     },
     {
       id: "bc-s5-q45",
@@ -1129,7 +1129,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. RANDAO là nguồn randomness mà các validator cùng đóng góp, được dùng trong cơ chế chọn proposer/committee. “Proposer” là validator có nhiệm vụ đề xuất block cho slot. “Attesters” là validator trong các committee gửi attestation, tức phiếu xác nhận về block/head/checkpoint. Việc phân vai ngẫu nhiên giúp giảm khả năng một bên biết và kiểm soát trước lịch duty dài hạn.",
-      source: "Session 5, slide 27",
+      source: "/references/blockchain-session-5-slides.pdf#page=27",
     },
     {
       id: "bc-s5-q46",
@@ -1154,7 +1154,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. Trong PoW, mỗi hash giống một vé xổ số nên thời điểm tìm được block không cố định, chỉ có kỳ vọng trung bình. Trong Ethereum PoS, protocol định nghĩa slot đều đặn 12 giây và chọn proposer cho từng slot. “Clocked protocol” vì vậy cho cấu trúc thời gian dự đoán được hơn, dù không phải slot nào cũng có block.",
-      source: "Session 5, slide 27",
+      source: "/references/blockchain-session-5-slides.pdf#page=27",
     },
     {
       id: "bc-s5-q47",
@@ -1179,7 +1179,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. Casper FFG, Friendly Finality Gadget, dùng checkpoint ở ranh giới epoch. “Justified” nghĩa checkpoint đã nhận mức hỗ trợ đủ mạnh, khoảng ≥2/3 stake. Khi checkpoint sau cũng được justified theo quan hệ đúng, checkpoint trước được finalized. “Finalized” là trạng thái rất khó đảo về mặt kinh tế, khác với confirmation mang tính xác suất trong Nakamoto consensus.",
-      source: "Session 5, slide 29",
+      source: "/references/blockchain-session-5-slides.pdf#page=29",
     },
     {
       id: "bc-s5-q48",
@@ -1204,7 +1204,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. Finality không phải phép toán khiến đảo chain tuyệt đối bất khả thi; thay vào đó, protocol làm cho việc đảo finalized history cần lượng stake lớn ký các thông điệp mâu thuẫn có thể chứng minh được và bị slash. “Economic finality” nghĩa chi phí kinh tế của việc phá finality trở nên rất lớn. Slide đối chiếu điều này với Bitcoin “6 confirmations”, vốn là probabilistic finality.",
-      source: "Session 5, slide 29",
+      source: "/references/blockchain-session-5-slides.pdf#page=29",
     },
     {
       id: "bc-s5-q49",
@@ -1229,7 +1229,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. LMD-GHOST là fork-choice rule: giữa các checkpoint đã finalized, node cần biết head nào để tiếp tục xây. “LMD” là Latest Message Driven, dùng thông điệp attestation mới nhất của validator; “GHOST” là Greedy Heaviest Observed SubTree, trực giác là đi theo nhánh có trọng lượng attestation lớn nhất. Casper FFG lo finality theo epoch, còn LMD-GHOST chọn head theo slot.",
-      source: "Session 5, slide 30",
+      source: "/references/blockchain-session-5-slides.pdf#page=30",
     },
     {
       id: "bc-s5-q50",
@@ -1254,7 +1254,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. Hai cơ chế giải quyết hai lớp quyết định bổ trợ nhau. LMD-GHOST trả lời “nhánh nào là head hiện tại để xây tiếp?”, còn Casper FFG trả lời “checkpoint nào đã đạt finality kinh tế?”. “Fork choice” và “finality gadget” vì thế không phải hai consensus độc lập cạnh tranh nhau mà là hai phần của Ethereum PoS consensus.",
-      source: "Session 5, slide 30",
+      source: "/references/blockchain-session-5-slides.pdf#page=30",
     },
     {
       id: "bc-s5-q51",
@@ -1279,7 +1279,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. `Double proposal` là ký hai block khác nhau cho cùng slot. `Double vote` và `surround vote` là các dạng attestation mâu thuẫn vi phạm điều kiện an toàn của Casper. Vì chữ ký là bằng chứng mật mã không thể chối bỏ, protocol có thể chứng minh validator đã ký thông điệp xung đột. Offline thông thường bị inactivity penalty chứ không tự động là slashing offense.",
-      source: "Session 5, slide 31",
+      source: "/references/blockchain-session-5-slides.pdf#page=31",
     },
     {
       id: "bc-s5-q52",
@@ -1304,7 +1304,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. Slide nhấn mạnh slashing không phải mức phạt cố định duy nhất: thiệt hại có thể từ ít nhất khoảng 1 ETH tới toàn bộ stake, và correlation penalty làm hậu quả nặng hơn nếu nhiều validator bị slash gần nhau. `Forced exit` nghĩa validator bị loại khỏi tập active validators. Thiết kế này khiến hành vi phối hợp tấn công quy mô lớn đắt hơn lỗi đơn lẻ.",
-      source: "Session 5, slide 31",
+      source: "/references/blockchain-session-5-slides.pdf#page=31",
     },
     {
       id: "bc-s5-q53",
@@ -1329,7 +1329,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. Timeline slide 32 ghi: The Merge Sep 2022 chuyển PoW→PoS; Shapella Apr 2023 mở staking withdrawals; Dencun Mar 2024 có EIP-4844 blobs; Pectra May 2025 có EIP-7702 code delegation và EIP-7251 tăng max effective balance lên 2048 ETH; Fusaka Dec 2025 đưa PeerDAS và nhiều blob hơn. Đây là timeline theo tài liệu Session 5, không phải danh sách mọi EIP của từng upgrade.",
-      source: "Session 5, slide 32",
+      source: "/references/blockchain-session-5-slides.pdf#page=32",
     },
     {
       id: "bc-s5-q54",
@@ -1354,7 +1354,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. EIP-4844 đưa blob data vào Ethereum để rollup đăng dữ liệu rẻ hơn; PeerDAS, Peer Data Availability Sampling, tiếp tục hướng này bằng cách cho node lấy mẫu thay vì mỗi node tải toàn bộ blob data. Slide gọi đây là track “Surge”: scale data for rollups, not L1 execution. “Rollup” thực thi nhiều transaction ở L2 rồi cam kết/dữ liệu hóa kết quả về L1.",
-      source: "Session 5, slides 32-33",
+      source: "/references/blockchain-session-5-slides.pdf#page=33",
     },
     {
       id: "bc-s5-q55",
@@ -1379,7 +1379,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. EIP-7702 cho phép EOA thiết lập code delegation theo cách giúp nó có một số hành vi “smart account” mà không biến vĩnh viễn thành contract account. Slide liên hệ điều này với `batching` nhiều hành động, `sponsored gas` cho phép bên khác trả gas, và account abstraction. “Account abstraction” là hướng làm tài khoản người dùng linh hoạt hơn mô hình EOA ký một transaction đơn giản bằng private key truyền thống.",
-      source: "Session 5, slide 33",
+      source: "/references/blockchain-session-5-slides.pdf#page=33",
     },
     {
       id: "bc-s5-q56",
@@ -1404,7 +1404,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. Slide timeline ghi EIP-7251 tăng `max balance` hay maximum effective balance lên 2048 ETH. “Effective balance” là lượng stake được protocol tính vào sức nặng/reward của validator theo quy tắc consensus, không đơn giản là mọi ETH nằm trong withdrawal address. Việc tăng trần giúp các operator lớn hợp nhất stake vào ít validator hơn thay vì phải chia thành rất nhiều validator 32 ETH.",
-      source: "Session 5, slide 32",
+      source: "/references/blockchain-session-5-slides.pdf#page=32",
     },
     {
       id: "bc-s5-q57",
@@ -1429,7 +1429,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. Slide nhấn mạnh “names optional, direction real”. Các tên như Surge/Verge/Purge/Splurge là cách Vitalik và cộng đồng nhóm các hướng nghiên cứu/nâng cấp, không nhất thiết là các phase cứng tách biệt tuyệt đối. Khi học nên nhớ vấn đề kỹ thuật cụ thể, ví dụ Surge tập trung data scaling cho rollups, thay vì chỉ học thuộc tên marketing của roadmap.",
-      source: "Session 5, slide 33",
+      source: "/references/blockchain-session-5-slides.pdf#page=33",
     },
     {
       id: "bc-s5-q58",
@@ -1454,7 +1454,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. MEV là giá trị có thể trích xuất nhờ quyền kiểm soát ordering và inclusion của transaction. “Ordering” là thứ tự transaction trong block; “inclusion” là quyết định transaction nào được đưa vào. Vì smart contract state phụ thuộc thứ tự execution, thay đổi thứ tự có thể tạo lợi nhuận từ arbitrage, liquidation hay sandwich mà không cần thay đổi code của victim.",
-      source: "Session 5, slide 34",
+      source: "/references/blockchain-session-5-slides.pdf#page=34",
     },
     {
       id: "bc-s5-q59",
@@ -1479,7 +1479,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. Sandwich gồm front-run và back-run quanh victim transaction. Searcher mua trước để đẩy giá, victim swap ở mức giá xấu hơn do slippage, rồi searcher bán sau để chốt lợi nhuận. “Front-running” là đặt transaction trước một transaction đã quan sát; “back-running” là đặt transaction ngay sau. Cơ chế này tận dụng public mempool và khả năng kiểm soát thứ tự trong block.",
-      source: "Session 5, slide 34",
+      source: "/references/blockchain-session-5-slides.pdf#page=34",
     },
     {
       id: "bc-s5-q60",
@@ -1504,7 +1504,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. `Arbitrage` mua nơi rẻ và bán nơi đắt để kéo giá về gần nhau. `Liquidation` xảy ra trong lending protocol khi collateral của borrower không còn đủ theo ngưỡng, cho phép bên khác trả nợ thay và nhận collateral/bonus. Cả hai có thể tạo MEV vì searcher cạnh tranh để transaction của mình được thực thi ở vị trí có lợi trong block.",
-      source: "Session 5, slide 34",
+      source: "/references/blockchain-session-5-slides.pdf#page=34",
     },
     {
       id: "bc-s5-q61",
@@ -1529,7 +1529,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. Public mempool là nơi các transaction chưa được đưa vào block có thể được node/searcher quan sát. Bot có thể `simulate`, tức chạy thử transaction trên state gần hiện tại, để dự đoán tác động của nó rồi tạo giao dịch front-run, back-run hoặc arbitrage. Hình ảnh “dark forest” nhấn mạnh môi trường đối kháng: một transaction lộ ra có thể ngay lập tức bị các searcher theo dõi và khai thác.",
-      source: "Session 5, slide 35",
+      source: "/references/blockchain-session-5-slides.pdf#page=35",
     },
     {
       id: "bc-s5-q62",
@@ -1554,7 +1554,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Đáp án D. PBS là Proposer-Builder Separation. `Builder` chuyên tìm cách xây block có giá trị cao từ transaction/orderflow; `proposer` là validator có quyền đề xuất block cho slot và có thể chọn bid có lợi nhất thông qua relay/mev-boost. “Separation of powers” làm giảm nhu cầu mỗi validator tự chạy hạ tầng search/build phức tạp, dù nó cũng tạo các câu hỏi mới về relay/builder concentration.",
-      source: "Session 5, slide 35",
+      source: "/references/blockchain-session-5-slides.pdf#page=35",
     },
     {
       id: "bc-s5-q63",
@@ -1579,7 +1579,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Đáp án A. `Private RPC` tránh broadcast trực tiếp transaction vào public mempool. `Slippage limit` đặt ngưỡng chênh lệch giá tối đa người dùng chấp nhận, giới hạn số lợi nhuận sandwich có thể lấy. `Batch auction/intents` cố tìm giá hoặc ghép giao dịch theo một cơ chế ít phụ thuộc race ordering hơn. Đây là các cách giảm exposure MEV, không phải bảo đảm loại bỏ mọi MEV.",
-      source: "Session 5, slide 36",
+      source: "/references/blockchain-session-5-slides.pdf#page=36",
     },
     {
       id: "bc-s5-q64",
@@ -1604,7 +1604,7 @@ export const session5: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Đáp án C. Private RPC thay đổi đường truyền transaction: thay vì broadcast rộng vào public mempool, transaction được gửi qua một kênh riêng tới builder/relay phù hợp. Điều này giảm khả năng searcher công khai nhìn thấy transaction và front-run. Tuy nhiên “private” ở đây nói về orderflow path, không có nghĩa transaction cuối cùng biến mất khỏi blockchain; sau khi được đưa vào block, dữ liệu on-chain vẫn công khai.",
-      source: "Session 5, slide 36",
+      source: "/references/blockchain-session-5-slides.pdf#page=36",
     },
     {
       id: "bc-s5-q65",
@@ -1629,7 +1629,182 @@ export const session5: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Đáp án B. Batch auction gom nhiều order rồi xác định cách khớp/giá theo một batch, thay vì để mỗi transaction cạnh tranh vị trí từng mili-giây trong mempool. `Intent` mô tả kết quả người dùng muốn, ví dụ “đổi X lấy ít nhất Y”, còn solver tìm cách thực hiện. Bằng cách giảm vai trò của strict ordering race, mô hình này có thể giảm một số dạng sandwich/front-running truyền thống.",
-      source: "Session 5, slide 36",
+      source: "/references/blockchain-session-5-slides.pdf#page=36",
+    },
+    {
+      id: "bc-s5-q66",
+      prompt: "Ở Lab 5.1, sau khi thêm TrustKeys L1 vào MetaMask (RPC https://l1testnet.trustkeys.network, chainId 11968), vì sao address hiện ra trùng với ví app.dem.chat?",
+      options: [
+        {
+          id: "a",
+          text: "Vì MetaMask đọc address từ server app.dem.chat qua RPC rồi đồng bộ vào ví",
+        },
+        {
+          id: "b",
+          text: "Vì cùng mnemonic BIP39 và đường dẫn BIP44 m/44'/60'/0'/0/0 sinh ra cùng khóa",
+        },
+        {
+          id: "c",
+          text: "Vì chainId 11968 được trộn vào address nên mỗi chain cho một address riêng",
+        },
+        {
+          id: "d",
+          text: "Vì RPC TrustKeys cấp lại đúng address cũ khi nhận chainId của mạng",
+        },
+      ],
+      correctOptionId: "b",
+      explanation: "Worksheet Lab 5.1: wallet được dẫn xuất từ mnemonic BIP39 theo đường dẫn BIP44 m/44'/60'/0'/0/0, nên cùng address với ví app.dem.chat. Thêm mạng chỉ đổi RPC endpoint và chainId; khóa bí mật không rời thiết bị và address không phụ thuộc chain.",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=1",
+    },
+    {
+      id: "bc-s5-q67",
+      prompt: "Trong Lab 5.2, lời gọi web3.py nào khớp đúng với việc nó làm?",
+      options: [
+        {
+          id: "a",
+          text: "`w3.eth.get_block(\"latest\")` gọi eth_getBalance để đọc số dư của block mới nhất",
+        },
+        {
+          id: "b",
+          text: "`w3.eth.get_balance(addr)` gọi eth_feeHistory để lấy số dư theo từng block",
+        },
+        {
+          id: "c",
+          text: "`w3.eth.get_block(\"latest\")` đọc block mới nhất; số dư đọc bằng eth_getBalance",
+        },
+        {
+          id: "d",
+          text: "`w3.eth.fee_history(...)` gọi eth_getBlockByNumber để đọc baseFee hiện tại",
+        },
+      ],
+      correctOptionId: "c",
+      explanation: "Worksheet Lab 5.2: script kết nối read-only rồi gọi eth_getBalance (số dư), eth_getBlockByNumber (`w3.eth.get_block(\"latest\")`, trong đó có `baseFeePerGas`) và eth_feeHistory (chuỗi 20 base fee gần nhất).",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=2",
+    },
+    {
+      id: "bc-s5-q68",
+      prompt: "Vì sao Lab 5.2 phải inject ExtraDataToPOAMiddleware khi kết nối TrustKeys L1?",
+      options: [
+        {
+          id: "a",
+          text: "Vì TrustKeys dùng PoS nên header thiếu trường baseFeePerGas cần bù vào",
+        },
+        {
+          id: "b",
+          text: "Vì RPC của TrustKeys yêu cầu ký mỗi request bằng khóa của validator",
+        },
+        {
+          id: "c",
+          text: "Vì middleware tự thêm chainId 11968 vào mọi giao dịch trước khi gửi",
+        },
+        {
+          id: "d",
+          text: "Vì TrustKeys là chuỗi PoA (clique), extraData dài 97 byte thay vì 32",
+        },
+      ],
+      correctOptionId: "d",
+      explanation: "Worksheet Lab 5.2: TrustKeys L1 là geth PoA (clique), extraData dài 97 byte, không phải 32; thiếu ExtraDataToPOAMiddleware thì web3.py báo ExtraDataLengthError. Cùng middleware này cũng cần cho các testnet PoA và BSC.",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=2",
+    },
+    {
+      id: "bc-s5-q69",
+      prompt: "Lời gọi `w3.eth.fee_history(20, \"latest\", [10, 50, 90])` yêu cầu dữ liệu gì?",
+      options: [
+        {
+          id: "a",
+          text: "20 block gần nhất tính tới latest, kèm tip ở phân vị 10, 50 và 90 của mỗi block",
+        },
+        {
+          id: "b",
+          text: "Block latest cùng 20 giao dịch đầu tiên, lọc theo phí 10, 50 và 90 gwei",
+        },
+        {
+          id: "c",
+          text: "20 block kế tiếp sau latest, với baseFee dự đoán ở các mức 10%, 50%, 90%",
+        },
+        {
+          id: "d",
+          text: "20 giao dịch phí cao nhất trong mempool, chia theo nhóm tip 10, 50 và 90",
+        },
+      ],
+      correctOptionId: "a",
+      explanation: "Worksheet Lab 5.2: eth_feeHistory với N = 20 block kết thúc ở latest, danh sách [10, 50, 90] là các phân vị tip (reward percentiles). Kết quả có baseFeePerGas (N+1 phần tử, phần tử cuối là base fee dự kiến của block kế tiếp) và gasUsedRatio (N phần tử, tỉ lệ gasUsed / gasLimit của từng block, cho biết chuỗi bận hay rảnh).",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=2",
+    },
+    {
+      id: "bc-s5-q70",
+      prompt: "Ở Lab 5.3, sau `rcpt = w3.eth.get_transaction_receipt(h)`, trường nào của receipt cho đúng dữ liệu cần để phân rã phí?",
+      options: [
+        {
+          id: "a",
+          text: "`rcpt[\"gasLimit\"]` là gas đã dùng; `rcpt[\"maxFeePerGas\"]` là giá thực trả",
+        },
+        {
+          id: "b",
+          text: "`rcpt[\"gasPrice\"]` là giá thực trả; `rcpt[\"blockHash\"]` để đọc baseFee",
+        },
+        {
+          id: "c",
+          text: "`rcpt[\"gasUsed\"]`, `rcpt[\"effectiveGasPrice\"]` và `rcpt[\"blockNumber\"]` để đọc baseFee",
+        },
+        {
+          id: "d",
+          text: "`rcpt[\"cumulativeGasUsed\"]` là gas của giao dịch; `rcpt[\"status\"]` là baseFee",
+        },
+      ],
+      correctOptionId: "c",
+      explanation: "Worksheet Lab 5.3: gas_used = rcpt[\"gasUsed\"], eff_price = rcpt[\"effectiveGasPrice\"], và base_fee lấy từ `w3.eth.get_block(rcpt[\"blockNumber\"])[\"baseFeePerGas\"]`. gasLimit và maxFeePerGas chỉ là ngân sách và trần ký trong giao dịch, không phải lượng thực tiêu.",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=3",
+    },
+    {
+      id: "bc-s5-q71",
+      prompt: "Vì sao Lab 5.4 dùng Sepolia Etherscan thay vì explorer của TrustKeys?",
+      options: [
+        {
+          id: "a",
+          text: "Vì Etherscan chỉ giải mã được giao dịch type-2 trên Sepolia",
+        },
+        {
+          id: "b",
+          text: "Vì giao dịch TrustKeys bị ẩn để bảo vệ quyền riêng tư người dùng",
+        },
+        {
+          id: "c",
+          text: "Vì Sepolia dùng chainId 11968 giống TrustKeys nên tra được chéo",
+        },
+        {
+          id: "d",
+          text: "Vì TrustKeys L1 chưa có block explorer, nên mượn Sepolia để thực hành",
+        },
+      ],
+      correctOptionId: "d",
+      explanation: "Worksheet Lab 5.4 và slide 43: TrustKeys L1 has no block explorer yet, so we borrow Sepolia's for the \"explorer experience\". Lab 5.1 cũng để trống ô block explorer khi thêm mạng.",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=4",
+    },
+    {
+      id: "bc-s5-q72",
+      prompt: "Trên trang giao dịch Sepolia Etherscan ở Lab 5.4, phần nào cho xem sự kiện như Transfer(address,address,uint256)?",
+      options: [
+        {
+          id: "a",
+          text: "Decode Input Data, nơi hiện selector 0xa9059cbb và tham số",
+        },
+        {
+          id: "b",
+          text: "Tab Logs, nơi hiện các event mà contract đã emit",
+        },
+        {
+          id: "c",
+          text: "Ô Gas Fees, nơi hiện baseFee bị đốt và phần tip",
+        },
+        {
+          id: "d",
+          text: "Tab State, nơi hiện storage slot trước và sau giao dịch",
+        },
+      ],
+      correctOptionId: "b",
+      explanation: "Worksheet Lab 5.4: mở tab Logs để đọc một event đã phát, ví dụ Transfer(address,address,uint256). Decode Input Data (trong \"Click to see More\") cho selector 4 byte, như 0xa9059cbb của transfer(address,uint256), và các tham số đã giải mã bằng ABI.",
+      source: "/references/blockchain-session-5-worksheet.pdf#page=4",
     },
   ],
 };

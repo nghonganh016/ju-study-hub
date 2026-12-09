@@ -10,7 +10,7 @@ export const session6: Chapter = {
   id: "session-6",
   title: "Session 6 — Smart Contract Programming I",
   description: "Solidity & Hardhat: contract anatomy, visibility, types, data locations, gas, events, errors, modifiers, Remix/Hardhat testing, deployment and interaction with ClassRegistry on TrustKeys.",
-  revision: 0,
+  revision: 1,
   questions: [
     {
       id: "bc-s6-q01",
@@ -35,7 +35,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Smart contract` là chương trình chạy trên blockchain sau khi được deploy tới một địa chỉ. `API` ở đây là tập các hàm có thể được gọi từ bên ngoài, đặc biệt là các hàm `public`/`external`. Contract không phải EOA, ABI hay RPC endpoint.",
-      source: "Session 6, slide 6",
+      source: "/references/blockchain-session-6-slides.pdf#page=6",
     },
     {
       id: "bc-s6-q02",
@@ -60,7 +60,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Deterministic` nghĩa là tất định: cùng chương trình và cùng trạng thái đầu vào phải cho cùng đầu ra. Điều này cần thiết vì nhiều node cùng re-execute transaction và phải đồng thuận về state mới.",
-      source: "Session 6, slide 6",
+      source: "/references/blockchain-session-6-slides.pdf#page=6",
     },
     {
       id: "bc-s6-q03",
@@ -85,7 +85,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Immutable by default` nghĩa là code đã triển khai không thể đơn giản sửa tại đúng địa chỉ như sửa ứng dụng web. Vì vậy kiểm thử trước deploy là lớp phòng ngừa quan trọng, đặc biệt khi contract quản lý state hoặc tài sản.",
-      source: "Session 6, slide 6",
+      source: "/references/blockchain-session-6-slides.pdf#page=6",
     },
     {
       id: "bc-s6-q04",
@@ -110,7 +110,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Statically typed` nghĩa là kiểu dữ liệu được xác định và kiểm tra khi compile. Solidity compiler tạo `EVM bytecode`, tức mã máy mà Ethereum Virtual Machine thực thi.",
-      source: "Session 6, slide 6",
+      source: "/references/blockchain-session-6-slides.pdf#page=6",
     },
     {
       id: "bc-s6-q05",
@@ -135,7 +135,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`SPDX-License-Identifier` là thẻ giấy phép chuẩn hóa để công cụ có thể đọc tự động. Nó không quyết định compiler version, network hay ABI.",
-      source: "Session 6, slide 8",
+      source: "/references/blockchain-session-6-slides.pdf#page=8",
     },
     {
       id: "bc-s6-q06",
@@ -160,7 +160,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Dấu `^` cho phép nâng phiên bản tương thích trong cùng major version. Với `^0.8.24`, slide xác định phạm vi là `>=0.8.24` và `<0.9.0`.",
-      source: "Session 6, slide 8",
+      source: "/references/blockchain-session-6-slides.pdf#page=8",
     },
     {
       id: "bc-s6-q07",
@@ -185,7 +185,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Overflow` là vượt giá trị lớn nhất, `underflow` là thấp hơn giá trị nhỏ nhất của kiểu số. Từ Solidity 0.8.x, các trường hợp này mặc định gây `revert`, tức hủy phần thay đổi state của transaction.",
-      source: "Session 6, slide 8",
+      source: "/references/blockchain-session-6-slides.pdf#page=8",
     },
     {
       id: "bc-s6-q08",
@@ -210,7 +210,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`State variable` là biến thuộc trạng thái bền của contract. Khác với biến tạm trong `memory`, giá trị state được duy trì giữa các transaction và thường nằm trong `storage`.",
-      source: "Session 6, slide 9",
+      source: "/references/blockchain-session-6-slides.pdf#page=9",
     },
     {
       id: "bc-s6-q09",
@@ -235,7 +235,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Getter` là hàm đọc giá trị. Từ khóa `public` trên state variable giúp Solidity sinh getter tự động, nhưng không tự sinh setter và cũng không làm dữ liệu trở thành bí mật.",
-      source: "Session 6, slide 9",
+      source: "/references/blockchain-session-6-slides.pdf#page=9",
     },
     {
       id: "bc-s6-q10",
@@ -260,7 +260,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Immutable` cho phép gán giá trị một lần, thường trong constructor, rồi giữ nguyên. Slide nhấn mạnh `immutable` nằm trong bytecode thay vì một storage slot thông thường, nên đọc rẻ hơn storage.",
-      source: "Session 6, slides 9 and 23",
+      source: "/references/blockchain-session-6-slides.pdf#page=9",
     },
     {
       id: "bc-s6-q11",
@@ -285,7 +285,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Constructor` là hàm khởi tạo contract. Nó chỉ thực thi lúc contract được tạo, không chạy lại trong các transaction tương tác sau này.",
-      source: "Session 6, slide 10",
+      source: "/references/blockchain-session-6-slides.pdf#page=10",
     },
     {
       id: "bc-s6-q12",
@@ -310,7 +310,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`msg.sender` là immediate caller, tức người gọi trực tiếp function hoặc constructor. Trong constructor, đó là tài khoản gửi transaction deploy, nên ví dụ dùng nó để gán `owner`.",
-      source: "Session 6, slide 10",
+      source: "/references/blockchain-session-6-slides.pdf#page=10",
     },
     {
       id: "bc-s6-q13",
@@ -335,7 +335,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`msg.value` biểu diễn lượng native coin gửi kèm call, tính theo `wei`. `block.number` là số thứ tự hay chiều cao của block hiện tại.",
-      source: "Session 6, slide 10",
+      source: "/references/blockchain-session-6-slides.pdf#page=10",
     },
     {
       id: "bc-s6-q14",
@@ -360,7 +360,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Randomness` là tính ngẫu nhiên khó dự đoán hoặc thao túng. `block.timestamp` không đáp ứng yêu cầu đó vì proposer có ảnh hưởng nhất định, nhưng vẫn phù hợp cho deadline không đòi hỏi độ chính xác cao.",
-      source: "Session 6, slide 11",
+      source: "/references/blockchain-session-6-slides.pdf#page=11",
     },
     {
       id: "bc-s6-q15",
@@ -385,7 +385,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Visibility` quy định phạm vi gọi function ở tầng ngôn ngữ. `public` là phạm vi rộng: có thể gọi từ bên ngoài và cũng có thể gọi nội bộ.",
-      source: "Session 6, slide 12",
+      source: "/references/blockchain-session-6-slides.pdf#page=12",
     },
     {
       id: "bc-s6-q16",
@@ -410,7 +410,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`External` chủ yếu dành cho call từ bên ngoài. Slide cũng lưu ý nó có thể rẻ hơn với argument lớn, đặc biệt khi kết hợp dữ liệu đầu vào dạng `calldata`.",
-      source: "Session 6, slide 12",
+      source: "/references/blockchain-session-6-slides.pdf#page=12",
     },
     {
       id: "bc-s6-q17",
@@ -435,7 +435,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Internal` cho phép contract hiện tại và các contract kế thừa truy cập. `Private` hẹp hơn, chỉ code trong chính contract khai báo được truy cập trực tiếp.",
-      source: "Session 6, slide 12",
+      source: "/references/blockchain-session-6-slides.pdf#page=12",
     },
     {
       id: "bc-s6-q18",
@@ -460,7 +460,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Private` là access control ở mức ngôn ngữ, không phải cơ chế mã hóa dữ liệu. Dữ liệu nằm on-chain có thể được quan sát bằng công cụ ngoài chuỗi dù contract không cung cấp getter.",
-      source: "Session 6, slide 12",
+      source: "/references/blockchain-session-6-slides.pdf#page=12",
     },
     {
       id: "bc-s6-q19",
@@ -485,7 +485,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`View` mô tả function chỉ đọc đối với state. Nó khác `pure`, vì `pure` còn nghiêm ngặt hơn: không đọc hay ghi state.",
-      source: "Session 6, slide 13",
+      source: "/references/blockchain-session-6-slides.pdf#page=13",
     },
     {
       id: "bc-s6-q20",
@@ -510,7 +510,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Pure` phù hợp với tính toán chỉ dựa trên input và biến cục bộ. `View` có thể tham chiếu state hiện có, nhưng không được thay đổi state.",
-      source: "Session 6, slide 13",
+      source: "/references/blockchain-session-6-slides.pdf#page=13",
     },
     {
       id: "bc-s6-q21",
@@ -535,7 +535,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Payable` nghĩa là function chấp nhận giá trị native coin đi kèm call. Lượng nhận được được đọc qua `msg.value`, đơn vị cơ sở là wei.",
-      source: "Session 6, slide 13",
+      source: "/references/blockchain-session-6-slides.pdf#page=13",
     },
     {
       id: "bc-s6-q22",
@@ -560,7 +560,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`eth_call` là lời gọi mô phỏng đọc state qua RPC, không được đưa vào block như transaction thay đổi state. Vì vậy nó không làm người dùng trả phí gas on-chain.",
-      source: "Session 6, slide 13",
+      source: "/references/blockchain-session-6-slides.pdf#page=13",
     },
     {
       id: "bc-s6-q23",
@@ -585,7 +585,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Value type` được sao chép giá trị khi gán. Slide liệt kê các ví dụ như integer, `bool`, `address`, `bytes32` và `enum`; còn string, array, struct, mapping là reference types.",
-      source: "Session 6, slide 14",
+      source: "/references/blockchain-session-6-slides.pdf#page=14",
     },
     {
       id: "bc-s6-q24",
@@ -610,7 +610,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Data location` cho biết dữ liệu tham chiếu nằm ở vùng nào và có vòng đời ra sao. Ba location quan trọng trong bài là `storage`, `memory` và `calldata`.",
-      source: "Session 6, slides 14 and 17–18",
+      source: "/references/blockchain-session-6-slides.pdf#page=14",
     },
     {
       id: "bc-s6-q25",
@@ -635,7 +635,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Address payable` là kiểu địa chỉ có khả năng dùng trực tiếp các phương thức chuyển native coin được nêu trong slide. Hai kiểu không khác về độ dài địa chỉ hay việc nắm private key.",
-      source: "Session 6, slide 14",
+      source: "/references/blockchain-session-6-slides.pdf#page=14",
     },
     {
       id: "bc-s6-q26",
@@ -660,7 +660,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Wei` là đơn vị nhỏ nhất thường dùng để biểu diễn native coin trong Solidity. `Gwei` thường xuất hiện khi nói về giá gas, còn `ether` là đơn vị lớn hơn tương ứng `10^18 wei`.",
-      source: "Session 6, slide 14",
+      source: "/references/blockchain-session-6-slides.pdf#page=14",
     },
     {
       id: "bc-s6-q27",
@@ -685,7 +685,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Trong Solidity mapping, mọi key về mặt logic đều có giá trị, và key chưa gán trả về `zero value` của kiểu value. Với `string`, zero value là chuỗi rỗng.",
-      source: "Session 6, slide 15",
+      source: "/references/blockchain-session-6-slides.pdf#page=15",
     },
     {
       id: "bc-s6-q28",
@@ -710,7 +710,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Iterate` nghĩa là duyệt lần lượt các phần tử. Mapping hỗ trợ truy cập key → value hiệu quả, nhưng không cung cấp cơ chế liệt kê tất cả key, nên cần một array song song khi muốn enumeration.",
-      source: "Session 6, slide 15",
+      source: "/references/blockchain-session-6-slides.pdf#page=15",
     },
     {
       id: "bc-s6-q29",
@@ -735,7 +735,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Dynamic array` là mảng có kích thước thay đổi được. Các thao tác `push`, `pop` và thuộc tính `length` là các công cụ cơ bản được nêu trong slide.",
-      source: "Session 6, slide 16",
+      source: "/references/blockchain-session-6-slides.pdf#page=16",
     },
     {
       id: "bc-s6-q30",
@@ -760,7 +760,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Struct` là kiểu record do lập trình viên định nghĩa, dùng để nhóm nhiều trường dữ liệu liên quan. Nó là reference type và có thể được lưu trong storage, memory tùy ngữ cảnh.",
-      source: "Session 6, slide 16",
+      source: "/references/blockchain-session-6-slides.pdf#page=16",
     },
     {
       id: "bc-s6-q31",
@@ -785,7 +785,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Enum` giúp code dễ đọc bằng cách đặt tên cho một tập trạng thái hữu hạn. Trong EVM, các giá trị enum tương ứng các số nguyên nhỏ bắt đầu từ 0 theo thứ tự khai báo.",
-      source: "Session 6, slide 16",
+      source: "/references/blockchain-session-6-slides.pdf#page=16",
     },
     {
       id: "bc-s6-q32",
@@ -810,7 +810,32 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Swap-and-pop` thường đổi phần tử cần xóa với phần tử cuối, sau đó `pop()` phần tử cuối. Cách này rẻ hơn việc shift nhiều phần tử, nhưng không bảo toàn thứ tự ban đầu.",
-      source: "Session 6, slide 16 and Lab 6",
+      source: "/references/blockchain-session-6-slides.pdf#page=16",
+    },
+    {
+      id: "bc-s6-q86",
+      prompt: "Trong `deregister`, kỹ thuật swap-and-pop xóa một address khỏi `address[]` bằng thao tác nào?",
+      options: [
+        {
+          id: "a",
+          text: "Gán phần tử cần xóa về `address(0)` và giữ nguyên độ dài array",
+        },
+        {
+          id: "b",
+          text: "Chép phần tử cuối vào vị trí cần xóa rồi `.pop()` phần tử cuối",
+        },
+        {
+          id: "c",
+          text: "Dịch mọi phần tử phía sau lên một ô rồi `.pop()` phần tử cuối",
+        },
+        {
+          id: "d",
+          text: "Dùng `delete` cho phần tử đó rồi sắp xếp lại array theo thứ tự",
+        },
+      ],
+      correctOptionId: "b",
+      explanation: "Slide 16 và worksheet Lab 6.1: dùng swap-and-pop trong deregister để giữ array dense: phần tử cuối được chép vào ô cần xóa, rồi pop. Chi phí cố định, không phải dịch hàng loạt; đổi lại thứ tự phần tử thay đổi. `delete` hay gán address(0) để lại lỗ trong array.",
+      source: "/references/blockchain-session-6-worksheet.pdf#page=2",
     },
     {
       id: "bc-s6-q33",
@@ -835,7 +860,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Calldata` là vùng input chỉ đọc của lời gọi. Khi function `external` chỉ cần đọc argument, dùng calldata tránh một bước copy không cần thiết và thường tiết kiệm gas.",
-      source: "Session 6, slide 18 and Lab Q2",
+      source: "/references/blockchain-session-6-slides.pdf#page=18",
     },
     {
       id: "bc-s6-q34",
@@ -860,7 +885,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Memory` là vùng dữ liệu tạm cho một call và có thể chỉnh sửa. Nó phù hợp khi code cần biến đổi một bản sao dữ liệu trong lúc thực thi, khác với calldata chỉ đọc.",
-      source: "Session 6, slide 18",
+      source: "/references/blockchain-session-6-slides.pdf#page=18",
     },
     {
       id: "bc-s6-q35",
@@ -885,7 +910,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Storage` chứa trạng thái sống qua nhiều transaction. Vì mỗi node phải duy trì state này, ghi storage là thao tác đắt và nên chỉ dùng khi dữ liệu thật sự cần tồn tại lâu dài.",
-      source: "Session 6, slides 9, 17–18",
+      source: "/references/blockchain-session-6-slides.pdf#page=17",
     },
     {
       id: "bc-s6-q36",
@@ -910,7 +935,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Ý chính là tránh `storage write` không cần thiết. Nếu dữ liệu chỉ phục vụ tính toán tạm trong một call, memory hoặc calldata thường phù hợp hơn.",
-      source: "Session 6, slide 18",
+      source: "/references/blockchain-session-6-slides.pdf#page=18",
     },
     {
       id: "bc-s6-q37",
@@ -935,7 +960,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Calldata` là read-only input area. Với tham số chỉ đọc, tránh copy sang memory giúp giảm công việc và gas; khi gán `_names[msg.sender] = name`, dữ liệu cần thiết mới được copy vào storage.",
-      source: "Session 6, slide 18 and Lab Q2",
+      source: "/references/blockchain-session-6-slides.pdf#page=18",
     },
     {
       id: "bc-s6-q38",
@@ -960,7 +985,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Event` tạo log gắn với transaction receipt. Log rẻ hơn việc lưu cùng dữ liệu trong storage và rất hữu ích cho code off-chain như frontend hoặc indexer.",
-      source: "Session 6, slide 19",
+      source: "/references/blockchain-session-6-slides.pdf#page=19",
     },
     {
       id: "bc-s6-q39",
@@ -985,7 +1010,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Topic` là phần được lập chỉ mục của log, cho phép công cụ như ethers lọc event hiệu quả. Slide nêu có thể indexed tối đa ba field của event.",
-      source: "Session 6, slide 19",
+      source: "/references/blockchain-session-6-slides.pdf#page=19",
     },
     {
       id: "bc-s6-q40",
@@ -1010,7 +1035,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Event hướng tới quan sát off-chain. `QueryFilter` là cách phía ethers/frontend đọc log, còn contract không dùng các event cũ như storage nội bộ.",
-      source: "Session 6, slides 19 and 37",
+      source: "/references/blockchain-session-6-slides.pdf#page=19",
     },
     {
       id: "bc-s6-q41",
@@ -1035,7 +1060,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Custom error` là lỗi được khai báo bằng `error Name(args)`. Khi revert, nó encode một selector 4 byte và dữ liệu arguments, thường nhỏ gọn hơn chuỗi lý do dài.",
-      source: "Session 6, slide 20",
+      source: "/references/blockchain-session-6-slides.pdf#page=20",
     },
     {
       id: "bc-s6-q42",
@@ -1060,7 +1085,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Revert` hủy các thay đổi state của transaction đang thực thi. Gas đã dùng cho phần công việc trước lỗi không được hoàn lại; slide nhấn mạnh phần gas còn lại được trả lại.",
-      source: "Session 6, slide 20",
+      source: "/references/blockchain-session-6-slides.pdf#page=20",
     },
     {
       id: "bc-s6-q43",
@@ -1085,7 +1110,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Modifier` là đoạn guard logic có thể bọc quanh function. `onlyOwner` là mẫu access control: kiểm tra `msg.sender` trước khi cho phép thân function tiếp tục.",
-      source: "Session 6, slide 21",
+      source: "/references/blockchain-session-6-slides.pdf#page=21",
     },
     {
       id: "bc-s6-q44",
@@ -1110,7 +1135,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`_;` là placeholder của function body bên trong modifier. Code trước `_` chạy trước thân hàm; code đặt sau `_` sẽ chạy sau thân hàm nếu có.",
-      source: "Session 6, slide 21",
+      source: "/references/blockchain-session-6-slides.pdf#page=21",
     },
     {
       id: "bc-s6-q45",
@@ -1135,7 +1160,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Access control` giới hạn ai được gọi; `pause switch` tạm khóa một số chức năng; `reentrancy guard` ngăn lời gọi tái nhập. Đây đều là guard logic có thể tái sử dụng bằng modifier.",
-      source: "Session 6, slide 21",
+      source: "/references/blockchain-session-6-slides.pdf#page=21",
     },
     {
       id: "bc-s6-q46",
@@ -1160,7 +1185,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Receive` là special function dành cho việc nhận native coin khi calldata rỗng. Nó phải có dạng `receive() external payable`.",
-      source: "Session 6, slide 22",
+      source: "/references/blockchain-session-6-slides.pdf#page=22",
     },
     {
       id: "bc-s6-q47",
@@ -1185,7 +1210,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Fallback` chạy khi không có function signature nào khớp, và cũng có thể được dùng trong các pattern như proxy. Nó khác `receive`, vốn dành cho calldata rỗng.",
-      source: "Session 6, slide 22",
+      source: "/references/blockchain-session-6-slides.pdf#page=22",
     },
     {
       id: "bc-s6-q48",
@@ -1210,7 +1235,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Để chấp nhận plain transfer, contract cần special function phù hợp và `payable`. Nếu không, lời gọi không có function hợp lệ để nhận giá trị nên bị từ chối.",
-      source: "Session 6, slide 22",
+      source: "/references/blockchain-session-6-slides.pdf#page=22",
     },
     {
       id: "bc-s6-q49",
@@ -1235,7 +1260,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Interface` mô tả function signatures mà một contract hỗ trợ, không phải state implementation. Đây là cơ sở để các chuẩn như ERC-20/721 tạo API chung giữa nhiều contract.",
-      source: "Session 6, slide 23",
+      source: "/references/blockchain-session-6-slides.pdf#page=23",
     },
     {
       id: "bc-s6-q50",
@@ -1260,7 +1285,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Inheritance` là cơ chế tái sử dụng logic từ contract cha. Cú pháp `is Ownable` cho biết `Token` kế thừa các thành phần được phép của `Ownable`.",
-      source: "Session 6, slide 23",
+      source: "/references/blockchain-session-6-slides.pdf#page=23",
     },
     {
       id: "bc-s6-q51",
@@ -1285,7 +1310,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Constant` có giá trị biết ngay khi compile. `Immutable` cho phép xác định giá trị lúc deploy, thường trong constructor, nhưng sau đó không đổi.",
-      source: "Session 6, slide 23",
+      source: "/references/blockchain-session-6-slides.pdf#page=23",
     },
     {
       id: "bc-s6-q52",
@@ -1310,7 +1335,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`OpenZeppelin` là bộ contract chuẩn cộng đồng đã được audit rộng rãi. Tái sử dụng code trưởng thành giúp giảm lượng logic tự viết, nhưng không loại bỏ trách nhiệm test contract của chính mình.",
-      source: "Session 6, slide 23",
+      source: "/references/blockchain-session-6-slides.pdf#page=23",
     },
     {
       id: "bc-s6-q53",
@@ -1335,7 +1360,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Remix` là IDE trên browser thuận tiện cho first contact. `Hardhat` là toolchain local/CLI phù hợp workflow dự án, automated testing và CI.",
-      source: "Session 6, slide 26",
+      source: "/references/blockchain-session-6-slides.pdf#page=26",
     },
     {
       id: "bc-s6-q54",
@@ -1360,7 +1385,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Injected Provider` cho Remix dùng provider do MetaMask đưa vào trình duyệt. Khi MetaMask đang ở TrustKeys, transaction deploy sẽ được ví ký và gửi tới mạng đó.",
-      source: "Session 6, slide 27 and Lab fallback",
+      source: "/references/blockchain-session-6-slides.pdf#page=27",
     },
     {
       id: "bc-s6-q55",
@@ -1385,7 +1410,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`RPC endpoint` là điểm kết nối để gửi yêu cầu JSON-RPC tới blockchain. `chainId` định danh mạng; cấu hình trong slide dùng TrustKeys L1 testnet với 11968.",
-      source: "Session 6, slides 27 and 35; Lab 6",
+      source: "/references/blockchain-session-6-slides.pdf#page=27",
     },
     {
       id: "bc-s6-q56",
@@ -1410,7 +1435,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "Hardhat workflow trong slide yêu cầu môi trường Node và npm. Tài liệu bài học đặt mốc `Node >= 18` cho việc cài và chạy project.",
-      source: "Session 6, slide 28 and Lab setup",
+      source: "/references/blockchain-session-6-slides.pdf#page=28",
     },
     {
       id: "bc-s6-q57",
@@ -1435,7 +1460,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Task runner` điều phối các lệnh compile/test/deploy. `Local EVM` cung cấp mạng thử cục bộ; toolbox bổ sung các thư viện test/tương tác, còn dotenv tách secret khỏi source code.",
-      source: "Session 6, slide 28",
+      source: "/references/blockchain-session-6-slides.pdf#page=28",
     },
     {
       id: "bc-s6-q58",
@@ -1460,7 +1485,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Thư mục `contracts/` chứa source Solidity. `test/` chứa Chai tests, `scripts/` chứa script deploy/interact, và `hardhat.config.js` chứa cấu hình compiler/network.",
-      source: "Session 6, slide 29",
+      source: "/references/blockchain-session-6-slides.pdf#page=29",
     },
     {
       id: "bc-s6-q59",
@@ -1485,7 +1510,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`ABI` mô tả giao diện để công cụ như ethers encode/decode lời gọi. `Bytecode` là mã EVM được deploy hoặc thực thi; Hardhat tạo các artifact này từ source Solidity.",
-      source: "Session 6, slide 29",
+      source: "/references/blockchain-session-6-slides.pdf#page=29",
     },
     {
       id: "bc-s6-q60",
@@ -1510,7 +1535,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Secret` là dữ liệu nhạy cảm như private key. Slide yêu cầu `.env` phải nằm trong `.gitignore`, chỉ nên commit một `.env.example` không chứa khóa thật.",
-      source: "Session 6, slide 35 and Lab 6",
+      source: "/references/blockchain-session-6-slides.pdf#page=35",
     },
     {
       id: "bc-s6-q61",
@@ -1535,7 +1560,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`In-memory chain` là blockchain thử cục bộ do Hardhat dựng tạm cho test. Nó không cần chờ block thật và không tiêu native coin thật/testnet của tài khoản.",
-      source: "Session 6, slide 30 and Lab Q1",
+      source: "/references/blockchain-session-6-slides.pdf#page=30",
     },
     {
       id: "bc-s6-q62",
@@ -1560,7 +1585,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Fixture` là trạng thái chuẩn bị dùng chung cho test. Hardhat network helpers có thể snapshot state và revert về snapshot, giúp test không ảnh hưởng lẫn nhau mà không phải deploy lại từ đầu mỗi lần.",
-      source: "Session 6, slide 31",
+      source: "/references/blockchain-session-6-slides.pdf#page=31",
     },
     {
       id: "bc-s6-q63",
@@ -1585,7 +1610,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Signer` là đối tượng có khả năng ký/gửi transaction. Trên Hardhat local network, slide dùng các signer như `owner`, `alice`, `bob` từ tập tài khoản test đã được nạp sẵn tiền local.",
-      source: "Session 6, slide 31",
+      source: "/references/blockchain-session-6-slides.pdf#page=31",
     },
     {
       id: "bc-s6-q64",
@@ -1610,7 +1635,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`connect(signer)` tạo contract instance dùng signer đó cho các lời gọi cần ký. Vì vậy call sau được gửi với tư cách Alice và contract quan sát `msg.sender = alice.address`.",
-      source: "Session 6, slide 31",
+      source: "/references/blockchain-session-6-slides.pdf#page=31",
     },
     {
       id: "bc-s6-q65",
@@ -1635,7 +1660,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Chai matcher` là cú pháp assertion dùng trong test. Matcher `.to.emit(...).withArgs(...)` xác minh transaction tạo đúng event log và đúng dữ liệu arguments.",
-      source: "Session 6, slide 32",
+      source: "/references/blockchain-session-6-slides.pdf#page=32",
     },
     {
       id: "bc-s6-q66",
@@ -1660,7 +1685,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`revertedWithCustomError` kiểm tra transaction đã revert bằng đúng custom error. Có thể nối `.withArgs(...)` để kiểm tra dữ liệu error, ví dụ địa chỉ đã đăng ký.",
-      source: "Session 6, slide 32 and Lab tests",
+      source: "/references/blockchain-session-6-slides.pdf#page=32",
     },
     {
       id: "bc-s6-q67",
@@ -1685,7 +1710,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`Network helper` về time cho phép điều khiển thời gian trong môi trường local. Điều này hữu ích khi test deadline hoặc logic phụ thuộc thời gian mà không phải chờ ngoài đời.",
-      source: "Session 6, slide 32",
+      source: "/references/blockchain-session-6-slides.pdf#page=32",
     },
     {
       id: "bc-s6-q68",
@@ -1710,7 +1735,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`JSON-RPC` là giao thức mà ví/script dùng để nói chuyện với node. `npx hardhat node` dựng một blockchain local đầy đủ để thử tay hoặc kết nối frontend.",
-      source: "Session 6, slide 33",
+      source: "/references/blockchain-session-6-slides.pdf#page=33",
     },
     {
       id: "bc-s6-q69",
@@ -1735,7 +1760,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Development loop` là chu trình lặp của quá trình phát triển. Slide minh họa viết code, compile, test trên local chain, deploy lên testnet, tương tác/đọc kết quả và quay lại sửa khi cần.",
-      source: "Session 6, slide 34",
+      source: "/references/blockchain-session-6-slides.pdf#page=34",
     },
     {
       id: "bc-s6-q70",
@@ -1760,7 +1785,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`Environment variable` cho phép nạp secret mà không hard-code vào source. Lab yêu cầu dùng dedicated TEST account, không dùng mnemonic hoặc khóa đang giữ tài sản thật.",
-      source: "Session 6, slide 35 and Lab setup",
+      source: "/references/blockchain-session-6-slides.pdf#page=35",
     },
     {
       id: "bc-s6-q71",
@@ -1785,7 +1810,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`getContractFactory` chuẩn bị factory từ artifact; `deploy()` gửi transaction tạo contract; `waitForDeployment()` chờ deployment hoàn tất; `getAddress()` lấy địa chỉ contract.",
-      source: "Session 6, slide 36",
+      source: "/references/blockchain-session-6-slides.pdf#page=36",
     },
     {
       id: "bc-s6-q72",
@@ -1810,7 +1835,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`Deployment transaction` tạo contract mới và thay đổi state của blockchain, nên khác với lời đọc `eth_call`. Tài khoản test được cấp coin để trả phí trên testnet.",
-      source: "Session 6, slide 36 and Lab Q4",
+      source: "/references/blockchain-session-6-slides.pdf#page=36",
     },
     {
       id: "bc-s6-q73",
@@ -1835,7 +1860,32 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Gas payer` là tài khoản gửi transaction. Vì deploy là state-changing transaction, funded test account phải có native coin của mạng để trả gas; contract mới chưa thể tự trả cho transaction tạo ra chính nó.",
-      source: "Session 6, slide 36 and Lab Q4",
+      source: "/references/blockchain-session-6-slides.pdf#page=36",
+    },
+    {
+      id: "bc-s6-q84",
+      prompt: "Theo Session 6, lệnh nào deploy ClassRegistry lên TrustKeys, và cần làm gì ngay sau đó?",
+      options: [
+        {
+          id: "a",
+          text: "`npx hardhat deploy --network localhost`, rồi chạy lại test để lấy address",
+        },
+        {
+          id: "b",
+          text: "`npx hardhat test --network trustkeys`, rồi chép address từ explorer",
+        },
+        {
+          id: "c",
+          text: "`npx hardhat node --network trustkeys`, rồi đọc address ở cổng 8545",
+        },
+        {
+          id: "d",
+          text: "`npx hardhat run scripts/deploy.js --network trustkeys`, rồi lưu address in ra",
+        },
+      ],
+      correctOptionId: "d",
+      explanation: "Slide 36: npx hardhat run scripts/deploy.js --network trustkeys dùng tài khoản test đã nạp tiền; deploy là transaction thật; save the printed address. Worksheet Lab 6.2: sau đó đăng ký bằng REGISTRY=0x... NAME=\"...\" npx hardhat run scripts/register.js --network trustkeys. TrustKeys chưa có explorer, còn `npx hardhat node` chỉ chạy chain local.",
+      source: "/references/blockchain-session-6-slides.pdf#page=36",
     },
     {
       id: "bc-s6-q74",
@@ -1860,7 +1910,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Contract instance` là đối tượng JavaScript đại diện cho contract đã tồn tại. Ethers kết hợp ABI của `ClassRegistry` với địa chỉ cụ thể để encode call và decode kết quả.",
-      source: "Session 6, slide 37 and Lab 6.3",
+      source: "/references/blockchain-session-6-slides.pdf#page=37",
     },
     {
       id: "bc-s6-q75",
@@ -1885,7 +1935,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "`View call` đọc state nhưng không sửa state. Khi gọi theo kiểu đọc qua RPC, nó không cần được đưa vào block như transaction ghi dữ liệu.",
-      source: "Session 6, slide 37",
+      source: "/references/blockchain-session-6-slides.pdf#page=37",
     },
     {
       id: "bc-s6-q76",
@@ -1910,7 +1960,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`queryFilter` của ethers truy vấn log theo event filter. `r.filters.Registered()` tạo filter cho event Registered, sau đó kết quả có thể đọc các `args` như `who` và `name`.",
-      source: "Session 6, slide 37 and Lab Q5",
+      source: "/references/blockchain-session-6-slides.pdf#page=37",
     },
     {
       id: "bc-s6-q77",
@@ -1935,7 +1985,32 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Frontend indexing` là việc đọc event log và chuyển chúng thành dữ liệu dễ hiển thị/tìm kiếm. Vì event có field `indexed`, frontend có thể lọc log hiệu quả mà không cần contract tự đọc lại event.",
-      source: "Session 6, slide 37 and Lab Q5",
+      source: "/references/blockchain-session-6-slides.pdf#page=37",
+    },
+    {
+      id: "bc-s6-q85",
+      prompt: "TrustKeys không có public explorer. Để đọc ClassRegistry mà một bạn học đã deploy, cần gì?",
+      options: [
+        {
+          id: "a",
+          text: "Địa chỉ contract đã deploy, dùng với ABI qua `ethers.getContractAt` trong console, script hoặc Remix",
+        },
+        {
+          id: "b",
+          text: "Private key của bạn học để ký lời gọi `memberCount()` thay cho họ trên mạng",
+        },
+        {
+          id: "c",
+          text: "Tx hash lúc deploy, gửi tới RPC để tải toàn bộ storage của contract về máy",
+        },
+        {
+          id: "d",
+          text: "Bản `.env` của bạn học để Hardhat dùng chung tài khoản và network config",
+        },
+      ],
+      correctOptionId: "a",
+      explanation: "Slide 37 và worksheet Lab 6.3: TrustKeys has no public block explorer, read state via ethers. Chia sẻ address đã deploy, rồi `ethers.getContractAt(\"ClassRegistry\", addr)` trong Hardhat console, một read script hoặc Remix. Đọc view và event log không cần ký, nên không cần key hay .env của ai.",
+      source: "/references/blockchain-session-6-slides.pdf#page=37",
     },
     {
       id: "bc-s6-q78",
@@ -1960,7 +2035,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "Local Hardhat chain dùng tài khoản giả lập được fund sẵn, nên test không gửi transaction lên TrustKeys. Có thể đo `gas used` cho logic, nhưng không phát sinh khoản phí bằng coin testnet từ ví của bạn.",
-      source: "Session 6, slide 30 and Lab Q1",
+      source: "/references/blockchain-session-6-slides.pdf#page=30",
     },
     {
       id: "bc-s6-q79",
@@ -1985,7 +2060,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "d",
       explanation: "`EmptyName` và `AlreadyRegistered` là custom errors dùng để biểu diễn hai điều kiện lỗi khác nhau. Thành công phải lưu tên và emit `Registered`; `calldata` được dùng vì input name chỉ đọc.",
-      source: "Lab 6.1",
+      source: "/references/blockchain-session-6-worksheet.pdf#page=1",
     },
     {
       id: "bc-s6-q80",
@@ -2010,7 +2085,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "`onlyOwner` là modifier bảo vệ quyền gọi `deregister`. `NotOwner` mô tả lỗi quyền truy cập, còn `NotRegistered` mô tả target address không có registration hợp lệ.",
-      source: "Lab 6.1",
+      source: "/references/blockchain-session-6-worksheet.pdf#page=1",
     },
     {
       id: "bc-s6-q81",
@@ -2035,7 +2110,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "b",
       explanation: "Hai cấu trúc phục vụ hai access pattern khác nhau. Mapping cho lookup key → value trực tiếp, còn array bù cho việc mapping không có key list để duyệt.",
-      source: "Session 6, slide 15 and Lab Q3",
+      source: "/references/blockchain-session-6-slides.pdf#page=15",
     },
     {
       id: "bc-s6-q82",
@@ -2060,7 +2135,7 @@ export const session6: Chapter = {
       ],
       correctOptionId: "c",
       explanation: "Lab yêu cầu fixture với `getSigners`, kiểm tra event bằng Chai matcher, custom error khi đăng ký lần hai, access control của `deregister`, và một vòng lặp với nhiều signer. Đây là các behavior quan trọng thay vì chỉ kiểm tra deploy.",
-      source: "Lab 6.1",
+      source: "/references/blockchain-session-6-worksheet.pdf#page=2",
     },
     {
       id: "bc-s6-q83",
@@ -2085,7 +2160,32 @@ export const session6: Chapter = {
       ],
       correctOptionId: "a",
       explanation: "`Gas reporter` là công cụ đo lượng gas EVM mà các lời gọi tiêu thụ trong test. Nó hữu ích để quan sát chi phí tương đối mà không biến local test thành transaction thật trên testnet.",
-      source: "Session 6, slide 32 and Lab 6.1",
+      source: "/references/blockchain-session-6-slides.pdf#page=32",
+    },
+    {
+      id: "bc-s6-q87",
+      prompt: "Theo worksheet, bài nộp và điều kiện đạt Lab 6 gồm gì?",
+      options: [
+        {
+          id: "a",
+          text: "Đẩy cả `node_modules/` và `.env` để TA chạy lại; đạt khi deploy xong, test có thể đỏ",
+        },
+        {
+          id: "b",
+          text: "Chỉ nộp ảnh chụp Remix; đạt khi gọi được `memberCount()` trên chain local",
+        },
+        {
+          id: "c",
+          text: "Đẩy project không kèm `node_modules/` và `.env`, cùng answers.md có address và tx hash; đạt khi test xanh, đã deploy và tự đăng ký",
+        },
+        {
+          id: "d",
+          text: "Nộp private key của tài khoản test để TA kiểm tra; đạt khi số dư TKC còn dương",
+        },
+      ],
+      correctOptionId: "c",
+      explanation: "Worksheet: push the Hardhat project (without node_modules/ and .env) + answers.md (Q1 đến Q5 + deployed TrustKeys address + một deploy/register tx hash). Pass = tests green + deployed & self-registered on TrustKeys. Không bao giờ chia sẻ private key.",
+      source: "/references/blockchain-session-6-worksheet.pdf#page=3",
     },
   ],
 };

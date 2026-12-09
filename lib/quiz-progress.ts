@@ -1,6 +1,8 @@
 import type { StudyStorage } from "./storage";
 
-type ProgressQuestion = { id: string; options: readonly { id: string }[] };
+// correctOptionId is optional: callers that only need positions or completion leave it out,
+// and then the summary reports no correct or wrong counts.
+type ProgressQuestion = { id: string; options: readonly { id: string }[]; correctOptionId?: string };
 
 export function quizProgressKey(subjectId: string, chapterId: string) {
     return `ju-study-hub:quiz-progress:${subjectId}:${chapterId}`;
@@ -55,8 +57,18 @@ export function isProgressComplete(raw: string | null, questions: readonly Progr
 
 export function summarizeProgress(raw: string | null, questions: readonly ProgressQuestion[]) {
     const { answers } = restoreProgress(raw, questions);
+    let correct = 0;
+    let wrong = 0;
+    for (const question of questions) {
+        const answer = answers[question.id];
+        if (!answer?.isSubmitted || question.correctOptionId === undefined) continue;
+        if (answer.optionId === question.correctOptionId) correct += 1;
+        else wrong += 1;
+    }
     return {
         submitted: Object.values(answers).filter(answer => answer.isSubmitted).length,
+        correct,
+        wrong,
         hasAnswers: Object.keys(answers).length > 0,
         total: questions.length,
     };
