@@ -8,7 +8,7 @@ export const session4: Chapter = {
   id: "session-4",
   title: "Session 4: Bitcoin chuyên sâu và đồng thuận",
   description: "73 câu ôn tập Session 4 và Lab 4: UTXO, Bitcoin Script, SegWit và Taproot, phí và mempool, mining và difficulty, đồng thuận Nakamoto, tấn công 51%, BFT và Lightning Network.",
-  revision: 4,
+  revision: 5,
   questions: [
     {
       id: "bc-session4-q001",
@@ -282,7 +282,7 @@ export const session4: Chapter = {
         },
       ],
       correctOptionId: "b",
-      explanation: "Tiền thừa = 0,8 − 0,5 − 0,0001 = 0,2999 BTC. Hai output trả Bob và Alice cộng lại bằng đầu vào trừ phí.",
+      explanation: "Tiền thừa: $0{,}8 - 0{,}5 - 0{,}0001 = 0{,}2999$ BTC. Hai output trả Bob và Alice cộng lại bằng đầu vào trừ phí.",
       source: "/references/session-4-slides.pdf#page=19",
     },
     {
@@ -466,23 +466,23 @@ export const session4: Chapter = {
       options: [
         {
           id: "a",
-          text: "baseSize + witnessSize",
+          text: "$\\text{baseSize} + \\text{witnessSize}$",
         },
         {
           id: "b",
-          text: "baseSize × 4 + witnessSize",
+          text: "$\\text{baseSize} \\times 4 + \\text{witnessSize}$",
         },
         {
           id: "c",
-          text: "baseSize × witnessSize",
+          text: "$\\text{baseSize} \\times \\text{witnessSize}$",
         },
         {
           id: "d",
-          text: "baseSize / 4",
+          text: "$\\text{baseSize} / 4$",
         },
       ],
       correctOptionId: "b",
-      explanation: "Mỗi byte phần cơ sở tính 4 đơn vị trọng lượng, mỗi byte witness tính 1. witnessSize ở đây là phần dữ liệu thêm ngoài baseSize.",
+      explanation: "Mỗi byte phần cơ sở tính 4 đơn vị trọng lượng, mỗi byte witness tính 1. $\\text{witnessSize}$ ở đây là phần dữ liệu thêm ngoài baseSize.",
       source: "/references/session-4-slides.pdf#page=13",
     },
     {
@@ -607,7 +607,7 @@ export const session4: Chapter = {
         },
       ],
       correctOptionId: "b",
-      explanation: "141 × 10 = 1.410 satoshi. Đây là phép nhân kích thước ảo với mức phí, không phải phần trăm số BTC chuyển đi.",
+      explanation: "$141 \\times 10 = 1.410$ satoshi. Đây là phép nhân kích thước ảo với mức phí, không phải phần trăm số BTC chuyển đi.",
       source: "/references/session-4-slides.pdf#page=16",
     },
     {
@@ -757,7 +757,7 @@ export const session4: Chapter = {
         },
       ],
       correctOptionId: "d",
-      explanation: "749 / 4 = 187,25, làm tròn lên thành 188 vB. 187 vB là kết quả cắt phần lẻ và không đúng quy tắc đã nêu.",
+      explanation: "$749 / 4 = 187{,}25$, làm tròn lên thành $\\lceil 187{,}25 \\rceil = 188$ vB. 187 vB là kết quả cắt phần lẻ và không đúng quy tắc đã nêu.",
       source: "/references/session-4-worksheet.pdf#page=2",
     },
     {
@@ -782,7 +782,7 @@ export const session4: Chapter = {
         },
       ],
       correctOptionId: "c",
-      explanation: "187 × 3.600.000 = 673.200.000 satoshi = 6,732 BTC. Làm tròn đến hai chữ số thập phân được khoảng 6,73 BTC.",
+      explanation: "$187 \\times 3.600.000 = 673.200.000$ satoshi $= 6{,}732$ BTC. Làm tròn đến hai chữ số thập phân được khoảng 6,73 BTC.",
       source: "/references/session-4-worksheet.pdf#page=2",
     },
     {
@@ -816,23 +816,23 @@ export const session4: Chapter = {
       options: [
         {
           id: "a",
-          text: "hash > target",
+          text: "$\\text{hash} > \\text{target}$",
         },
         {
           id: "b",
-          text: "dSHA256(header) < target",
+          text: "$\\text{dSHA256}(\\text{header}) < \\text{target}$",
         },
         {
           id: "c",
-          text: "nonce = target",
+          text: "$\\text{nonce} = \\text{target}$",
         },
         {
           id: "d",
-          text: "SHA256(header) < target, chỉ băm một lần",
+          text: "$\\text{SHA256}(\\text{header}) < \\text{target}$, chỉ băm một lần",
         },
       ],
       correctOptionId: "b",
-      explanation: "Slide 21 và lab viết dSHA256(header) < target: băm SHA-256 hai lần rồi so với target. Chính xác theo Bitcoin Core, hash được chấp nhận khi nhỏ hơn hoặc bằng target (≤).",
+      explanation: "Slide 21 và lab viết $\\text{dSHA256}(\\text{header}) < \\text{target}$: băm SHA-256 hai lần rồi so với target. Chính xác theo Bitcoin Core, hash được chấp nhận khi nhỏ hơn hoặc bằng target ($\\le$).",
       source: "/references/session-4-slides.pdf#page=21",
     },
     {
@@ -903,11 +903,11 @@ export const session4: Chapter = {
         },
         {
           id: "d",
-          text: "Target giảm còn 1/4 do bị kẹp ×4",
+          text: "Target giảm còn $1/4$ do bị kẹp $\\times 4$",
         },
       ],
       correctOptionId: "c",
-      explanation: "Tỉ số thời gian là 1/2 nên target mới xấp xỉ một nửa target cũ. Ngưỡng thấp hơn làm xác suất tìm block mỗi lần thử giảm.",
+      explanation: "Tỉ số thời gian là $\\frac{\\text{actual}}{\\text{expected}} = \\frac{1}{2}$ nên $\\text{new\\_target} = \\text{old\\_target} \\times \\frac{\\text{actual}}{\\text{expected}} \\approx \\frac{1}{2} \\times \\text{old\\_target}$, tức target mới xấp xỉ một nửa target cũ. Ngưỡng thấp hơn làm xác suất tìm block mỗi lần thử giảm.",
       source: "/references/session-4-slides.pdf#page=22",
     },
     {
@@ -966,19 +966,19 @@ export const session4: Chapter = {
       options: [
         {
           id: "a",
-          text: "50 → 40 → 30 → 20 → 10",
+          text: "$50 \\to 40 \\to 30 \\to 20 \\to 10$",
         },
         {
           id: "b",
-          text: "50 → 25 → 12.5 → 6.25 → 3.125",
+          text: "$50 \\to 25 \\to 12.5 \\to 6.25 \\to 3.125$",
         },
         {
           id: "c",
-          text: "100 → 50 → 25 → 12.5 → 6.25",
+          text: "$100 \\to 50 \\to 25 \\to 12.5 \\to 6.25$",
         },
         {
           id: "d",
-          text: "50 → 25 → 12.5 → 6.25 → 3.0",
+          text: "$50 \\to 25 \\to 12.5 \\to 6.25 \\to 3.0$",
         },
       ],
       correctOptionId: "b",
@@ -1178,7 +1178,7 @@ export const session4: Chapter = {
         },
         {
           id: "d",
-          text: "Finality khi hơn 2/3 miner ký xác nhận",
+          text: "Finality khi hơn $2/3$ miner ký xác nhận",
         },
       ],
       correctOptionId: "a",
@@ -1187,27 +1187,27 @@ export const session4: Chapter = {
     },
     {
       id: "bc-session4-q114",
-      prompt: "Trực giác trong slide cho attacker với q < 50%, honest fraction p, kém z block là gì?",
+      prompt: "Trực giác trong slide cho attacker với $q < 50\\%$, honest fraction $p$, kém $z$ block là gì?",
       options: [
         {
           id: "a",
-          text: "(p/q)^z",
+          text: "$\\left(\\frac{p}{q}\\right)^{z}$",
         },
         {
           id: "b",
-          text: "(q/p)^z",
+          text: "$\\left(\\frac{q}{p}\\right)^{z}$",
         },
         {
           id: "c",
-          text: "q^z",
+          text: "$q^{z}$",
         },
         {
           id: "d",
-          text: "1 − (q/p)^z",
+          text: "$1 - \\left(\\frac{q}{p}\\right)^{z}$",
         },
       ],
       correctOptionId: "b",
-      explanation: "Với q < p và đang kém đúng z block, xác suất cuối cùng đuổi kịp trong mô hình là (q/p)^z. Đây không phải toàn bộ công thức rủi ro sau z xác nhận.",
+      explanation: "Với $q < p$ và đang kém đúng $z$ block, xác suất cuối cùng đuổi kịp trong mô hình là $\\left(\\frac{q}{p}\\right)^{z}$. Đây không phải toàn bộ công thức rủi ro sau $z$ xác nhận.",
       source: "/references/session-4-slides.pdf#page=28",
     },
     {
@@ -1391,23 +1391,23 @@ export const session4: Chapter = {
       options: [
         {
           id: "a",
-          text: "n = f",
+          text: "$n = f$",
         },
         {
           id: "b",
-          text: "n ≥ 2f",
+          text: "$n \\ge 2f$",
         },
         {
           id: "c",
-          text: "n ≥ 3f + 1",
+          text: "$n \\ge 3f + 1$",
         },
         {
           id: "d",
-          text: "n ≥ f²",
+          text: "$n \\ge f^{2}$",
         },
       ],
       correctOptionId: "c",
-      explanation: "Trong mô hình PBFT, cần ít nhất 3f + 1 thành viên để chịu tối đa f lỗi Byzantine. Lỗi Byzantine là thành viên có thể gửi thông tin sai hoặc mâu thuẫn.",
+      explanation: "Trong mô hình PBFT, cần ít nhất $3f + 1$ thành viên để chịu tối đa $f$ lỗi Byzantine. Lỗi Byzantine là thành viên có thể gửi thông tin sai hoặc mâu thuẫn.",
       source: "/references/session-4-slides.pdf#page=33",
     },
     {
@@ -1416,23 +1416,23 @@ export const session4: Chapter = {
       options: [
         {
           id: "a",
-          text: "O(1)",
+          text: "$O(1)$",
         },
         {
           id: "b",
-          text: "O(log n)",
+          text: "$O(\\log n)$",
         },
         {
           id: "c",
-          text: "O(n)",
+          text: "$O(n)$",
         },
         {
           id: "d",
-          text: "O(n²)",
+          text: "$O(n^{2})$",
         },
       ],
       correctOptionId: "d",
-      explanation: "Các vòng trao đổi giữa nhiều cặp thành viên làm lượng thông điệp tăng gần theo n². Vì thế tăng số người bỏ phiếu làm chi phí truyền tin tăng nhanh.",
+      explanation: "Các vòng trao đổi giữa nhiều cặp thành viên làm lượng thông điệp tăng gần theo $n^{2}$. Vì thế tăng số người bỏ phiếu làm chi phí truyền tin tăng nhanh.",
       source: "/references/session-4-slides.pdf#page=33",
     },
     {
@@ -1462,7 +1462,7 @@ export const session4: Chapter = {
     },
     {
       id: "bc-session4-q138",
-      prompt: "Nếu hơn 1/3 validator BFT không thể tham gia thì hệ thống thường làm gì để bảo vệ safety?",
+      prompt: "Nếu hơn $1/3$ validator BFT không thể tham gia thì hệ thống thường làm gì để bảo vệ safety?",
       options: [
         {
           id: "a",
@@ -1474,7 +1474,7 @@ export const session4: Chapter = {
         },
         {
           id: "c",
-          text: "Hạ ngưỡng chốt xuống hơn 1/2 để chạy tiếp",
+          text: "Hạ ngưỡng chốt xuống hơn $1/2$ để chạy tiếp",
         },
         {
           id: "d",
@@ -1482,16 +1482,16 @@ export const session4: Chapter = {
         },
       ],
       correctOptionId: "a",
-      explanation: "Khi hơn 1/3 quyền biểu quyết vắng mặt, hệ thống không đủ phiếu để chốt mới. Đếm validator chỉ tương đương đếm phiếu khi các thành viên có trọng số như nhau.",
+      explanation: "Khi hơn $1/3$ quyền biểu quyết vắng mặt, hệ thống không đủ phiếu để chốt mới. Đếm validator chỉ tương đương đếm phiếu khi các thành viên có trọng số như nhau.",
       source: "/references/session-4-slides.pdf#page=34",
     },
     {
       id: "bc-session4-q139",
-      prompt: "Nếu hơn 1/3 Bitcoin hashrate biến mất nhưng phần còn lại vẫn hoạt động thì điều gì thường xảy ra trước retarget?",
+      prompt: "Nếu hơn $1/3$ Bitcoin hashrate biến mất nhưng phần còn lại vẫn hoạt động thì điều gì thường xảy ra trước retarget?",
       options: [
         {
           id: "a",
-          text: "Chain dừng tới khi đủ 2/3 hashrate quay lại",
+          text: "Chain dừng tới khi đủ $2/3$ hashrate quay lại",
         },
         {
           id: "b",
@@ -1682,7 +1682,7 @@ export const session4: Chapter = {
         },
       ],
       correctOptionId: "b",
-      explanation: "840.000 = 4 × 210.000, là mốc halving thứ tư. Trợ cấp từ block này là 3,125 BTC; coinbase có thể nhận thêm phí.",
+      explanation: "$840.000 = 4 \\times 210.000$, là mốc halving thứ tư. Trợ cấp từ block này là 3,125 BTC; coinbase có thể nhận thêm phí.",
       source: "/references/session-4-worksheet.pdf#page=1",
     },
     {
@@ -1691,7 +1691,7 @@ export const session4: Chapter = {
       options: [
         {
           id: "a",
-          text: "Double SHA-256 header thô 80 byte, đảo byte so với block id, giải bits ra target rồi kiểm hash < target",
+          text: "Double SHA-256 header thô 80 byte, đảo byte so với block id, giải bits ra target rồi kiểm $\\text{hash} < \\text{target}$",
         },
         {
           id: "b",
@@ -1699,36 +1699,36 @@ export const session4: Chapter = {
         },
         {
           id: "c",
-          text: "Lấy nonce trong header so với bits, nếu nonce < target thì block hợp lệ và in CHECK OK",
+          text: "Lấy nonce trong header so với bits, nếu $\\text{nonce} < \\text{target}$ thì block hợp lệ và in CHECK OK",
         },
         {
           id: "d",
-          text: "Giải bits ra target, tính Keccak-256 của header 80 byte rồi kiểm digest > target",
+          text: "Giải bits ra target, tính Keccak-256 của header 80 byte rồi kiểm $\\text{digest} > \\text{target}$",
         },
       ],
       correctOptionId: "a",
-      explanation: "Worksheet Task 4.1: script băm lại header thô 80 byte bằng double SHA-256 (hiển thị đảo byte) và so với block id; bits = 0xEEMMMMMM giải thành target = MMMMMM × 256^(EE−3); block hợp lệ khi dSHA256(header) < target.",
+      explanation: "Worksheet Task 4.1: script băm lại header thô 80 byte bằng double SHA-256 (hiển thị đảo byte) và so với block id; $\\text{bits} = \\texttt{0xEEMMMMMM}$ giải thành $\\text{target} = \\text{MMMMMM} \\times 256^{\\text{EE} - 3}$; block hợp lệ khi $\\text{dSHA256}(\\text{header}) < \\text{target}$.",
       source: "/references/session-4-worksheet.pdf#page=1",
     },
     {
       id: "bc-session4-q156",
-      prompt: "Nếu bits = 0xEEMMMMMM, công thức giải mã target trong worksheet là gì?",
+      prompt: "Nếu $\\text{bits} = \\texttt{0xEEMMMMMM}$, công thức giải mã target trong worksheet là gì?",
       options: [
         {
           id: "a",
-          text: "target = EE × MMMMMM",
+          text: "$\\text{target} = \\text{EE} \\times \\text{MMMMMM}$",
         },
         {
           id: "b",
-          text: "target = 2^EE + MMMMMM",
+          text: "$\\text{target} = 2^{\\text{EE}} + \\text{MMMMMM}$",
         },
         {
           id: "c",
-          text: "target = MMMMMM / 256^EE",
+          text: "$\\text{target} = \\text{MMMMMM} / 256^{\\text{EE}}$",
         },
         {
           id: "d",
-          text: "target = MMMMMM × 256^(EE−3)",
+          text: "$\\text{target} = \\text{MMMMMM} \\times 256^{\\text{EE} - 3}$",
         },
       ],
       correctOptionId: "d",
@@ -1741,19 +1741,19 @@ export const session4: Chapter = {
       options: [
         {
           id: "a",
-          text: "sum(inputs) − sum(outputs)",
+          text: "$\\sum \\text{inputs} - \\sum \\text{outputs}$",
         },
         {
           id: "b",
-          text: "sum(outputs) − sum(inputs)",
+          text: "$\\sum \\text{outputs} - \\sum \\text{inputs}$",
         },
         {
           id: "c",
-          text: "sum(inputs) − sum(outputs) − subsidy",
+          text: "$\\sum \\text{inputs} - \\sum \\text{outputs} - \\text{subsidy}$",
         },
         {
           id: "d",
-          text: "weight × fee rate của block trước",
+          text: "$\\text{weight} \\times \\text{fee rate}$ của block trước",
         },
       ],
       correctOptionId: "a",
@@ -1782,7 +1782,7 @@ export const session4: Chapter = {
         },
       ],
       correctOptionId: "d",
-      explanation: "Chênh lệch là 4.075.061.499 − 312.500.000 = 3.762.561.499 satoshi. Theo dữ liệu đề, đây là phí miner thu thêm ngoài trợ cấp.",
+      explanation: "Chênh lệch là $4.075.061.499 - 312.500.000 = 3.762.561.499$ satoshi. Theo dữ liệu đề, đây là phí miner thu thêm ngoài trợ cấp.",
       source: "/references/session-4-worksheet.pdf#page=2",
     },
     {

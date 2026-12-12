@@ -1025,3 +1025,9 @@
 - `lib/quiz-progress.ts`: `summarizeProgress` trả thêm `correct` và `wrong` khi câu có `correctOptionId`; không đổi khóa hay schema lưu tiến độ.
 - `components/LevelProgress.tsx` và `LevelSelect.module.css`: thanh tiến độ có phần đúng (màu accent cũ) và phần sai (đỏ `#e0566f`); dòng trạng thái thêm "x đúng · y sai", `aria-valuetext` cũng có số đúng và sai. Trang `/subjects/[subjectId]` truyền thêm `correctOptionId` cho mỗi câu.
 - Thêm test chia đúng và sai trong `tests/quiz-progress.test.mjs`. `npm test` 208/208, TypeScript, ESLint, `git diff --check` đạt; xem trên browser với tiến độ có sẵn ở `/subjects/blockchain`.
+
+## 12/12/2026: Blockchain Session 4 hiển thị công thức bằng LaTeX
+
+- `data/blockchain/session-4.ts`: chuyển công thức trong câu hỏi, đáp án và giải thích sang `$...$` (weight, phí và vsize, điều kiện PoW, retarget `new_target = old_target × actual/expected`, chuỗi subsidy, `(q/p)^z`, `n ≥ 3f + 1`, `O(n²)`, giải mã `bits` ra target, công thức fee, các ngưỡng 1/3 và 2/3). Không đổi ID, thứ tự hay đáp án đúng; revision 4 lên 5 (baseline trong `tests/quiz-data.test.mjs`).
+- Không sửa component: `MathText` đã render KaTeX cho câu hỏi, đáp án và giải thích ở quiz, Review, bookmark và Thi thử.
+- 70 công thức parse được bằng KaTeX ở chế độ strict, không có dấu `$` mở hoặc đóng sai. `npm test` 208/208, TypeScript, ESLint, `git diff --check` đạt; xem trên browser câu 36 và 56 không có lỗi render.
