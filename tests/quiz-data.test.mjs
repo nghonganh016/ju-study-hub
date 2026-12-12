@@ -34,7 +34,7 @@ const expected = {
     'blockchain/session-1': [46, 1, 'b49a0ca736ff593806482b605162c73887bdef5dcb6de34c47caa9aed03f0ff0'],
     'blockchain/session-2': [61, 1, 'bfba8fdbab283017f6610eac588cf57ade11babcae75e9adf825bbd3bb939f46'],
     'blockchain/session-3': [88, 5, 'aa1a5d7dc525cabff01066891d5bf2e2b0e6030a9dbe6947040410a62c1d3520'],
-    'blockchain/session-4': [73, 4, '0794767c5eb3728ee372824fb6a61af2a49e843552a0b3a05db22586ccf9a31f'],
+    'blockchain/session-4': [73, 5, '0794767c5eb3728ee372824fb6a61af2a49e843552a0b3a05db22586ccf9a31f'],
     'blockchain/session-5': [72, 3, '90118ff0e1dad4fe08f277573cc6e5848f3e935b20fa888f54d9984318948564'],
     'blockchain/session-6': [87, 1, 'de7f534c90e70e24f279730a5a514416606389246918feff27f14878026a8004'],
     'blockchain/session-7': [71, 1, '1f19dba2085d2867d514ef5274aaeea16ae2739c6327f081fa4108b53fb0ac43'],
