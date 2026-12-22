@@ -1031,3 +1031,12 @@
 - `data/blockchain/session-4.ts`: chuyển công thức trong câu hỏi, đáp án và giải thích sang `$...$` (weight, phí và vsize, điều kiện PoW, retarget `new_target = old_target × actual/expected`, chuỗi subsidy, `(q/p)^z`, `n ≥ 3f + 1`, `O(n²)`, giải mã `bits` ra target, công thức fee, các ngưỡng 1/3 và 2/3). Không đổi ID, thứ tự hay đáp án đúng; revision 4 lên 5 (baseline trong `tests/quiz-data.test.mjs`).
 - Không sửa component: `MathText` đã render KaTeX cho câu hỏi, đáp án và giải thích ở quiz, Review, bookmark và Thi thử.
 - 70 công thức parse được bằng KaTeX ở chế độ strict, không có dấu `$` mở hoặc đóng sai. `npm test` 208/208, TypeScript, ESLint, `git diff --check` đạt; xem trên browser câu 36 và 56 không có lỗi render.
+
+## 22/12/2026: Allowlist email cho đăng nhập (D11, bước 1a)
+
+- Quyết định D11 (Ju duyệt 22/12/2026): chỉ email trong `public.allowed_emails` mới có tài khoản và dữ liệu cloud; chế độ khách giữ nguyên. Ghi ở `docs/supabase/decisions.md` và `docs/supabase/auth-setup.md` (cách thêm, gỡ email; lưu ý bật hook khi lên cloud).
+- Migration `supabase/migrations/20261222120000_email_allowlist.sql`: bảng `allowed_emails` (email viết thường, client không truy cập được), hook `studyhub_before_user_created` từ chối tạo user ngoài danh sách (HTTP 403), hàm `studyhub_is_allowed()` đọc email trong JWT, và policy RLS `restrictive` trên `quiz_progress` (cả vai trò RPC), `bookmarks`, `mistakes`, `review_rounds`. `supabase/config.toml` bật `[auth.hook.before_user_created]`.
+- Script `supabase/verification/stage4-allowlist.mjs`: 9 PASS, 0 FAIL, 2 INFO trên Supabase local (chạy trong container của Claude với Google client giả). Ghi nhận: hook không áp dụng cho admin API dùng service role, và người bị gỡ vẫn đăng nhập được; RLS chặn dữ liệu của họ ngay, dữ liệu được giữ và hiện lại khi thêm lại email.
+- `stage3c-cas-rpc.mjs` cập nhật để thêm user thử vào danh sách và đưa email vào claims; C03c chấp nhận thêm `studyhub_is_allowed` (chỉ đọc). Kết quả vẫn 25 PASS, 1 LIMIT, 1 N/A.
+- Lần đầu chạy `supabase db reset` thật (trên stack trong container, không phải máy Ju): ba migration áp sạch từ đầu, hai script kiểm chứng đạt sau reset.
+- Chưa kiểm chứng: đăng nhập Google thật đi qua hook (chỉ thử đăng ký email, tài liệu Supabase cho thấy hook chạy với mọi provider), stack trên máy Windows của Ju, cloud.
