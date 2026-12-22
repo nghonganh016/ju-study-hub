@@ -21,6 +21,7 @@ Cập nhật: 20/11/2026. Tài liệu này là checklist để Ju tạo Google O
 | 4A | Cấu hình và tài liệu (tài liệu này) | **Xong 20/11/2026**: Ju đã tạo OAuth client và bật Google trên local; phía Supabase đã được kiểm tra (xem cuối tài liệu) |
 | 4B | Hàm thuần: kiểu danh tính, tiền tố khóa, adapter tách theo danh tính, kèm test | **Xong 20/11/2026** (`lib/identity.ts`, `lib/scoped-storage.ts`, 10 test); chưa nối vào ứng dụng. Chi tiết và việc còn lại cho 4C ở [storage-architecture.md](../storage-architecture.md) |
 | 4C | Nối adapter vào cổng khởi động, sửa 4 chỗ nghe `storage`, tải lại khi đổi danh tính | **Xong 20/11/2026**: `localStudyStorage` đi qua danh tính, cổng xác định danh tính trước khi mount, 4 listener theo danh tính, tải lại khi đổi. Chưa có đăng nhập thật (4D). Chi tiết ở [storage-architecture.md](../storage-architecture.md) |
+| Allowlist | Bảng `public.allowed_emails`, hook chặn tạo user, RLS chặn dữ liệu (D11) | **Xong trên local 22/12/2026**, xem mục "Danh sách email được phép" |
 | 4D | Thêm SDK, trạng thái đăng nhập, nút Google, đăng xuất, trang callback | Chưa làm |
 | 4E | Nghiệm thu: đổi tài khoản, reload, storage bị chặn, hồi quy | Chưa làm |
 
@@ -66,6 +67,24 @@ Cập nhật: 20/11/2026. Tài liệu này là checklist để Ju tạo Google O
 
    Kết quả đúng: `enabled=true`, hai số lớn hơn 1 (độ dài Client ID và Secret kèm ký tự xuống dòng; `0` nghĩa là chưa có giá trị), và `allow=` chứa hai URL `.../auth/callback`. Lệnh chỉ in độ dài, không in giá trị.
 7. **Nếu số là `0`:** CLI chưa đọc được `supabase/.env`. Ngày 20/11/2026 trên máy của Ju, CLI **đã đọc** `supabase/.env` (kết quả 73 và 36), nên bước này chỉ là phương án dự phòng. Tài liệu Supabase mô tả `.env` ở thư mục gốc dự án; nếu cần, chép file ra đó (`Copy-Item supabase\.env .env`), khởi động lại stack và kiểm tra lại. File `.env` đã bị Git bỏ qua ở cả hai nơi.
+
+## Danh sách email được phép (D11)
+
+Chỉ email có trong `public.allowed_emails` mới tạo được tài khoản và đọc ghi dữ liệu cloud. Người chưa đăng nhập vẫn dùng chế độ khách như cũ. Migration: `supabase/migrations/20261222120000_email_allowlist.sql`; hook bật trong `supabase/config.toml` ở mục `[auth.hook.before_user_created]`.
+
+Sau khi kéo migration này về máy, chạy `npx supabase migration up --local`, rồi `npx supabase stop` và `npx supabase start` để container Auth đọc cấu hình hook. Nếu chưa thêm email của Ju vào danh sách, đăng nhập Google lần đầu sẽ bị từ chối.
+
+Thêm, xem và gỡ email (SQL editor của Dashboard, hoặc `docker exec -i supabase_db_ju-study-hub psql -U postgres -d postgres` ở local). Email phải viết thường, không có khoảng trắng; bảng từ chối giá trị sai định dạng.
+
+```sql
+insert into public.allowed_emails (email, note) values ('ban.cua.ju@gmail.com', 'bạn cùng lớp');
+select email, note, created_at from public.allowed_emails order by created_at;
+delete from public.allowed_emails where email = 'ban.cua.ju@gmail.com';
+```
+
+Gỡ một email có hiệu lực ngay: người đó vẫn đăng nhập được (hook chỉ chặn tạo tài khoản mới) nhưng không đọc ghi được dữ liệu cloud. Dữ liệu cũ vẫn được giữ và hiện lại nếu thêm email trở lại. Kiểm chứng: `node supabase/verification/stage4-allowlist.mjs` (cần stack local; tự tạo và xóa user thử).
+
+**Khi lên cloud:** migration tạo hàm hook nhưng không tự bật hook trên project cloud. Phải bật ở Dashboard (Authentication, Hooks, "Before User Created", chọn hàm Postgres `public.studyhub_before_user_created`) rồi thử lại một email ngoài danh sách. Tên menu có thể khác tùy giao diện Dashboard hiện hành.
 
 ## Biến môi trường cho ứng dụng (chưa cần ở 4A)
 

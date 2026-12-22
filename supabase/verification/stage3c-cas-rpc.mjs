@@ -86,17 +86,24 @@ const counts = () => sql(`select (select count(*) from auth.users) || '|' || (se
     || '|' || (select count(*) from public.bookmarks) || '|' || (select count(*) from public.mistakes)
     || '|' || (select count(*) from public.review_rounds);`);
 
+// Since the email allowlist migration (D11), only listed emails can sign up and RLS
+// checks the JWT email claim, so each temporary user is listed first and SQL sessions
+// carry the email in their claims. Entries are removed in the cleanup below.
+const emailOf = new Map();
+const claims = (uid) => JSON.stringify({ sub: uid, role: "authenticated", email: emailOf.get(uid) });
 async function signUp(label) {
     const email = `stage3c-${label}-${randomBytes(4).toString("hex")}@example.com`;
+    sql(`insert into public.allowed_emails (email, note) values ('${email}', 'stage3c ${RUN}');`);
     const password = randomBytes(18).toString("base64url");
     const response = await http("/auth/v1/signup", { method: "POST", payload: { email, password } });
     if (!response.body?.access_token) throw new Error(`Auth sign-up failed (HTTP ${response.status})`);
+    emailOf.set(response.body.user.id, email);
     return { id: response.body.user.id, token: response.body.access_token };
 }
 
 // A session that holds the row lock: runs one RPC call, sleeps, then commits.
 const lockSession = (uid, chapter, expected, operation, question, hold, fn = "cas_quiz_progress") => `begin;
-select set_config('request.jwt.claims', '{"sub":"${uid}","role":"authenticated"}', true) is not null;
+select set_config('request.jwt.claims', '${claims(uid)}', true) is not null;
 set local role authenticated;
 select 'RESULT:' || (r->>'status') || ':' || coalesce(r->>'revision', '') from
   (select public.${fn}('${SUBJECT}', '${chapter}', ${expected}, '${operation}', 'save', '${question}', '{}'::jsonb) as r) s;
@@ -364,9 +371,11 @@ try {
         const definers = sqlJson(`select coalesce(json_agg(p.proname order by p.proname), '[]'::json) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'public' and p.prosecdef and has_function_privilege('authenticated', p.oid, 'EXECUTE');`);
         const callable = writing.filter((f) => f.authExec || f.anonExec).map((f) => f.fn);
-        record("C03c", "the only function that mentions quiz_progress and is callable by clients is cas_quiz_progress; it is the only client-callable SECURITY DEFINER in public",
-            verdict(callable.join() === "cas_quiz_progress" && definers.join() === "cas_quiz_progress"),
-            `functions mentioning the table: ${writing.map((f) => f.fn).join(" ")}`);
+        // studyhub_is_allowed (allowlist migration, D11) is a read-only SECURITY DEFINER that
+        // only reads public.allowed_emails for the caller's own JWT; it never mentions quiz_progress.
+        record("C03c", "the only function that mentions quiz_progress and is callable by clients is cas_quiz_progress; the only other client-callable SECURITY DEFINER in public is the read-only allowlist check",
+            verdict(callable.join() === "cas_quiz_progress" && definers.join() === "cas_quiz_progress,studyhub_is_allowed"),
+            `functions mentioning the table: ${writing.map((f) => f.fn).join(" ")}; client-callable definers: ${definers.join(" ")}`);
         const attrs = sqlJson(`select json_build_object('login', rolcanlogin, 'inherit', rolinherit, 'bypass', rolbypassrls, 'super', rolsuper,
             'canCreate', has_schema_privilege('studyhub_quiz_rpc', 'public', 'CREATE'),
             'owner', (select pg_get_userbyid(proowner) from pg_proc where proname = 'cas_quiz_progress'),
@@ -384,7 +393,7 @@ try {
         const ch = chap("c04");
         await rpc(A.token, body(ch, 0, op(), "save", "q0", {}));
         const out = await session(`begin;
-select set_config('request.jwt.claims', '{"sub":"${A.id}","role":"authenticated"}', true) is not null;
+select set_config('request.jwt.claims', '${claims(A.id)}', true) is not null;
 set local role authenticated;
 select 'RESULT:' || (r->>'status') || ':' || (r->>'revision') from (select public.cas_quiz_progress('${SUBJECT}', '${ch}', 1, '${op()}', 'save', 'q1', '{}'::jsonb) as r) s;
 rollback;`);
@@ -466,6 +475,7 @@ rollback;`, FRESH_DB).split("\n").filter((l) => l.startsWith("RESULT:")).map((l)
     }
     const left = sql(`select count(*) from public.quiz_progress where subject_id = '${SUBJECT}';`);
     if (left !== "0") sql(`delete from public.quiz_progress where subject_id = '${SUBJECT}';`);
+    sql(`delete from public.allowed_emails where note = 'stage3c ${RUN}';`);
     if (createdUsers.length) sql(`delete from auth.users where id in (${createdUsers.map((id) => `'${id}'`).join(",")});`);
     const finalCounts = counts();
     record("CLN", "fixtures removed: row counts are back to the starting values, scratch database dropped",

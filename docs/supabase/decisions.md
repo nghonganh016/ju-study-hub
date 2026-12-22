@@ -1,6 +1,6 @@
 # Quyết định kiến trúc Supabase
 
-Ngày ghi nhận: 20/10/2026. **Nguồn chính thức của các quyết định D1–D10 Ju đã phê duyệt trong Task 5.** Đây là chính sách thiết kế, chưa phải chức năng đã triển khai. [data-model.md](data-model.md) mô tả dữ liệu và migration; [implementation-plan.md](implementation-plan.md) giao việc theo stage. `schema-draft.sql` vẫn là bản nháp bốn bảng trước các quyết định này.
+Ngày ghi nhận: 20/10/2026. **Nguồn chính thức của các quyết định D1–D10 Ju đã phê duyệt trong Task 5, và D11 (allowlist email, 22/12/2026).** Đây là chính sách thiết kế, chưa phải chức năng đã triển khai. [data-model.md](data-model.md) mô tả dữ liệu và migration; [implementation-plan.md](implementation-plan.md) giao việc theo stage. `schema-draft.sql` vẫn là bản nháp bốn bảng trước các quyết định này.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -13,7 +13,7 @@ Nhãn dùng trong bộ tài liệu:
 - **Deferred:** chủ động để sau phạm vi phát hành đang xét.
 - **Validation required:** giả định/hành vi cần chứng minh bằng test hoặc Supabase runtime.
 
-## 2. Quyết định D1–D10, lý do và đánh đổi
+## 2. Quyết định D1–D11, lý do và đánh đổi
 
 | ID và trạng thái | Quyết định đã duyệt | Lý do, đánh đổi và hệ quả kỹ thuật | Stage chịu trách nhiệm |
 | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ Nhãn dùng trong bộ tài liệu:
 | **D8 · Approved** | Ưu tiên RPC để cưỡng chế CAS tại database cho mutation cần chống lost update. Stage 3 phải thiết kế/test **một RPC mẫu**, gồm hai client cùng user và expected revision thiếu/sai. Xem xét thu hồi direct `UPDATE` của bảng được RPC bảo vệ. Không triển khai hàng loạt RPC trước khi mẫu đạt. Application-level CAS còn dùng phải ghi rõ giới hạn. RLS owner không thay CAS. | Direct `UPDATE` trong SQL draft có thể bỏ revision filter. RPC cho phép kiểm tra revision trong transaction, nhưng thêm API/permission cần thử thật; chỉ gọi “database-enforced” sau khi loại đường ghi vòng qua RPC. | 2–3; quyết định áp rộng tại 7–9, 10–13. |
 | **D9 · Approved** | Import result exam local như lịch sử tự luyện, giữ điểm đã hiển thị, gắn nguồn `local legacy`. Không âm thầm chấm lại, không coi là thành tích đã xác minh. Dữ liệu hỏng/không nhất quán: báo, giữ raw, không nhập thành result hợp lệ. | Tôn trọng lịch sử người dùng thấy. Đánh đổi: điểm local có thể đã bị sửa; validation chỉ xác nhận tính nhất quán, không chứng minh trung thực. | 1, 5, 12, 14. |
 | **D10 · Approved** | Submit exam và áp dụng mistake refs cần transaction/idempotency phía database. Retry không tạo side effect trùng và không hồi sinh mistake đã được giải đúng trong Review sau lần submit. Test duplicate/lost response/concurrent submit/crash. `mistakesApplied` local không xác nhận cloud. | Local hiện lưu submitted rồi ghi mistakes riêng, có cửa sổ mất dữ liệu. Đánh đổi: cần mutation nhiều bảng và quy tắc thứ tự operation; không đủ nếu chỉ thêm một boolean cloud. | 8, 12–13, 14. |
+| **D11 · Approved (22/12/2026)** | Chỉ email trong danh sách cho phép (`public.allowed_emails`) mới có tài khoản và dữ liệu cloud. Hai lớp: hook Auth `before_user_created` từ chối tạo user ngoài danh sách; policy RLS dạng `restrictive` trên bốn bảng core (và vai trò RPC của `quiz_progress`) chặn đọc ghi khi email trong JWT không còn trong danh sách. Chế độ khách giữ nguyên: ai cũng làm quiz được, chỉ lưu trên máy (Ju chọn ngày 22/12/2026). Danh sách chỉ sửa bằng SQL, client không đọc được. | Mục đích là bảo vệ hạn mức Supabase free và dữ liệu, **không** chống DDoS (trang tĩnh trên CDN; Vercel tự chặn DDoS ở mọi gói) và **không** giữ bí mật ngân hàng câu hỏi (file JS công khai). Đánh đổi: hook không chặn admin API (service role) và không chặn đăng nhập của user đã có, nên RLS là lớp chặn dữ liệu thật; JWT cũ còn hạn tối đa `jwt_expiry` (1 giờ) nhưng RLS kiểm tra danh sách ở mỗi truy vấn nên gỡ email có hiệu lực ngay. | 4 (task 1a), áp dụng cho mọi bảng mới. |
 
 ## 3. Ảnh hưởng đến data model và migration
 
