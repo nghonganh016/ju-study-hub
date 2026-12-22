@@ -100,7 +100,8 @@ const CAPTURED = { status: 'captured', snapshot: {}, descriptor: {} };
 
 test('root layout places every page behind the gate', () => {
     const layout = fs.readFileSync('app/layout.tsx', 'utf8');
-    assert.match(layout, /<StorageBootstrapGate>\{children\}<\/StorageBootstrapGate>/);
+    // The sign-in control is inside the gate too: it reads the identity of this page load.
+    assert.match(layout, /<StorageBootstrapGate><AuthControl \/>\{children\}<\/StorageBootstrapGate>/);
 });
 
 test('consumer can mount only after capture commit, read-back and the identity are all settled', async () => {

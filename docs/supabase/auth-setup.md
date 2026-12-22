@@ -22,7 +22,7 @@ Cập nhật: 20/11/2026. Tài liệu này là checklist để Ju tạo Google O
 | 4B | Hàm thuần: kiểu danh tính, tiền tố khóa, adapter tách theo danh tính, kèm test | **Xong 20/11/2026** (`lib/identity.ts`, `lib/scoped-storage.ts`, 10 test); chưa nối vào ứng dụng. Chi tiết và việc còn lại cho 4C ở [storage-architecture.md](../storage-architecture.md) |
 | 4C | Nối adapter vào cổng khởi động, sửa 4 chỗ nghe `storage`, tải lại khi đổi danh tính | **Xong 20/11/2026**: `localStudyStorage` đi qua danh tính, cổng xác định danh tính trước khi mount, 4 listener theo danh tính, tải lại khi đổi. Chưa có đăng nhập thật (4D). Chi tiết ở [storage-architecture.md](../storage-architecture.md) |
 | Allowlist | Bảng `public.allowed_emails`, hook chặn tạo user, RLS chặn dữ liệu (D11) | **Xong trên local 22/12/2026**, xem mục "Danh sách email được phép" |
-| 4D | Thêm SDK, trạng thái đăng nhập, nút Google, đăng xuất, trang callback | Chưa làm |
+| 4D | Thêm SDK, trạng thái đăng nhập, nút Google, đăng xuất, trang callback | **Xong 22/12/2026** (chưa thử với Google thật), xem mục "Đăng nhập trong ứng dụng (4D)" |
 | 4E | Nghiệm thu: đổi tài khoản, reload, storage bị chặn, hồi quy | Chưa làm |
 
 4B và 4C không cần Google OAuth client. 4D là bước đầu tiên cần nó (đã sẵn sàng trên local).
@@ -85,6 +85,16 @@ delete from public.allowed_emails where email = 'ban.cua.ju@gmail.com';
 Gỡ một email có hiệu lực ngay: người đó vẫn đăng nhập được (hook chỉ chặn tạo tài khoản mới) nhưng không đọc ghi được dữ liệu cloud. Dữ liệu cũ vẫn được giữ và hiện lại nếu thêm email trở lại. Kiểm chứng: `node supabase/verification/stage4-allowlist.mjs` (cần stack local; tự tạo và xóa user thử).
 
 **Khi lên cloud:** migration tạo hàm hook nhưng không tự bật hook trên project cloud. Phải bật ở Dashboard (Authentication, Hooks, "Before User Created", chọn hàm Postgres `public.studyhub_before_user_created`) rồi thử lại một email ngoài danh sách. Tên menu có thể khác tùy giao diện Dashboard hiện hành.
+
+## Đăng nhập trong ứng dụng (4D)
+
+- Nút "Đăng nhập với Google" ở góc phải trên mọi trang (màn hình hẹp: một hàng riêng phía trên). Đã đăng nhập thì hiện email và nút "Đăng xuất". Thiếu hai biến môi trường thì nút không hiện và SDK không được tải.
+- Luồng PKCE: Google trả về `/auth/callback`, client đổi mã lấy phiên rồi chuyển về trang chủ kèm một thông báo một lần (sessionStorage `jsh-auth-notice`).
+- Email bị hook từ chối, hủy đăng nhập hoặc lỗi khác: báo bằng tiếng Việt, người dùng ở lại chế độ khách. Tài khoản đã có nhưng email bị gỡ khỏi danh sách: sau khi tải trang, `studyhub_is_allowed()` trả `false` thì tự đăng xuất và báo (lỗi mạng không đăng xuất ai).
+- Đổi danh tính luôn tải lại trang; đăng xuất ở tab khác làm các tab còn lại tải lại.
+- Mã nguồn: `lib/auth-session.ts` (hàm thuần, có test), `lib/supabase-client.ts` (nơi duy nhất import SDK, chỉ qua `import()`), `lib/identity-source.ts`, `components/AuthControl.tsx`, `components/AuthCallback.tsx`, `app/auth/callback/page.tsx`.
+
+Ju kiểm tra trên máy: tạo `.env.local` theo `.env.example` (URL và publishable key lấy từ `npx supabase status`), thêm email của mình vào `allowed_emails`, chạy app ở đúng `http://127.0.0.1:3000` hoặc `http://localhost:3000`, bấm đăng nhập. Thử thêm một tài khoản Google không có trong danh sách để thấy thông báo từ chối.
 
 ## Biến môi trường cho ứng dụng (chưa cần ở 4A)
 

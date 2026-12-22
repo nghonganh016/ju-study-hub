@@ -29,16 +29,20 @@ function freshActive() {
     });
     return { identity, active };
 }
-function freshSource({ env = 'development', window } = {}) {
+function freshSource({ env = 'development', window, supabase = {} } = {}) {
     const identity = {};
     vm.runInNewContext(compile('lib/identity.ts'), { exports: identity });
+    const authSession = {};
+    vm.runInNewContext(compile('lib/auth-session.ts'), { exports: authSession, URL, URLSearchParams });
     const source = {};
     vm.runInNewContext(compile('lib/identity-source.ts'), {
         exports: source,
-        process: { env: { NODE_ENV: env } },
+        process: { env: { NODE_ENV: env, ...supabase.env } },
         window,
         require(id) {
             if (id === './identity') return identity;
+            if (id === './auth-session') return authSession;
+            if (id === './supabase-client' && supabase.client !== undefined) return { getSupabaseClient: () => supabase.client };
             throw new Error(`Unexpected import: ${id}`);
         },
     });
