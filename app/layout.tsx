@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import StorageBootstrapGate from "@/components/StorageBootstrapGate";
+import AuthControl from "@/components/AuthControl";
 
 const nunito = Nunito({
   weight: "variable",
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="vi"
       className={`${nunito.variable} ${baloo.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col"><StorageBootstrapGate>{children}</StorageBootstrapGate>
+      <body className="min-h-full flex flex-col"><StorageBootstrapGate><AuthControl />{children}</StorageBootstrapGate>
         <Analytics />
       </body>
     </html>

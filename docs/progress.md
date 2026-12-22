@@ -1040,3 +1040,13 @@
 - `stage3c-cas-rpc.mjs` cập nhật để thêm user thử vào danh sách và đưa email vào claims; C03c chấp nhận thêm `studyhub_is_allowed` (chỉ đọc). Kết quả vẫn 25 PASS, 1 LIMIT, 1 N/A.
 - Lần đầu chạy `supabase db reset` thật (trên stack trong container, không phải máy Ju): ba migration áp sạch từ đầu, hai script kiểm chứng đạt sau reset.
 - Chưa kiểm chứng: đăng nhập Google thật đi qua hook (chỉ thử đăng ký email, tài liệu Supabase cho thấy hook chạy với mọi provider), stack trên máy Windows của Ju, cloud.
+
+## 22/12/2026: Đăng nhập Google trong ứng dụng (4D, bước 1b)
+
+- Ju chốt: nút đăng nhập ở góc phải trên mọi trang; email ngoài danh sách thì báo rõ và cho dùng tiếp chế độ khách.
+- Thêm `@supabase/supabase-js` (2.121.0), chỉ import trong `lib/supabase-client.ts` qua `import()`: bản không cấu hình không tải SDK; khi cấu hình, SDK nằm trong chunk riêng (khoảng 66 KB gzip), layout không chứa nó.
+- `lib/auth-session.ts` (hàm thuần), `lib/identity-source.ts` lấy danh tính từ phiên Supabase (khóa dev vẫn thắng ở development; lỗi nạp phiên thì dùng chủ phiên đã lưu, không đoán khách), `components/AuthControl.tsx` (nút, email, đăng xuất, thông báo, tự đăng xuất khi `studyhub_is_allowed()` trả `false`), `components/AuthCallback.tsx` và `app/auth/callback/page.tsx` (tĩnh).
+- Test: `tests/auth-session.test.mjs` (10 test) và cập nhật hai test cũ; đột biến "lỗi nạp phiên thì về khách" làm test fail. `npm test` 186/186, ESLint, TypeScript, `next build --webpack` (mọi trang vẫn tĩnh, có `/auth/callback`), `git diff --check` đạt.
+- Browser (Playwright, `next start` với Supabase local trong container): yêu cầu authorize đúng `provider=google`, `redirect_to=http://127.0.0.1:3000/auth/callback`, PKCE S256; callback lỗi của hook hiện thông báo từ chối; phiên hợp lệ hiện email, khóa tiến độ nằm dưới `ju-study-hub-account:<id>:` còn khóa khách nguyên vẹn; đăng xuất ở tab khác làm tab này tải lại về khách; gỡ email khỏi danh sách thì tự đăng xuất kèm thông báo; màn hình 375 px và 700 px không che thanh tab của quiz; phím Tab đầu tiên tới nút đăng nhập; bản build thiếu biến môi trường không có nút và không gọi Supabase.
+- Sửa trong lúc kiểm tra: `AuthControl` trên trang callback từng "ăn" mất thông báo trước khi chuyển trang; nay bỏ qua trang callback.
+- Chưa kiểm chứng: đăng nhập Google thật và bước đổi mã PKCE với Google (container chỉ có client giả), máy Windows của Ju, cloud. README còn ghi baseline cũ 121 test, nên cập nhật ở task riêng.

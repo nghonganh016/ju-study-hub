@@ -12,7 +12,7 @@ Ju đang hướng tới: refactor cho clean và tái lập được, thêm tính
 
 - Next.js 16.3.8 App Router, React 19.2, TypeScript strict, npm. Alias `@/*` trỏ về thư mục gốc.
 - Style: Tailwind 4 kết hợp CSS Modules trong `components/*.module.css` (phần lớn giao diện quiz dùng `QuizConsole.module.css`). Font Nunito và Baloo 2 qua `next/font`.
-- KaTeX qua `react-katex`, `@vercel/analytics`. Supabase CLI là devDependency; chưa có Supabase SDK trong app.
+- KaTeX qua `react-katex`, `@vercel/analytics`, `@supabase/supabase-js` (chỉ import trong `lib/supabase-client.ts` qua `import()`; test kiểm tra). Supabase CLI là devDependency.
 - `params` và `searchParams` của page là Promise. Đọc `node_modules/next/dist/docs/` trước khi dùng API Next chưa chắc chắn.
 - `next dev` tự ghi block Next.js vào `AGENTS.md`; `CLAUDE.md` không bị ghi đè vì `AGENTS.md` đã chứa block đó.
 
@@ -54,9 +54,10 @@ Ju đang hướng tới: refactor cho clean và tái lập được, thêm tính
 | `/bookmarks` | `BookmarkedQuestions`: chỉ nhận prompt và ID, không nhận đáp án |
 | `/bookmarks/practice` | `BookmarkPractice`: lượt luyện câu đã lưu |
 | `/exam`, `/exam/attempt` | `ExamApp`: cấu hình (10/20/30/tất cả câu; 15/30/60 phút hoặc không giới hạn) và làm bài |
+| `/auth/callback` | Trang Supabase trả về sau Google (`AuthCallback`): ghi thông báo một lần rồi về `/` |
 | `/dev/math`, `/dev/quiz-console` | Chỉ mở ở development |
 
-`app/layout.tsx` bọc toàn app trong `StorageBootstrapGate`.
+`app/layout.tsx` bọc toàn app trong `StorageBootstrapGate`; bên trong cổng, `AuthControl` (nút đăng nhập, góc phải) đứng trước `children`.
 
 ## Luồng tương tác
 
@@ -97,7 +98,8 @@ Mọi truy cập `localStorage` đi qua `localStudyStorage` trong `lib/storage.t
 - Môi trường Windows: nếu `supabase migration up --local` báo `ECONNREFUSED 127.0.0.1:54322` dù container chạy, kiểm tra `netsh int ipv4 show excludedportrange protocol=tcp`; Windows có thể đang giữ chỗ cổng 54321 đến 54329 sau khi khởi động lại máy (đã gặp ngày 20/11/2026, được gỡ khi Ju chạy `net stop winnat` rồi `net start winnat` bằng quyền Administrator). Không tự khởi động lại WinNAT hay đổi cổng, hãy hỏi Ju. SQL vẫn chạy được qua `docker exec -i supabase_db_ju-study-hub psql -U postgres -d postgres`.
 - Stage 4 (Auth và tách dữ liệu guest với tài khoản), quyết định Ju duyệt 20/11/2026: Supabase local trước; giữ phiên client-only chỉ với `@supabase/supabase-js` (không `proxy.ts`, không `@supabase/ssr`, để mọi trang tĩnh vẫn tĩnh); khóa tài khoản dùng tiền tố khác `ju-study-hub:` (khóa khách giữ nguyên từng byte; khóa lạ dưới tiền tố đó sẽ bị cổng Stage 1 chặn cả app); đổi danh tính thì tải lại trang (các module `bookmarks`, `mistakes`, `exam`, `bookmark-practice` giữ state cấp module không gắn danh tính); chỉ đăng nhập Google trên giao diện; thiếu hai biến `NEXT_PUBLIC_SUPABASE_*` thì app chạy như cũ, chỉ chế độ khách. Chia 4A đến 4E; 4A xong (20/11/2026): cấu hình, `.env.example`, `docs/supabase/auth-setup.md`; Ju đã tạo Google OAuth client và bật Google trên Supabase local (`enabled = true`). Đã xác minh: CLI đọc `supabase/.env`, `/auth/v1/settings` báo `google: true`, `/auth/v1/authorize` chuyển sang Google với `redirect_uri` đúng. Máy mới phải tạo `supabase/.env` trước `supabase start` (chưa xác minh CLI có khởi động được khi Google bật mà thiếu giá trị). Chưa kiểm tra đăng nhập thật và việc từ chối `redirect_to` lạ (chỉ lộ ra sau khi đăng nhập xong). 4B và 4C xong (20/11/2026): danh tính đã nối vào lớp lưu trữ, cổng và 4 listener, có test, kiểm tra bằng đột biến và trên browser. Chưa có đăng nhập thật (nguồn danh tính hiện luôn là khách), chưa cài `supabase-js` (4D). Không dán Client Secret vào chat hay commit.
 - Allowlist email (D11, 22/12/2026, đã kiểm chứng trên local): bảng `public.allowed_emails`, hook `before_user_created` và policy RLS `restrictive` trên bốn bảng core. Bảng mới chứa dữ liệu người học phải thêm policy allowlist tương tự. Chế độ khách giữ nguyên. Script kiểm chứng tạo user phải thêm email vào danh sách trước (xem `supabase/verification/stage4-allowlist.mjs`).
-- Chưa làm: đăng nhập trong app (4D, 4E), outbox local-first, import và sync. Practice và Thi thử thuộc giai đoạn mở rộng.
+- 4D xong (22/12/2026, đã kiểm tra trên stack local bằng phiên tạo qua API; chưa thử Google thật): nút đăng nhập, đăng xuất, callback PKCE, thông báo một lần, tự đăng xuất khi email bị gỡ. Khóa phiên `jsh-supabase-auth` và thông báo `jsh-auth-notice` nằm ngoài tiền tố `ju-study-hub:`. Chi tiết ở `docs/supabase/auth-setup.md`.
+- Chưa làm: nghiệm thu 4E, lên cloud và Vercel, outbox local-first, import và sync. Practice và Thi thử thuộc giai đoạn mở rộng.
 - Nguyên tắc đã chốt: guest vẫn dùng local; không last-write-wins, dùng revision và CAS; tombstone thay cho xoá; không tự chuyển dữ liệu guest hoặc tài khoản A sang B; không đưa secret hoặc service role key vào browser hay repo. Mỗi stage dừng để Ju review; không tạo project cloud, áp migration production hay deploy khi chưa được yêu cầu.
 
 ## Test
